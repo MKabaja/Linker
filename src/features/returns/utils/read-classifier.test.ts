@@ -200,3 +200,53 @@ describe('etykiety z 27.11.2026', () => {
 		},
 	);
 });
+
+describe('telefony z kierunkowym i wpis ręczny', () => {
+	function describeReads(reads: RawRead[]): string[] {
+		return reads.map((read) =>
+			read.query.kind === 'name'
+				? `name:${read.query.prefixes.join(' ')}`
+				: `${read.kind}:${read.query.kind === 'phone' ? (read.query.pattern?.join('') ?? '') : ''}`,
+		);
+	}
+
+	it.each([
+		['+420 721 211 918', 'phone:721211918'],
+		['420721211918', 'phone:721211918'],
+		['+421 905 123 456', 'phone:905123456'],
+		['+49 151 23456789', 'phone:123456789'],
+		['0049 151 23456789', 'phone:123456789'],
+		['+48 600 100 200', 'phone:600100200'],
+		['48600100200', 'phone:600100200'],
+	])('%s to telefon', (text, expected) => {
+		expect(
+			describeReads(readsFromOcr(createOcrResponse([['rapid', text]]))),
+		).toEqual([expected]);
+	});
+
+	it('długi numer paczki bez kierunkowego zostaje paczką', () => {
+		expect(
+			describeReads(
+				readsFromOcr(createOcrResponse([['rapid', '491512345678901']])),
+			),
+		).toEqual(['package:']);
+	});
+
+	it.each([
+		['Jan Kowalski', 'name:jan kowalski'],
+		['Patrik Lačina', 'name:patrik lacina'],
+		['nowak', 'name:nowak'],
+	])('wpisane %s to imię i nazwisko', (text, expected) => {
+		expect(describeReads(readsFromManual(text))).toEqual([expected]);
+	});
+
+	it('wpisany kod Allegro A00… to numer paczki', () => {
+		expect(describeReads(readsFromManual('A0065KB9D7'))).toEqual(['package:']);
+	});
+
+	it('wpisany telefon z kierunkowym to telefon', () => {
+		expect(describeReads(readsFromManual('+420 608 191 897'))).toEqual([
+			'phone:608191897',
+		]);
+	});
+});

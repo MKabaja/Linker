@@ -10,6 +10,7 @@ import {
 	extractDpdParcelNumber,
 	isInpostReturnNumber,
 } from '@/features/returns/utils/carrier';
+import { toNationalPhoneDigits } from '@/features/returns/utils/phone-number';
 import { isShopPhone } from '@/features/returns/utils/shop-exclusions';
 
 const PHONE_LENGTH = 9;
@@ -25,7 +26,8 @@ type ReadContext = {
 type ReadOrigin = ReadContext & { text: string };
 
 /**
- * Klasyfikuje ciąg cyfr (już jako wzorzec): `order_id` z zakresu sklepu, telefon albo numer paczki.
+ * Klasyfikuje ciąg cyfr (już jako wzorzec): `order_id` z zakresu sklepu, telefon (także z kierunkowym,
+ * np. `420721211918`, `0049…`) albo numer paczki.
  * Zwraca `null` dla numeru zwrotnego InPost, telefonu sklepu (także z pomyłką OCR lub dodatkową cyfrą)
  * i zbyt krótkich lub niepewnych ciągów. Z pełnego kodu DPD bierze sam numer paczki.
  */
@@ -43,6 +45,12 @@ function classifyDigits(read: Pattern, origin: ReadOrigin): RawRead | null {
 	}
 	if (isPhoneLike(pattern, flat)) {
 		return phoneRead(pattern.slice(-PHONE_LENGTH), origin);
+	}
+	const internationalPhone = isFullyKnownDigits(pattern, flat)
+		? toNationalPhoneDigits(flat)
+		: null;
+	if (internationalPhone) {
+		return phoneRead([...internationalPhone], origin);
 	}
 	const knownChars = pattern.filter(Boolean).length;
 	return pattern.length >= MIN_PACKAGE_LENGTH &&
@@ -101,6 +109,7 @@ export {
 	isOrderIdPattern,
 	MIN_PACKAGE_LENGTH,
 	numberRead,
+	phoneRead,
 	type ReadContext,
 	type ReadOrigin,
 };

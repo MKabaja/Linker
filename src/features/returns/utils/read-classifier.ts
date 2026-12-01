@@ -15,6 +15,7 @@ import {
 	isOrderIdPattern,
 	MIN_PACKAGE_LENGTH,
 	numberRead,
+	phoneRead,
 	type ReadContext,
 	type ReadOrigin,
 } from '@/features/returns/utils/digit-classifier';
@@ -27,6 +28,7 @@ import {
 	parseNumberRead,
 	parsePhoneMask,
 } from '@/features/returns/utils/pattern-parser';
+import { toNationalPhoneDigits } from '@/features/returns/utils/phone-number';
 import {
 	isReturnReferenceRead,
 	parseReturnReference,
@@ -44,12 +46,14 @@ const NAME_MASK = new RegExp(
 	`(?<![${LETTERS}\\d])[${LETTERS}]{1,4}\\*{2,}(?:[\\s.]+[${LETTERS}]{0,4}\\*{2,})*`,
 	'gi',
 );
+const INTERNATIONAL_PHONE = /(?:\+|\b00)\s?\d{2,3}(?:[\s-]?\d){8,12}\b/g;
 const PHONE_MASK = /(?:\+?48[\s-]?)?[\d*xX•](?:[\s-]?[\d*xX•]){6,10}/g;
 const POSTCODE = /\b\d{2}\s?-\s?\d{3}\b/g;
 const EXTERNAL_ID = /\b(?:\d+X\d+|[0-9a-f]{32})\b/gi;
 const MIXED_WORD = /\b[A-Za-z0-9]{8,}\b/g;
 const ALLEGRO_PARCEL =
 	/(?<![A-Za-z0-9])A[0OoDQ]{2}[A-Za-z0-9]{7}(?![A-Za-z0-9])/g;
+const TYPED_NAME = /^\p{L}{2,}(?:[\s'-]+\p{L}{2,}){0,3}$/u;
 const DIGIT_RUN = /[0-9OoIl|]+(?: [0-9OoIl|]+)*/g;
 const LETTER_OTHER_THAN_DIGIT_LOOKALIKE = /[A-HJ-NP-Za-hj-km-np-z]/;
 
@@ -75,6 +79,14 @@ const textExtractors: readonly TextExtractor[] = [
 			return reference
 				? numberRead('returnReference', [...reference], origin)
 				: null;
+		},
+	},
+	{
+		regex: INTERNATIONAL_PHONE,
+		isTrace: (match) => toInternationalPhoneDigits(match) !== null,
+		toRead: (origin) => {
+			const digits = toInternationalPhoneDigits(origin.text);
+			return digits ? phoneRead([...digits], origin) : null;
 		},
 	},
 	{
@@ -150,14 +162,18 @@ function readsFromOcr(
 
 /**
  * Zamienia tekst wpisany ręcznie na odczyty. Kilka wartości rozdziela się nową linią, przecinkiem lub średnikiem.
+ * Same litery (1–4 słowa, np. `Jan Kowalski`) to imię i nazwisko.
  */
 function readsFromManual(
 	text: string,
 	shop: ShopMatchingConfig = defaultShopMatchingConfig,
 ): RawRead[] {
-	return text
-		.split(/[\n,;]+/)
-		.flatMap((part) => classifyText(part, { source: 'manual', shop }));
+	return text.split(/[\n,;]+/).flatMap((part) => {
+		const nameRead = readTypedName(part);
+		return nameRead
+			? [nameRead]
+			: classifyText(part, { source: 'manual', shop });
+	});
 }
 
 /**
@@ -194,6 +210,29 @@ function classifyBarcode(
 	return normalized.length >= MIN_PACKAGE_LENGTH
 		? numberRead('package', pattern, origin)
 		: null;
+}
+
+function readTypedName(text: string): RawRead | null {
+	const trimmed = text.trim();
+	if (!TYPED_NAME.test(trimmed)) {
+		return null;
+	}
+	const prefixes = parseNameMask(trimmed);
+	return prefixes.length > 0
+		? {
+				kind: 'name',
+				source: 'manual',
+				text: trimmed,
+				query: { id: '', kind: 'name', prefixes },
+			}
+		: null;
+}
+
+function toInternationalPhoneDigits(text: string): string | null {
+	const digits = text.replace(/\D/g, '');
+	return toNationalPhoneDigits(
+		text.trimStart().startsWith('+') ? `00${digits}` : digits,
+	);
 }
 
 function classifyLines(

@@ -18,7 +18,8 @@ type ScannerManualEntrySheetProps = {
 };
 
 /**
- * Panel ręcznego wpisu numeru paczki, zamówienia, ID zewnętrznego albo telefonu.
+ * Panel ręcznego wpisu numeru paczki, zamówienia, ID zewnętrznego, telefonu albo imienia i nazwiska.
+ * Pole nie ma walidacji przeglądarki; komunikaty pokazuje panel (`onSubmit`).
  * Gdy jest otwarty, pętle skanera są wstrzymane (decyduje o tym rodzic).
  */
 export function ScannerManualEntrySheet({
@@ -62,11 +63,12 @@ export function ScannerManualEntrySheet({
 				<SheetHeader>
 					<SheetTitle>Wpisz numer</SheetTitle>
 					<SheetDescription>
-						Numer paczki (wystarczą ostatnie 4 znaki), kod zwrotu, numer
-						zamówienia, ID zewnętrzne albo telefon.
+						Numer paczki (wystarczą ostatnie 4 znaki, także A00…), kod zwrotu,
+						numer zamówienia, ID zewnętrzne, telefon (także +420, +49) albo imię
+						i nazwisko.
 					</SheetDescription>
 				</SheetHeader>
-				<form className={form} onSubmit={handleSubmit}>
+				<form className={form} onSubmit={handleSubmit} noValidate>
 					<div className={inputRow}>
 						<Input
 							ref={inputRef}
@@ -75,7 +77,6 @@ export function ScannerManualEntrySheet({
 							onChange={(event) => setValue(event.target.value)}
 							aria-label="Numer do wyszukania"
 							inputMode={isTextMode ? 'text' : 'numeric'}
-							pattern={isTextMode ? undefined : '[0-9]*'}
 							autoCapitalize={isTextMode ? 'characters' : 'off'}
 							autoComplete="off"
 							enterKeyHint="search"
