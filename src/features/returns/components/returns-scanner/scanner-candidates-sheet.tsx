@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
 	Sheet,
 	SheetContent,
@@ -5,9 +6,11 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from '@/shared/components/sheet';
+import { useCandidateProducts } from './use-candidate-products';
 import type { SearchCandidate } from '@/features/returns/model/order-search.types';
+import { estimateMatchConfidence } from '@/features/returns/utils/match-confidence';
 import { scannerSheetStyles } from './returns-scanner.styles';
-import { ScannerExistingReturnNote } from './scanner-existing-return-note';
+import { ScannerCandidateCard } from './scanner-candidate-card';
 
 const MAX_VISIBLE_CANDIDATES = 3;
 
@@ -19,8 +22,11 @@ type ScannerCandidatesSheetProps = {
 };
 
 /**
- * Panel z 2–3 zamówieniami, które pasują do tropów, z powodami dopasowania.
- * Zamówienie z już przyjętym zwrotem ma wyraźny czerwony znacznik z datą i osobą.
+ * Panel z 2–3 zamówieniami, które pasują do tropów: szansa w procentach, powody i produkty do sprawdzenia.
+ *
+ * @remarks
+ * Panel zajmuje najwyżej ~60% wysokości, a naraz rozwinięte są produkty tylko jednego kandydata, więc górna część
+ * podglądu aparatu zostaje widoczna. Zamówienie z już przyjętym zwrotem ma czerwony znacznik z datą i osobą.
  */
 export function ScannerCandidatesSheet({
 	isOpen,
@@ -28,51 +34,48 @@ export function ScannerCandidatesSheet({
 	onOpenChange,
 	onPick,
 }: ScannerCandidatesSheetProps) {
-	const {
-		content,
-		list,
-		candidate: candidateStyle,
-		candidateHeader,
-		candidateId,
-		candidateBits,
-		candidateReasons,
-	} = scannerSheetStyles;
+	const { candidatesContent, list } = scannerSheetStyles;
+	const [expandedOrderId, setExpandedOrderId] = useState<number | null>(null);
+	const { productsByOrderId, loadProducts } = useCandidateProducts();
+	const visibleCandidates = candidates.slice(0, MAX_VISIBLE_CANDIDATES);
+	const confidences = estimateMatchConfidence(visibleCandidates);
+
+	function toggleProducts(orderId: number) {
+		if (expandedOrderId === orderId) {
+			setExpandedOrderId(null);
+			return;
+		}
+		setExpandedOrderId(orderId);
+		loadProducts(orderId);
+	}
 
 	return (
 		<Sheet open={isOpen} onOpenChange={onOpenChange}>
-			<SheetContent side="bottom" className={content}>
+			<SheetContent side="bottom" className={candidatesContent}>
 				<SheetHeader>
 					<SheetTitle>Wybierz zamówienie</SheetTitle>
 					<SheetDescription>
-						Aparat dalej szuka. Wybór zapisze zwrot.
+						Aparat dalej szuka. Sprawdź produkty i wybierz zamówienie.
 					</SheetDescription>
 				</SheetHeader>
-				<div className={list}>
-					{candidates.slice(0, MAX_VISIBLE_CANDIDATES).map((candidate) => (
-						<button
-							key={candidate.orderId}
-							type="button"
-							className={candidateStyle}
-							onClick={() => onPick(candidate)}
-						>
-							<span className={candidateHeader}>
-								<span className={candidateId}>{candidate.orderId}</span>
-								<span className={candidateBits}>
-									{candidate.bits.toFixed(1)} bit
-								</span>
-							</span>
-							{candidate.existingReturn && (
-								<ScannerExistingReturnNote
-									existingReturn={candidate.existingReturn}
-								/>
-							)}
-							<span className={candidateReasons}>
-								{candidate.reasons.map((reason) => reason.label).join(' · ')}
-							</span>
-						</button>
-					))}
-					{candidates.length === 0 && <p>Brak kandydatów.</p>}
-				</div>
+				{visibleCandidates.length > 0 ? (
+					<ul className={list}>
+						{visibleCandidates.map((candidate, index) => (
+							<ScannerCandidateCard
+								key={candidate.orderId}
+								candidate={candidate}
+								confidence={confidences[index]}
+								isExpanded={expandedOrderId === candidate.orderId}
+								productsState={productsByOrderId[candidate.orderId]}
+								onToggleProducts={() => toggleProducts(candidate.orderId)}
+								onRetryProducts={() => loadProducts(candidate.orderId)}
+								onPick={() => onPick(candidate)}
+							/>
+						))}
+					</ul>
+				) : (
+					<p className={list}>Brak kandydatów.</p>
+				)}
 			</SheetContent>
 		</Sheet>
 	);

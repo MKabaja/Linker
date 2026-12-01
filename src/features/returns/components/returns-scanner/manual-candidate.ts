@@ -16,7 +16,7 @@ function toManualCandidate({
 	orderId,
 	existingReturn,
 }: ManualCandidateInput): SearchCandidate {
-	return { orderId, bits: 0, reasons: [], existingReturn };
+	return { orderId, bits: 0, isIdentified: true, reasons: [], existingReturn };
 }
 
 export { toManualCandidate };

@@ -133,6 +133,7 @@ export function scoreOrders(
 			: top.map(({ orderIndex, bits }) => ({
 					orderId: orders[orderIndex].orderId,
 					bits,
+					isIdentified: hasIdentifyingTrace(orderIndex),
 					reasons: describeReasons(orderIndex),
 				}));
 	return { decision, threshold, candidates, traces: traceScores, indexSize };

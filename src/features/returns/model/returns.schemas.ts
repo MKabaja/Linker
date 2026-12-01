@@ -115,11 +115,13 @@ type CreateReturnInput = z.input<typeof createReturnSchema>;
 type UpdateReturnInput = z.input<typeof updateReturnSchema>;
 type UpdateReturn = z.output<typeof updateReturnSchema>;
 type ReturnIdInput = z.input<typeof returnIdSchema>;
+type OrderIdInput = z.input<typeof orderIdSchema>;
 type ReturnCorrectionInput = z.input<typeof returnCorrectionSchema>;
 
 export {
 	type CreateReturnInput,
 	createReturnSchema,
+	type OrderIdInput,
 	orderIdSchema,
 	type ReturnCorrectionInput,
 	type ReturnIdInput,

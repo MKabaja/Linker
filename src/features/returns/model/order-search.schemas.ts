@@ -13,6 +13,7 @@ const traceKindSchema = z.enum([
 const searchCandidateSchema = z.object({
 	orderId: z.number(),
 	bits: z.number(),
+	isIdentified: z.boolean(),
 	reasons: z.array(
 		z.object({
 			traceId: z.string(),

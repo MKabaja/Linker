@@ -30,6 +30,7 @@ function candidateWith(
 	return {
 		orderId: 1,
 		bits: 30,
+		isIdentified: true,
 		reasons: reasons.map((reason) => ({ ...reason, label: '' })),
 	};
 }

@@ -32,6 +32,11 @@ type TraceContribution = {
 type ScoredCandidate = {
 	orderId: number;
 	bits: number;
+	/**
+	 * Czy wśród powodów jest trop identyfikujący (numer paczki, ID zamówienia, ID zewnętrzne, telefon od 6 cyfr).
+	 * `false`, gdy kandydat pasuje tylko po kodzie pocztowym lub inicjałach; taki wybór trzeba sprawdzić.
+	 */
+	isIdentified: boolean;
 	reasons: TraceContribution[];
 };
 
