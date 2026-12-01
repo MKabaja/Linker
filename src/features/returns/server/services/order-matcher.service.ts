@@ -181,6 +181,7 @@ function toLiveHit({ result, trace, orderId }: LiveHit): ScoreResult {
 			{
 				orderId,
 				bits,
+				isIdentified: true,
 				reasons: [
 					{
 						traceId: trace.traceId,

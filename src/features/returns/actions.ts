@@ -2,9 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { requireUser } from '@/features/auth/server/services/current-user.service';
+import type { CandidateProductsResult } from '@/features/returns/model/candidate-products.types';
 import {
 	type CreateReturnInput,
 	createReturnSchema,
+	type OrderIdInput,
+	orderIdSchema,
 	type ReturnCorrectionInput,
 	type ReturnIdInput,
 	returnCorrectionSchema,
@@ -32,6 +35,7 @@ import type {
 	PendingReturnView,
 	TypedNumberSearchResult,
 } from '@/features/returns/model/typed-number.types';
+import { getCandidateProducts } from '@/features/returns/server/services/candidate-products.service';
 import { getPendingReturns } from '@/features/returns/server/services/pending-returns.service';
 import {
 	changeReturnCorrection,
@@ -255,6 +259,22 @@ async function searchTypedNumberAction(
 	};
 }
 
+async function getCandidateProductsAction(
+	input: OrderIdInput,
+): Promise<CandidateProductsResult> {
+	await requireUser();
+	const parsedInput = orderIdSchema.safeParse(input);
+
+	if (!parsedInput.success) {
+		return { status: 'invalid' };
+	}
+
+	return {
+		status: 'ok',
+		products: await getCandidateProducts(parsedInput.data.orderId),
+	};
+}
+
 async function listPendingReturnsAction(): Promise<PendingReturnView[]> {
 	await requireUser();
 	return getPendingReturns(new Date());
@@ -263,6 +283,7 @@ async function listPendingReturnsAction(): Promise<PendingReturnView[]> {
 export {
 	createReturnAction,
 	deleteReturnAction,
+	getCandidateProductsAction,
 	listPendingReturnsAction,
 	restoreReturnAction,
 	saveScanLogAction,
