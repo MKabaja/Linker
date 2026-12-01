@@ -28,6 +28,8 @@ const defaultShopMatchingConfig: ShopMatchingConfig = {
 		['dr'],
 		['oz'],
 	],
+	intermediaryPostcodes: ['02274'],
+	intermediaryPhones: ['224933333'],
 	orderIdPrefix: '3',
 	orderIdLength: 9,
 	shippingStatusIds: [327896, 327897, 327898, 338059, 358167, 165343],

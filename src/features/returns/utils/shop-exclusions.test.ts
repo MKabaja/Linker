@@ -174,3 +174,23 @@ describe('wykluczenia sklepu', () => {
 		expect(readsFromOcr(createOcrResponse([['rapid', text]]))).toEqual([]);
 	});
 });
+
+describe('wykluczenia pośrednika z etykiety zwrotnej', () => {
+	it.each(['02-274', '48 22 4933333', 'Tel. 48224933333', '22 493 33 33'])(
+		'%s z etykiety Allegro na Orlen Paczce nie jest tropem',
+		(text) => {
+			expect(readsFromOcr(createOcrResponse([['rapid', text]]))).toEqual([]);
+		},
+	);
+
+	it('kod pocztowy klienta obok adresu pośrednika zostaje tropem', () => {
+		const reads = readsFromOcr(
+			createOcrResponse([
+				['rapid', '02-274'],
+				['rapid', '31-123'],
+			]),
+		);
+
+		expect(reads.map((read) => read.text)).toEqual(['31-123']);
+	});
+});

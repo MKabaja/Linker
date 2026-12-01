@@ -40,6 +40,7 @@ function isShopText(
 /**
  * Sprawdza, czy ciąg cyfr to telefon sklepu: 9 cyfr (albo 11 z prefiksem `48`) z końcówką sklepu
  * albo odczyt pełnego telefonu sklepu z jedną błędną, dodatkową lub brakującą cyfrą (`880729083`, `1880729093`).
+ * Telefon pośrednika z etykiety zwrotnej (`intermediaryPhones`) też się liczy.
  */
 function isShopPhone(
 	digits: string,
@@ -53,6 +54,9 @@ function isShopPhone(
 		digits.startsWith(COUNTRY_PREFIX)
 			? digits.slice(COUNTRY_PREFIX.length)
 			: digits;
+	if (isIntermediaryPhone(phone, shop)) {
+		return true;
+	}
 	if (phone.length === PHONE_LENGTH && phone.endsWith(shop.phoneSuffix)) {
 		return true;
 	}
@@ -63,6 +67,7 @@ function isShopPhone(
 
 /**
  * Sprawdza, czy trop wskazuje na sklep: telefon sklepu, kod pocztowy sklepu albo zamaskowaną nazwę sklepu.
+ * Kod pocztowy i telefon pośrednika z etykiety zwrotnej (np. adres Allegro na etykiecie Orlen Paczki) też.
  *
  * @remarks
  * - Kod pocztowy różniący się od kodu sklepu na jednej pozycji też jest kodem sklepu (pomyłka OCR).
@@ -78,16 +83,32 @@ function isShopTrace(
 		return isShopPhoneMask(query, shop);
 	}
 	if (query.kind === 'package') {
-		return query.pattern.join('').includes(ROUTING_COUNTRY + shop.postcode);
+		const flat = query.pattern.join('');
+		return (
+			flat.includes(ROUTING_COUNTRY + shop.postcode) ||
+			isIntermediaryPhone(flat, shop)
+		);
 	}
 	if (query.kind === 'name') {
 		return isShopName(query.prefixes, shop.shopNameMasks);
 	}
 	if (query.kind === 'postcode') {
+		if (shop.intermediaryPostcodes.includes(query.pattern.join(''))) {
+			return true;
+		}
 		const diffs = countDiffs(query.pattern, shop.postcode);
 		return diffs >= 0 && diffs <= MAX_SHOP_POSTCODE_DIFFS;
 	}
 	return false;
+}
+
+function isIntermediaryPhone(
+	digits: string,
+	{ intermediaryPhones }: ShopMatchingConfig,
+): boolean {
+	return intermediaryPhones.some(
+		(phone) => digits === phone || digits === COUNTRY_PREFIX + phone,
+	);
 }
 
 function isNearShopPhone(digits: string, shopPhone: string): boolean {
@@ -100,9 +121,12 @@ function isNearShopPhone(digits: string, shopPhone: string): boolean {
 
 function isShopPhoneMask(
 	query: PhoneTraceQuery,
-	{ phoneSuffix, phone }: ShopMatchingConfig,
+	{ phoneSuffix, phone, intermediaryPhones }: ShopMatchingConfig,
 ): boolean {
 	const flat = query.pattern?.join('') ?? '';
+	if (intermediaryPhones.includes(flat)) {
+		return true;
+	}
 	if (
 		query.pattern &&
 		flat.length === PHONE_LENGTH &&

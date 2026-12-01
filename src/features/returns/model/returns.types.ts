@@ -26,6 +26,13 @@ type ShopMatchingConfig = {
 	 * o tej samej liczbie słów, której każde słowo zaczyna się od prefiksu z tej samej pozycji, nie jest tropem.
 	 */
 	shopNameMasks: readonly (readonly string[])[];
+	/**
+	 * Kody pocztowe (same cyfry) drukowane na etykietach zwrotnych przez pośrednika, np. adres zwrotny Allegro
+	 * na etykiecie Orlen Paczki. To nie są dane klienta, więc nie są tropem.
+	 */
+	intermediaryPostcodes: readonly string[];
+	/** Telefony pośrednika (9 cyfr) z etykiet zwrotnych; tak jak telefon sklepu nie są tropem. */
+	intermediaryPhones: readonly string[];
 	/** Początek numerów zamówień BaseLinkera na tym koncie. */
 	orderIdPrefix: string;
 	orderIdLength: number;
