@@ -334,6 +334,9 @@ export function ReturnsScanner() {
 				setPanel('candidates');
 				return '';
 			}
+			if (reads.every((read) => read.kind === 'name')) {
+				return 'Nie znaleziono zamówienia dla tego imienia i nazwiska.';
+			}
 		}
 		const outcome = await searchTypedSuffix(text);
 		if (isFinishingRef.current) {
