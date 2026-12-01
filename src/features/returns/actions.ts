@@ -232,7 +232,7 @@ async function saveScanLogAction(
 		return { status: 'invalid' };
 	}
 
-	await saveScanLog({ scanLog: parsedInput.data, userId: user.id });
+	await saveScanLog({ scanLog: parsedInput.data, user });
 	return { status: 'saved' };
 }
 

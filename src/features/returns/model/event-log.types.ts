@@ -2,6 +2,7 @@ import type { ClientEvent } from '@/features/returns/model/event-log.schemas';
 import type { OcrMode } from '@/features/returns/model/ocr.schemas';
 import type { ScoreDecision } from '@/features/returns/model/order-scoring.types';
 import type { ScannerMatchedBy } from '@/features/returns/model/return-origin.constants';
+import type { ScanOutcome } from '@/features/returns/model/scan-log.schemas';
 import type { TraceKind } from '@/features/returns/model/traces.types';
 
 /** Wersja formatu linii dziennika; rośnie przy zmianie niezgodnej wstecz. */
@@ -56,6 +57,7 @@ type ServerEventFields =
 			lineCount: number;
 			outcome: OcrOutcome;
 	  }
+	| { type: 'scan.frame'; outcome: ScanOutcome; path: string }
 	| ({ type: 'return.created' } & ReturnLogFields)
 	| ({ type: 'return.duplicate' } & ReturnLogFields)
 	| {

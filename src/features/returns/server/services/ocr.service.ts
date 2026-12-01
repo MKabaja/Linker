@@ -9,6 +9,7 @@ import type { OcrResponse } from '@/features/returns/model/ocr.types';
 import type { Rect } from '@/features/returns/model/traces.types';
 import { logReturnsEvent } from '@/features/returns/server/sources/event-log.source';
 import { fetchRapidOcr } from '@/features/returns/server/sources/rapid-ocr.source';
+import { rememberScanFrame } from '@/features/returns/server/sources/scan-frame.source';
 import {
 	fetchTesseractOcr,
 	type TesseractRead,
@@ -50,7 +51,7 @@ const orientationStore = globalThis as typeof globalThis & {
  * Czyta klatkę JPEG przez kolejkę OCR: RapidOCR, a gdy usługa nie działa, zapasowy tesseract.js.
  *
  * @returns `invalid-image`, gdy bajty nie są JPEG-iem albo któryś bok przekracza 2600 px (ochrona przed bombą dekompresyjną); pozostałe warianty jak w kolejce (`done`, `busy`, `superseded`, `aborted`).
- * @remarks Ramki w wyniku są zawsze w układzie klatki 0°. Błąd silnika rzuca wyjątek. Wynik trafia do dziennika zdarzeń (`ocr`) bez czekania na zapis.
+ * @remarks Ramki w wyniku są zawsze w układzie klatki 0°. Błąd silnika rzuca wyjątek. Wynik trafia do dziennika zdarzeń (`ocr`) bez czekania na zapis, a klatka z największą liczbą linii zostaje w pamięci do zapisu po nieudanym skanie.
  */
 export async function recognizeOcrFrame(
 	request: OcrFrameRequest,
@@ -70,12 +71,16 @@ export async function recognizeOcrFrame(
 		signal: request.signal,
 		run: () => readFrame(request.image, request.mode, size),
 	});
-	logOcrEvent({
-		request,
-		startedAt,
-		outcome: result.status,
-		response: result.status === 'done' ? result.value : undefined,
-	});
+	const response = result.status === 'done' ? result.value : undefined;
+	logOcrEvent({ request, startedAt, outcome: result.status, response });
+	if (response) {
+		rememberScanFrame({
+			scanId: request.scanSession,
+			image: request.image,
+			lineCount: response.lines.length,
+			nowMs: Date.now(),
+		});
+	}
 	return result;
 }
 
