@@ -15,8 +15,8 @@ import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import {
 	carrierBadgeVariants,
 	scannerSheetStyles,
-} from './returns-scanner.styles';
-import { ScannerExistingReturnNote } from './scanner-existing-return-note';
+} from '../returns-scanner.styles';
+import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';
 
 const VISIBLE_HEAD_LENGTH = 8;
 

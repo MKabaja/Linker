@@ -2,16 +2,16 @@ import { cn } from 'cn';
 import { Keyboard, SwitchCamera, X, ZoomIn, ZoomOut } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { UseCameraResult } from './use-camera';
+import type { UseCameraResult } from '../camera/use-camera';
 import {
 	type Carrier,
 	carrierLabelByCarrier,
 } from '@/features/returns/utils/carrier';
-import { viewLabelByView } from './camera-stream';
+import { viewLabelByView } from '../camera/camera-stream';
 import {
 	carrierBadgeVariants,
 	returnsScannerStyles,
-} from './returns-scanner.styles';
+} from '../returns-scanner.styles';
 
 type ScannerControlsProps = {
 	camera: UseCameraResult;

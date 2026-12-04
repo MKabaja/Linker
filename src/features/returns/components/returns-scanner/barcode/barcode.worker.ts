@@ -2,8 +2,8 @@ import type {
 	DetectedBarcode,
 	BarcodeDetector as PonyfillDetector,
 } from 'barcode-detector/ponyfill';
+import type { WorkerReply } from '@/shared/lib/worker-client';
 import type { DetectedCode } from './barcode-reader';
-import type { WorkerReply } from './worker-client';
 
 const FORMATS = [
 	'code_128',

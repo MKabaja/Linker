@@ -1,7 +1,7 @@
 import { ProductThumbnail } from '@/features/products/components/product-thumbnail';
 import { Skeleton } from '@/shared/components/skeleton';
 import type { CandidateProductsState } from './use-candidate-products';
-import { scannerSheetStyles } from './returns-scanner.styles';
+import { scannerSheetStyles } from '../returns-scanner.styles';
 
 const SKELETON_KEYS = ['first', 'second'] as const;
 

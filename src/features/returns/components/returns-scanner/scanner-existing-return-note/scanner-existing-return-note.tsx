@@ -1,6 +1,6 @@
 import type { ExistingReturn } from '@/features/returns/model/order-search.types';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
-import { scannerSheetStyles } from './returns-scanner.styles';
+import { scannerSheetStyles } from '../returns-scanner.styles';
 
 type ScannerExistingReturnNoteProps = { existingReturn: ExistingReturn };
 

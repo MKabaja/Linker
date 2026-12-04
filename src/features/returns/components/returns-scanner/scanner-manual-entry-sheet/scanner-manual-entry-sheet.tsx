@@ -7,7 +7,7 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from '@/shared/components/sheet';
-import { scannerSheetStyles } from './returns-scanner.styles';
+import { scannerSheetStyles } from '../returns-scanner.styles';
 
 type ScannerManualEntrySheetProps = {
 	isOpen: boolean;

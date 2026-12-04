@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { Camera, Keyboard } from 'lucide-react';
 import Link from 'next/link';
-import { returnsScannerStyles } from './returns-scanner.styles';
+import { returnsScannerStyles } from '../returns-scanner.styles';
 
 type ScannerStartScreenProps = {
 	onStart: () => void;

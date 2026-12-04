@@ -17,7 +17,7 @@ import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import {
 	carrierBadgeVariants,
 	scannerSheetStyles,
-} from './returns-scanner.styles';
+} from '../returns-scanner.styles';
 
 type ScannerPendingReturnsSheetProps = {
 	isOpen: boolean;
