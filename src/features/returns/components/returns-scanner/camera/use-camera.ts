@@ -170,7 +170,12 @@ function useCamera({
 			notifyRestart();
 			try {
 				await attach();
-			} catch {
+			} catch (error) {
+				releaseCamera(streamRef.current, video);
+				streamRef.current = null;
+				if (!isCancelled) {
+					setStatus({ kind: 'error', message: describeCameraError(error) });
+				}
 			} finally {
 				isRestarting = false;
 			}
