@@ -25,7 +25,6 @@ import {
 	NAVIGATION_GROUPS,
 	type NavigationLink,
 	ROLE_LABEL_BY_ROLE,
-	SETTINGS_LINK,
 } from './app-sidebar.constants';
 import { appSidebarStyles } from './app-sidebar.styles';
 
@@ -40,7 +39,6 @@ export function AppSidebar({ user }: AppSidebarProps) {
 	const isLogoActive = isCollapsed || isMobile;
 	const logoLabel = isMobile ? 'Zamknij menu' : 'Rozwiń menu';
 	const closeMobileSidebar = () => setOpenMobile(false);
-	const SettingsIcon = SETTINGS_LINK.icon;
 
 	return (
 		<Sidebar collapsible="icon">
@@ -90,20 +88,6 @@ export function AppSidebar({ user }: AppSidebarProps) {
 
 			<SidebarFooter className={appSidebarStyles.footer}>
 				<SidebarMenu>
-					<SidebarMenuItem>
-						<SidebarMenuButton
-							render={
-								<Link href={SETTINGS_LINK.href} onClick={closeMobileSidebar} />
-							}
-							isActive={pathname.startsWith(SETTINGS_LINK.href)}
-							tooltip={SETTINGS_LINK.label}
-						>
-							<SettingsIcon />
-							<span className={appSidebarStyles.linkLabel}>
-								{SETTINGS_LINK.label}
-							</span>
-						</SidebarMenuButton>
-					</SidebarMenuItem>
 					<SidebarMenuItem>
 						<LogoutButton />
 					</SidebarMenuItem>
