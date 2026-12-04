@@ -6,6 +6,7 @@ import {
 } from 'motion/react';
 import { useElementSize } from '@/shared/hooks/use-element-size';
 import type { TapTarget } from '../camera/use-tap-target';
+import { useNowMs } from './use-now-ms';
 import type { Rect, TraceEntry } from '@/features/returns/model/traces.types';
 import { isTapTargetActive } from '@/features/returns/utils/scan-plan';
 import {
@@ -18,6 +19,7 @@ import {
 } from './scanner-overlay.styles';
 
 const BOX_TTL_MS = 1_500;
+const CLOCK_TICK_MS = 500;
 const BOX_PADDING_RATIO = 0.012;
 const IDLE_RETICLE_WIDTH_RATIO = 0.62;
 const IDLE_RETICLE_HEIGHT_RATIO = 0.42;
@@ -29,7 +31,6 @@ const TAP_MARKER_TRANSITION: Transition = { duration: 0.25, ease: 'easeOut' };
 type ScannerOverlayProps = {
 	entries: TraceEntry[];
 	frameSize: Size;
-	nowMs: number;
 	target: TapTarget | null;
 };
 
@@ -40,9 +41,9 @@ type ScannerOverlayProps = {
 export function ScannerOverlay({
 	entries,
 	frameSize,
-	nowMs,
 	target,
 }: ScannerOverlayProps) {
+	const nowMs = useNowMs(CLOCK_TICK_MS);
 	const { ref, size } = useElementSize<HTMLDivElement>();
 	const shouldReduceMotion = useReducedMotion();
 	const { overlay, box, reticle, tapMarker } = scannerOverlayStyles;

@@ -60,7 +60,6 @@ import { ScannerTraceList } from './scanner-trace-list/scanner-trace-list';
 import { ScannerTypedCandidatesSheet } from './scanner-typed-candidates-sheet/scanner-typed-candidates-sheet';
 import { toManualCandidate } from './trace-search/manual-candidate';
 
-const CLOCK_TICK_MS = 500;
 const MIN_ABORTED_SCAN_MS = 3_000;
 
 type Panel = 'none' | 'manual' | 'candidates' | 'typed' | 'pending';
@@ -92,7 +91,6 @@ export function ReturnsScanner() {
 		suffix: '',
 		candidates: [],
 	});
-	const [nowMs, setNowMs] = useState(0);
 	const [isOcrUnauthorized, setIsOcrUnauthorized] = useState(false);
 	const [isStartRequested, setIsStartRequested] = useState(false);
 	const isCoarsePointer = useIsCoarsePointer();
@@ -176,7 +174,6 @@ export function ReturnsScanner() {
 
 	useEffect(() => {
 		document.addEventListener('pointerdown', unlockAudio, { once: true });
-		const clock = setInterval(() => setNowMs(Date.now()), CLOCK_TICK_MS);
 		beginScan(scanSession);
 		recordScanEvent(scanSession, {
 			type: 'scan.started',
@@ -188,7 +185,6 @@ export function ReturnsScanner() {
 		});
 		return () => {
 			document.removeEventListener('pointerdown', unlockAudio);
-			clearInterval(clock);
 			logAbortedScan();
 			endScan(scanSession);
 		};
@@ -406,7 +402,6 @@ export function ReturnsScanner() {
 			<ScannerOverlay
 				entries={traceSearch.entries}
 				frameSize={camera.frameSize}
-				nowMs={nowMs}
 				target={tapTarget.target}
 			/>
 
