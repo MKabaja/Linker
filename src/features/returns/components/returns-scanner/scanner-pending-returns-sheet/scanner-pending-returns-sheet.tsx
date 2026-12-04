@@ -8,13 +8,10 @@ import {
 } from '@/shared/components/sheet';
 import { usePendingReturns } from './use-pending-returns';
 import type { PendingReturnView } from '@/features/returns/model/typed-number.types';
-import {
-	carrierLabelByCarrier,
-	detectCarrier,
-} from '@/features/returns/utils/carrier';
+import { detectCarrier } from '@/features/returns/utils/carrier';
 import { shortenNumber } from '@/features/returns/utils/trace-format';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
-import { carrierBadgeVariants } from '../carrier-badge.styles';
+import { CarrierBadge } from '../carrier-badge/carrier-badge';
 import { scannerSheetStyles } from '../scanner-sheet.styles';
 import { scannerPendingReturnsSheetStyles } from './scanner-pending-returns-sheet.styles';
 
@@ -127,11 +124,7 @@ function PendingReturnsList({ onPick, onRetry }: PendingReturnsListProps) {
 						</span>
 						{pendingReturn.packageNumber && (
 							<span className={candidateNumberRow}>
-								{carrier && (
-									<span className={carrierBadgeVariants({ carrier })}>
-										{carrierLabelByCarrier[carrier]}
-									</span>
-								)}
+								{carrier && <CarrierBadge carrier={carrier} />}
 								<span>{shortenNumber(pendingReturn.packageNumber)}</span>
 							</span>
 						)}
