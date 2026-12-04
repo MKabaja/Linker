@@ -6,13 +6,10 @@ import {
 	SheetTitle,
 } from '@/shared/components/sheet';
 import type { TypedNumberCandidate } from '@/features/returns/model/typed-number.types';
-import {
-	carrierLabelByCarrier,
-	detectCarrier,
-} from '@/features/returns/utils/carrier';
+import { detectCarrier } from '@/features/returns/utils/carrier';
 import { splitPackageNumber } from '@/features/returns/utils/package-suffix-highlight';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
-import { carrierBadgeVariants } from '../carrier-badge.styles';
+import { CarrierBadge } from '../carrier-badge/carrier-badge';
 import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';
 import { scannerSheetStyles } from '../scanner-sheet.styles';
 import { scannerTypedCandidatesSheetStyles } from './scanner-typed-candidates-sheet.styles';
@@ -87,11 +84,7 @@ export function ScannerTypedCandidatesSheet({
 									/>
 								)}
 								<span className={candidateNumberRow}>
-									{carrier && (
-										<span className={carrierBadgeVariants({ carrier })}>
-											{carrierLabelByCarrier[carrier]}
-										</span>
-									)}
+									{carrier && <CarrierBadge carrier={carrier} />}
 									{candidate.returnReference ? (
 										<span className={candidateNumberTail}>
 											Zwrot {candidate.returnReference}

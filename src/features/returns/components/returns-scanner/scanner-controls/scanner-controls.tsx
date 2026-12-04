@@ -8,7 +8,7 @@ import {
 	carrierLabelByCarrier,
 } from '@/features/returns/utils/carrier';
 import { viewLabelByView } from '../camera/camera-stream';
-import { carrierBadgeVariants } from '../carrier-badge.styles';
+import { carrierBadgeVariants } from '../carrier-badge/carrier-badge.styles';
 import { scannerGlassStyles } from '../scanner-glass.styles';
 import { scannerControlsStyles } from './scanner-controls.styles';
 
