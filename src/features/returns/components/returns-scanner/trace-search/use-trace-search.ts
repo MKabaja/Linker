@@ -180,4 +180,9 @@ function useTraceSearch({
 	return { entries, result, problem, addReads, searchReads, stop, resume };
 }
 
-export { type AutoMatch, type SearchProblem, useTraceSearch };
+export {
+	type AutoMatch,
+	type SearchProblem,
+	type UseTraceSearchResult,
+	useTraceSearch,
+};
