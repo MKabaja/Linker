@@ -18,8 +18,12 @@ Integracja produktów Primavera z BaseLinkerem. Stack: Next.js 16.3 (App Router,
 - `npm run lint:fix` — Biome (lint + format + importy); `npm run lint` bez zapisu
 - `npm run typecheck` — `tsc --noEmit`; gdy brakuje typów `LayoutProps`/`PageProps`, najpierw `npx next typegen`
 - `npm run build` — pełny build
+- `npm test` — Vitest; pojedynczy plik: `npx vitest run <ścieżka>`
+- `npm run bench` — pomiar czasu punktacji, uruchamiany ręcznie (poza `npm test`)
 
-Gotowe = `lint:fix` i `typecheck` bez błędów, przy większych zmianach także `build`. Podawaj rzeczywiste wyniki. Testów (frameworka) jeszcze nie ma.
+Gotowe = `lint:fix`, `typecheck` i `npm test` bez błędów, przy większych zmianach także `build`. Podawaj rzeczywiste wyniki.
+
+Testy leżą obok pliku (`x.test.ts`) i sprawdzają tylko reguły biznesowe i bezpieczeństwa w czystych funkcjach; bez testów renderowania, konfiguracji i trywialnych mapowań.
 
 ## Komunikacja i sposób pracy
 
