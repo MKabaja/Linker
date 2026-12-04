@@ -17,7 +17,6 @@ import { saveScanLogAction } from '@/features/returns/actions';
 import type { SearchCandidate } from '@/features/returns/model/order-search.types';
 import type { CreateReturnInput } from '@/features/returns/model/returns.schemas';
 import type { ScanLogInput } from '@/features/returns/model/scan-log.schemas';
-import type { TraceEntry } from '@/features/returns/model/traces.types';
 import type {
 	PendingReturnView,
 	TypedNumberCandidate,
