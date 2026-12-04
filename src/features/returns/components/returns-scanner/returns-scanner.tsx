@@ -22,19 +22,13 @@ import type {
 	TypedNumberCandidate,
 } from '@/features/returns/model/typed-number.types';
 import { decideCameraStart } from '@/features/returns/utils/camera-start';
-import {
-	type Carrier,
-	detectCarrier,
-	isInpostReturnNumber,
-} from '@/features/returns/utils/carrier';
+import type { Carrier } from '@/features/returns/utils/carrier';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
 import { MIN_SUFFIX_LENGTH } from '@/features/returns/utils/package-suffix-search';
-import {
-	readFromBarcode,
-	readsFromManual,
-} from '@/features/returns/utils/read-classifier';
+import { readsFromManual } from '@/features/returns/utils/read-classifier';
 import { pickScannedLabel } from '@/features/returns/utils/scanned-label';
 import type { DetectedCode } from './barcode/barcode-reader';
+import { toBarcodeReadout } from './barcode/barcode-readout';
 import { playHitFeedback, unlockAudio } from './feedback/scanner-feedback';
 import { showDuplicateToast, showMatchToast } from './feedback/scanner-toast';
 import { returnsScannerStyles } from './returns-scanner.styles';
@@ -191,18 +185,19 @@ export function ReturnsScanner() {
 	}, [scanSession]);
 
 	function handleCodes(codes: DetectedCode[]) {
-		const reads = tapTarget.preferAimed(codes).flatMap(({ value, bbox }) => {
-			const carrier = detectCarrier(value);
+		const { reads, carriers, returnLabelBoxes } = toBarcodeReadout(
+			tapTarget.preferAimed(codes),
+		);
+		for (const carrier of carriers) {
 			diagnostics.noteCarrier(carrier);
-			if (carrier) {
-				setDetectedCarrier(carrier);
-			}
-			if (isInpostReturnNumber(normalizeCode(value))) {
-				ocrLoop.noteReturnLabel(bbox);
-			}
-			const read = readFromBarcode(value, bbox);
-			return read ? [read] : [];
-		});
+		}
+		const lastCarrier = carriers.at(-1);
+		if (lastCarrier) {
+			setDetectedCarrier(lastCarrier);
+		}
+		for (const bbox of returnLabelBoxes) {
+			ocrLoop.noteReturnLabel(bbox);
+		}
 		traceSearch.addReads(reads);
 	}
 
