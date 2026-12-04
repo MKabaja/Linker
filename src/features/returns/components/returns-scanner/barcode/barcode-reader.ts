@@ -1,5 +1,5 @@
 import type { Rect } from '@/features/returns/model/traces.types';
-import { createWorkerClient } from './worker-client';
+import { createWorkerClient } from '@/shared/lib/worker-client';
 
 const DETECT_TIMEOUT_MS = 3_000;
 const START_TIMEOUT_MS = 15_000;

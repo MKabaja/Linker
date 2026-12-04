@@ -7,7 +7,7 @@ import {
 	useRef,
 	useState,
 } from 'react';
-import type { TapTarget } from './use-tap-target';
+import type { TapTarget } from '../camera/use-tap-target';
 import { ocrResponseSchema } from '@/features/returns/model/ocr.schemas';
 import type { OcrResponse } from '@/features/returns/model/ocr.types';
 import type { RawRead, Rect } from '@/features/returns/model/traces.types';
@@ -26,12 +26,12 @@ import {
 	regionAroundPoint,
 	stripRegionBelowDataMatrix,
 } from '@/features/returns/utils/scanner-geometry';
+import type { ScanDiagnostics } from '../scan-log/scan-diagnostics';
 import {
 	type CapturedFrame,
 	createFramePipeline,
 	type FramePipeline,
 } from './frame-pipeline';
-import type { ScanDiagnostics } from './scan-diagnostics';
 
 const TICK_MS = 250;
 const BACKOFF_MS = 1_000;

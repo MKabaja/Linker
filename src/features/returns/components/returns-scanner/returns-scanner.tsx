@@ -6,11 +6,14 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useIsCoarsePointer } from '@/shared/hooks/use-is-coarse-pointer';
 import { useWakeLock } from '@/shared/hooks/use-wake-lock';
-import { useBarcodeLoop } from './use-barcode-loop';
-import { useCamera } from './use-camera';
-import { useOcrLoop } from './use-ocr-loop';
-import { useTapTarget } from './use-tap-target';
-import { type AutoMatch, useTraceSearch } from './use-trace-search';
+import { useBarcodeLoop } from './barcode/use-barcode-loop';
+import { useCamera } from './camera/use-camera';
+import { useTapTarget } from './camera/use-tap-target';
+import { useOcrLoop } from './ocr/use-ocr-loop';
+import {
+	type AutoMatch,
+	useTraceSearch,
+} from './trace-search/use-trace-search';
 import {
 	createReturnAction,
 	saveScanLogAction,
@@ -39,22 +42,26 @@ import {
 	readsFromManual,
 } from '@/features/returns/utils/read-classifier';
 import { pickScannedLabel } from '@/features/returns/utils/scanned-label';
-import type { DetectedCode } from './barcode-reader';
-import { toManualCandidate } from './manual-candidate';
+import type { DetectedCode } from './barcode/barcode-reader';
+import { playHitFeedback, unlockAudio } from './feedback/scanner-feedback';
+import { showDuplicateToast, showMatchToast } from './feedback/scanner-toast';
 import { returnsScannerStyles } from './returns-scanner.styles';
-import { createScanDiagnostics } from './scan-diagnostics';
-import { beginScan, endScan, recordScanEvent } from './scan-event-recorder';
-import { buildScanFinishedEvent } from './scan-events';
-import { ScannerCandidatesSheet } from './scanner-candidates-sheet';
-import { ScannerControls } from './scanner-controls';
-import { playHitFeedback, unlockAudio } from './scanner-feedback';
-import { ScannerManualEntrySheet } from './scanner-manual-entry-sheet';
-import { ScannerOverlay } from './scanner-overlay';
-import { ScannerPendingReturnsSheet } from './scanner-pending-returns-sheet';
-import { ScannerStartScreen } from './scanner-start-screen';
-import { showDuplicateToast, showMatchToast } from './scanner-toast';
-import { ScannerTraceList } from './scanner-trace-list';
-import { ScannerTypedCandidatesSheet } from './scanner-typed-candidates-sheet';
+import { createScanDiagnostics } from './scan-log/scan-diagnostics';
+import {
+	beginScan,
+	endScan,
+	recordScanEvent,
+} from './scan-log/scan-event-recorder';
+import { buildScanFinishedEvent } from './scan-log/scan-events';
+import { ScannerCandidatesSheet } from './scanner-candidates-sheet/scanner-candidates-sheet';
+import { ScannerControls } from './scanner-controls/scanner-controls';
+import { ScannerManualEntrySheet } from './scanner-manual-entry-sheet/scanner-manual-entry-sheet';
+import { ScannerOverlay } from './scanner-overlay/scanner-overlay';
+import { ScannerPendingReturnsSheet } from './scanner-pending-returns-sheet/scanner-pending-returns-sheet';
+import { ScannerStartScreen } from './scanner-start-screen/scanner-start-screen';
+import { ScannerTraceList } from './scanner-trace-list/scanner-trace-list';
+import { ScannerTypedCandidatesSheet } from './scanner-typed-candidates-sheet/scanner-typed-candidates-sheet';
+import { toManualCandidate } from './trace-search/manual-candidate';
 
 const SAVE_TIMEOUT_MS = 15_000;
 const CLOCK_TICK_MS = 500;

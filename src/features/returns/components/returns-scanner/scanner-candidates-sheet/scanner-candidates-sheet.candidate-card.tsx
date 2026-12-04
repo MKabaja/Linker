@@ -8,9 +8,9 @@ import type {
 import {
 	confidenceBadgeVariants,
 	scannerSheetStyles,
-} from './returns-scanner.styles';
-import { ScannerCandidateProducts } from './scanner-candidate-products';
-import { ScannerExistingReturnNote } from './scanner-existing-return-note';
+} from '../returns-scanner.styles';
+import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';
+import { ScannerCandidateProducts } from './scanner-candidates-sheet.candidate-products';
 
 type LevelLabelByLevel = Record<ConfidenceLevel, string>;
 

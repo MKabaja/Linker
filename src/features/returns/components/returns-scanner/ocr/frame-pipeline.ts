@@ -1,7 +1,7 @@
 import type { Rect } from '@/features/returns/model/traces.types';
 import type { FrameCrop } from '@/features/returns/utils/scanner-geometry';
+import { createWorkerClient } from '@/shared/lib/worker-client';
 import type { GateResult } from './frame-gate';
-import { createWorkerClient } from './worker-client';
 
 const GATE_WIDTH_PX = 160;
 const OCR_FRAME_WIDTH_PX = 1280;

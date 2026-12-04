@@ -1,6 +1,6 @@
+import type { WorkerReply } from '@/shared/lib/worker-client';
 import { createFrameGate } from './frame-gate';
 import type { FrameRequest } from './frame-pipeline';
-import type { WorkerReply } from './worker-client';
 
 const JPEG_QUALITY = 0.75;
 

@@ -9,8 +9,8 @@ import {
 import { useCandidateProducts } from './use-candidate-products';
 import type { SearchCandidate } from '@/features/returns/model/order-search.types';
 import { estimateMatchConfidence } from '@/features/returns/utils/match-confidence';
-import { scannerSheetStyles } from './returns-scanner.styles';
-import { ScannerCandidateCard } from './scanner-candidate-card';
+import { scannerSheetStyles } from '../returns-scanner.styles';
+import { ScannerCandidateCard } from './scanner-candidates-sheet.candidate-card';
 
 const MAX_VISIBLE_CANDIDATES = 3;
 

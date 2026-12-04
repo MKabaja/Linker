@@ -11,12 +11,12 @@ import type {
 	TraceEntry,
 } from '@/features/returns/model/traces.types';
 import { createTraceCollector } from '@/features/returns/utils/trace-collector';
-import { recordScanEvent } from './scan-event-recorder';
+import { recordScanEvent } from '../scan-log/scan-event-recorder';
 import {
 	buildReadEvents,
 	buildTraceStateEvents,
 	type TraceStateByTraceId,
-} from './scan-events';
+} from '../scan-log/scan-events';
 
 const SEARCH_URL = '/api/returns/search';
 const REQUEST_TIMEOUT_MS = 10_000;

@@ -5,7 +5,7 @@ import {
 	useReducedMotion,
 } from 'motion/react';
 import { useElementSize } from '@/shared/hooks/use-element-size';
-import type { TapTarget } from './use-tap-target';
+import type { TapTarget } from '../camera/use-tap-target';
 import type { Rect, TraceEntry } from '@/features/returns/model/traces.types';
 import { isTapTargetActive } from '@/features/returns/utils/scan-plan';
 import {
@@ -15,7 +15,7 @@ import {
 import {
 	boxStyleByTraceState,
 	returnsScannerStyles,
-} from './returns-scanner.styles';
+} from '../returns-scanner.styles';
 
 const BOX_TTL_MS = 1_500;
 const BOX_PADDING_RATIO = 0.012;
