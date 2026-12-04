@@ -3,7 +3,6 @@ import { z } from 'zod';
 
 type ReturnsConfig = {
 	isSyncEnabled: boolean;
-	/** `null`, gdy `SYNC_SECRET` nie jest ustawiony: każde wywołanie synchronizacji jest odrzucane. */
 	syncSecret: string | null;
 };
 

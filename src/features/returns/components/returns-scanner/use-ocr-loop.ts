@@ -73,7 +73,6 @@ type UseOcrLoopOptions = {
 	videoRef: RefObject<HTMLVideoElement | null>;
 	isEnabled: boolean;
 	isPaused: boolean;
-	/** Identyfikator skanu dla serwera: najwyżej jedna czekająca klatka z tego telefonu. */
 	scanSession: string;
 	diagnostics: ScanDiagnostics;
 	onReads: (reads: RawRead[]) => void;
@@ -81,9 +80,7 @@ type UseOcrLoopOptions = {
 };
 
 type UseOcrLoopResult = {
-	/** Zgłasza kod zwrotny InPost (DataMatrix); przez 3 s co 0,5 s czytany jest pasek pod nim. */
 	noteReturnLabel: (bbox: Rect | undefined) => void;
-	/** Kieruje OCR na tapnięty cel: przez 5 s zamiast zwykłych klatek idzie pas wokół punktu, pierwszy bez bramki. */
 	aimAt: (target: TapTarget) => void;
 	hasReturnLabel: boolean;
 };
@@ -132,9 +129,7 @@ function useOcrLoop({
 		async function tick() {
 			try {
 				await runTick(controller.signal);
-			} catch {
-				// Zrzut klatki albo wątek chwilowo zawiódł: kolejna próba przy następnym takcie.
-			}
+			} catch {}
 			if (!controller.signal.aborted) {
 				timer = setTimeout(() => void tick(), TICK_MS);
 			}

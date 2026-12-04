@@ -15,16 +15,13 @@ type OcrScheduleState = {
 	lastFullAtMs: number;
 	lastStripAtMs: number;
 	backoffUntilMs: number;
-	/** Kiedy ostatnio widziano kod zwrotny InPost; `null`, gdy nie widziano. */
 	returnLabelSeenAtMs: number | null;
 };
 
-/** `first`: pierwsza klatka po tapnięciu, bez bramki; `next`: kolejna, przez bramkę; `wait`: cel aktywny, ale jeszcze nie teraz. */
 type TargetFrame = 'first' | 'next' | 'wait';
 
 type TargetScheduleState = {
 	nowMs: number;
-	/** Kiedy użytkownik tapnął cel; `null`, gdy nie tapnął. */
 	tappedAtMs: number | null;
 	lastTargetAtMs: number;
 	backoffUntilMs: number;

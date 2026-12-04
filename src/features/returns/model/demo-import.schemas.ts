@@ -31,7 +31,6 @@ const demoReturnSchema = z.object({
 		.max(MAX_RETURN_ITEMS),
 });
 
-/** Plik `returns.json` z demo: tablica rekordów albo obiekt z rekordami jako wartościami. */
 const demoReturnsFileSchema = z
 	.union([z.array(z.unknown()), z.record(z.string(), z.unknown())])
 	.transform((records) =>

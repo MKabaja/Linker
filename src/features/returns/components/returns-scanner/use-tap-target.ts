@@ -11,7 +11,6 @@ import {
 
 const PRIMARY_BUTTON = 0;
 
-/** Tapnięty cel w układzie klatki wideo. */
 type TapTarget = { point: Point; tappedAtMs: number };
 
 type UseTapTargetOptions = {
@@ -21,7 +20,6 @@ type UseTapTargetOptions = {
 type UseTapTargetResult = {
 	target: TapTarget | null;
 	aimFromPointer: (event: PointerEvent<HTMLVideoElement>) => void;
-	/** Przy aktywnym celu z kilku kodów zostawia ten najbliżej punktu; inaczej zwraca listę bez zmian. */
 	preferAimed: <Located extends { bbox?: Rect }>(codes: Located[]) => Located[];
 };
 

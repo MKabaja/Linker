@@ -7,7 +7,6 @@ type RevealTag = 'div' | 'section' | 'li' | 'tr';
 
 type RevealProps = {
 	as?: RevealTag;
-	/** Numer w kolejce wejścia; im wyższy, tym później element się pojawia (do `MAX_STAGGER_STEPS` kroków). */
 	order?: number;
 	className?: string;
 	children: ReactNode;

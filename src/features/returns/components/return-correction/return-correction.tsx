@@ -8,9 +8,7 @@ import { returnCorrectionStyles } from './return-correction.styles';
 type ReturnCorrectionProps = {
 	returnId: number;
 	isIssued: boolean;
-	/** Blokuje zmianę, np. gdy zwrot jest usunięty. */
 	isDisabled: boolean;
-	/** Kto i kiedy zaznaczył; `null`, gdy korekta nie jest wystawiona. */
 	issuedLabel: string | null;
 };
 

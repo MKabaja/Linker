@@ -29,7 +29,6 @@ describe('mapRectToCover', () => {
 			container: { width: 400, height: 900 },
 		});
 
-		// skala 0,75 (wysokość), klatka 1200 px szeroka, 800 px przycięte symetrycznie
 		expect(result).toEqual({ x: 200, y: 450, width: 120, height: 90 });
 	});
 

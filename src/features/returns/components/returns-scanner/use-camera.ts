@@ -36,7 +36,6 @@ type CameraStatus =
 
 type UseCameraOptions = {
 	videoRef: RefObject<HTMLVideoElement | null>;
-	/** Aparat jest otwarty tylko, gdy `true`; zmiana na `false` go zamyka. */
 	isEnabled: boolean;
 	onRestart: () => void;
 	onCameraLabel: (label: string) => void;
@@ -51,13 +50,9 @@ type UseCameraResult = {
 	toggleView: () => void;
 	zoom: ZoomState | null;
 	changeZoomBy: (direction: 1 | -1) => void;
-	/** Best-effort ostrość na punkcie klatki wideo; po 2,5 s powrót do ciągłego autofokusu. Bez wsparcia aparatu nic nie robi. */
 	focusAt: (point: Point) => void;
-	/** Rozmiar klatki wideo w pikselach (do przeliczenia ramek na ekran). */
 	frameSize: { width: number; height: number };
-	/** Ponowne otwarcie aparatu bez przeładowania strony. */
 	retry: () => void;
-	/** Zamyka aparat od razu (przed zapisem zwrotu), nie czekając na kolejny render. */
 	close: () => void;
 };
 
@@ -176,7 +171,6 @@ function useCamera({
 			try {
 				await attach();
 			} catch {
-				// Kolejna próba przy następnym sprawdzeniu.
 			} finally {
 				isRestarting = false;
 			}

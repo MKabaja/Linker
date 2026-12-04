@@ -38,9 +38,6 @@ const ALTERNATIVES_CODE = -2;
 
 const confusionTable = buildConfusionTable();
 
-/**
- * Wzorzec przygotowany do szybkiego porównania: kod znaku na pozycję (`-1` dziura, `-2` alternatywy).
- */
 type CompiledPattern = { codes: Int32Array; slots: Pattern };
 
 /**

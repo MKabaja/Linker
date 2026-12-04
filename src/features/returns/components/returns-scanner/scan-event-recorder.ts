@@ -96,9 +96,7 @@ async function postBatch(batch: ClientEvent[]): Promise<void> {
 			method: 'POST',
 			body: JSON.stringify({ events: batch }),
 		});
-	} catch {
-		// Dziennik jest pomocniczy: utracona paczka nie może przeszkadzać w pracy.
-	}
+	} catch {}
 }
 
 function beaconAllEvents(): void {

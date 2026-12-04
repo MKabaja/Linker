@@ -42,27 +42,15 @@ const weightBySource: WeightBySource = {
 
 type TraceCollectorOptions = {
 	shop?: ShopMatchingConfig;
-	/** Zegar w ms dla `TraceEntry.seenAt`; domyślnie `Date.now`. */
 	now?: () => number;
 };
 
 type TraceCollector = {
-	/** Dodaje odczyty i zwraca tropy nowe albo ze zmienionym wzorcem. */
 	addReads: (reads: RawRead[]) => TraceEntry[];
 	entries: () => TraceEntry[];
-	/**
-	 * Zwraca tropy gotowe do punktacji; odczyty OCR krótkich numerów i telefonów dopiero po 2 głosach.
-	 * Numer paczki z jednego odczytu OCR ma `isSingleOcrRead`; gdy dał kandydatów, drugi zgodny głos zmienia jego wersję.
-	 */
 	queries: () => TraceQuery[];
-	/** Sprawdza, czy zestaw tropów albo ich wzorce zmieniły się od ostatniego `markResult`. */
 	needsSearch: () => boolean;
-	/**
-	 * Ustawia stany tropów według wyniku punktacji; wynik dla starszej wersji wzorca jest pomijany.
-	 * `searched` to tropy faktycznie wysłane, domyślnie `result.traces`.
-	 */
 	markResult: (result: ScoreResult, searched?: TraceQuery[]) => void;
-	/** Szuka tropu po identyfikatorze z wyniku punktacji (`t3@2`) albo samym `t3`. */
 	entryByTraceId: (traceId: string) => TraceEntry | undefined;
 };
 

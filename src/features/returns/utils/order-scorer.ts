@@ -47,10 +47,6 @@ const kindSlotByKind: KindSlotByKind = {
 };
 const KIND_COUNT = Object.keys(kindSlotByKind).length;
 
-/**
- * Najlepsze bity każdego rodzaju tropu na zamówienie i indeks tropu, który je dał,
- * w płaskich tablicach `orderIndex * KIND_COUNT + slot`.
- */
 type KindScores = { bits: Float64Array; traceIndex: Int32Array };
 
 /**

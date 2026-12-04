@@ -7,7 +7,6 @@ import { ReturnNavigationKeys } from './return-navigation.keys';
 import { returnNavigationStyles } from './return-navigation.styles';
 
 type ReturnNavigationProps = ReturnNeighbors & {
-	/** Część adresu `?…` z zakresem listy, z której wszedł użytkownik; zachowują ją wszystkie linki. */
 	listSearch: ReturnsListSearch;
 };
 

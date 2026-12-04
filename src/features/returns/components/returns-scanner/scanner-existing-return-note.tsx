@@ -4,9 +4,6 @@ import { scannerSheetStyles } from './returns-scanner.styles';
 
 type ScannerExistingReturnNoteProps = { existingReturn: ExistingReturn };
 
-/**
- * Czerwony znacznik zamówienia, dla którego zwrot już przyjęto: data i osoba, a po usunięciu także kto i kiedy.
- */
 export function ScannerExistingReturnNote({
 	existingReturn,
 }: ScannerExistingReturnNoteProps) {

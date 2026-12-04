@@ -22,7 +22,6 @@ import {
 
 type ReturnsDayTableProps = {
 	returns: ReturnRecord[];
-	/** Zakres listy; trafia do linków szczegółów, żeby szczegół szedł w tej samej kolejności. */
 	listScope: ReturnsListScope;
 	imageUrlByItemIdPromise: Promise<ImageUrlByItemId>;
 };

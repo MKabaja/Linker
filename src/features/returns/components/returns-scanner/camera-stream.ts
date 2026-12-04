@@ -253,9 +253,7 @@ function readSavedView(): CameraView {
 function saveView(view: CameraView): void {
 	try {
 		localStorage.setItem(viewStorageKey, view);
-	} catch {
-		// Brak dostępu do pamięci przeglądarki: widok nie zostanie zapamiętany.
-	}
+	} catch {}
 }
 
 export {

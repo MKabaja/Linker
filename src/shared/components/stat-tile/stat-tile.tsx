@@ -7,9 +7,7 @@ type StatTileProps = {
 	value: string | number;
 	hint?: string;
 	variant?: 'bar' | 'card';
-	/** Zamienia kafel w link (cały kafel jest klikalny). */
 	href?: Route;
-	/** Zaznacza kafel-link jako włączony filtr. */
 	isActive?: boolean;
 };
 

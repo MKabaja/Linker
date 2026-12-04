@@ -6,10 +6,6 @@ type Point = { x: number; y: number };
 
 type CoverPointInput = { point: Point; frame: Size; container: Size };
 
-/**
- * Przesunięcie i skala, z jaką klatka wysłana do OCR (`scale`, początek wycinka w `offsetX`/`offsetY`)
- * wróciła na układ współrzędnych wideo.
- */
 type FrameCrop = { scale: number; offsetX: number; offsetY: number };
 
 const SQUARE_MIN_RATIO = 0.7;

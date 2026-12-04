@@ -7,7 +7,6 @@ const MOBILE_USER_AGENT = /Android|iPhone|iPad|iPod|Mobile/i;
 type WakeLockIssue = 'denied' | 'released';
 
 type UseWakeLockOptions = {
-	/** Wywoływany, gdy system odmówi blokady (`denied`) albo ją zdejmie (`released`). */
 	onIssue?: (issue: WakeLockIssue) => void;
 };
 

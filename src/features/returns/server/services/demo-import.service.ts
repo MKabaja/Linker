@@ -12,9 +12,7 @@ import {
 type DemoImportSummary = {
 	total: number;
 	invalid: number;
-	/** Zamówienia, które już mają zwrot w bazie albo powtarzają się w pliku. */
 	alreadyExisting: number;
-	/** W podglądzie: ile zostałoby zaimportowanych. */
 	imported: number;
 };
 

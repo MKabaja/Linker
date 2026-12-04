@@ -37,7 +37,6 @@ const defaultShopMatchingConfig: ShopMatchingConfig = {
 
 const BONUS_TRACE_ID = 'bonus';
 
-/** `order_source` syntetycznych zamówień z `npm run returns:seed`; po nim `--clear` je rozpoznaje i usuwa. */
 const SEED_ORDER_SOURCE = 'seed';
 
 const BASELINKER_PANEL_ORDER_URL =

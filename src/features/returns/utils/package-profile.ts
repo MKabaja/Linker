@@ -12,10 +12,6 @@ const MIN_DIGIT_SHARE = 0.02;
 const MAX_STRUCTURAL_DIGITS = 2;
 const DIGITS = '0123456789';
 
-/**
- * Profil pozycji 24-cyfrowych numerów o wspólnym początku: cyfry spotykane na każdej pozycji
- * (od 2% numerów) i czy pozycja jest strukturalna (najwyżej 2 takie cyfry, więc nie odróżnia numerów).
- */
 type PackageProfile = { allowedDigits: string[]; isStructural: boolean[] };
 
 type PackageProfileByHead = Map<string, PackageProfile>;

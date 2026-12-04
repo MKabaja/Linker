@@ -8,7 +8,6 @@ const INDEX_TTL_MILLISECONDS = 2 * 60_000;
 type IndexedOrdersCache = {
 	orders: IndexedOrder[] | null;
 	loadedAt: number;
-	/** Rośnie przy każdym unieważnieniu; wczytanie rozpoczęte przed nim nie jest uznawane za świeże. */
 	generation: number;
 	pendingLoad: Promise<IndexedOrder[]> | null;
 };
