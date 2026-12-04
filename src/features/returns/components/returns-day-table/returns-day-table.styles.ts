@@ -14,6 +14,7 @@ export const returnsDayTableStyles = {
 		'font-medium text-main outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-brand',
 	interactive: 'relative z-10 inline-flex',
 	codeCell: 'whitespace-nowrap',
+	productsCell: 'py-2',
 	correctionCell: 'whitespace-nowrap',
 	quantityCell: 'whitespace-nowrap tabular-nums',
 	noteCell: 'w-full max-w-xs truncate text-dim',

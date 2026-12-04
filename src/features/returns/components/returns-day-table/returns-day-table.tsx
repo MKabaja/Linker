@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { BaseLinkerOrderLink } from '@/features/returns/components/baselinker-order-link';
 import { CopyableOrderValue } from '@/features/returns/components/copyable-order-value';
 import { ReturnKindChip } from '@/features/returns/components/return-kind-chip';
+import { ReturnedProducts } from '@/features/returns/components/returned-products';
 import { Reveal } from '@/shared/components/reveal';
+import type { ImageUrlByItemId } from '@/features/returns/model/product-images.types';
 import type {
 	ReturnCorrection,
 	ReturnRecord,
@@ -22,6 +24,7 @@ type ReturnsDayTableProps = {
 	returns: ReturnRecord[];
 	/** Zakres listy; trafia do linków szczegółów, żeby szczegół szedł w tej samej kolejności. */
 	listScope: ReturnsListScope;
+	imageUrlByItemIdPromise: Promise<ImageUrlByItemId>;
 };
 
 type CorrectionCellProps = { correction: ReturnCorrection | null };
@@ -29,6 +32,7 @@ type CorrectionCellProps = { correction: ReturnCorrection | null };
 const columnLabels = [
 	'Godzina',
 	'Zamówienie',
+	'Produkty',
 	'Rodzaj',
 	'Sztuki',
 	'Korekta',
@@ -38,7 +42,11 @@ const columnLabels = [
 	'Notatka',
 ];
 
-export function ReturnsDayTable({ returns, listScope }: ReturnsDayTableProps) {
+export function ReturnsDayTable({
+	returns,
+	listScope,
+	imageUrlByItemIdPromise,
+}: ReturnsDayTableProps) {
 	const {
 		wrapper,
 		tableElement,
@@ -51,6 +59,7 @@ export function ReturnsDayTable({ returns, listScope }: ReturnsDayTableProps) {
 		rowLink,
 		interactive,
 		codeCell,
+		productsCell,
 		quantityCell,
 		correctionCell,
 		noteCell,
@@ -103,6 +112,14 @@ export function ReturnsDayTable({ returns, listScope }: ReturnsDayTableProps) {
 							<td className={bodyCell}>
 								<span className={interactive}>
 									<BaseLinkerOrderLink orderId={returnRecord.orderId} />
+								</span>
+							</td>
+							<td className={`${bodyCell} ${productsCell}`}>
+								<span className={interactive}>
+									<ReturnedProducts
+										items={returnRecord.items}
+										imageUrlByItemIdPromise={imageUrlByItemIdPromise}
+									/>
 								</span>
 							</td>
 							<td className={bodyCell}>
