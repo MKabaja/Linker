@@ -14,8 +14,8 @@ import {
 } from '@/features/returns/utils/scanner-geometry';
 import {
 	boxStyleByTraceState,
-	returnsScannerStyles,
-} from '../returns-scanner.styles';
+	scannerOverlayStyles,
+} from './scanner-overlay.styles';
 
 const BOX_TTL_MS = 1_500;
 const BOX_PADDING_RATIO = 0.012;
@@ -45,7 +45,7 @@ export function ScannerOverlay({
 }: ScannerOverlayProps) {
 	const { ref, size } = useElementSize<HTMLDivElement>();
 	const shouldReduceMotion = useReducedMotion();
-	const { overlay, box, reticle, tapMarker } = returnsScannerStyles;
+	const { overlay, box, reticle, tapMarker } = scannerOverlayStyles;
 
 	const visibleBoxes = entries.flatMap((entry) => {
 		if (!entry.bbox || nowMs - entry.seenAt >= BOX_TTL_MS) {

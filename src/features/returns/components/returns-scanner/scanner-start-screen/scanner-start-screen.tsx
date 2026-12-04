@@ -1,7 +1,8 @@
 import { cn } from 'cn';
 import { Camera, Keyboard } from 'lucide-react';
 import Link from 'next/link';
-import { returnsScannerStyles } from '../returns-scanner.styles';
+import { scannerGlassStyles } from '../scanner-glass.styles';
+import { scannerStartScreenStyles } from './scanner-start-screen.styles';
 
 type ScannerStartScreenProps = {
 	onStart: () => void;
@@ -16,14 +17,9 @@ export function ScannerStartScreen({
 	onStart,
 	onOpenManualEntry,
 }: ScannerStartScreenProps) {
-	const {
-		startScreen,
-		startTitle,
-		startHint,
-		startActions,
-		glassButton,
-		glassButtonAccent,
-	} = returnsScannerStyles;
+	const { startScreen, startTitle, startHint, startActions } =
+		scannerStartScreenStyles;
+	const { glassButton, glassButtonAccent } = scannerGlassStyles;
 
 	return (
 		<div className={startScreen}>

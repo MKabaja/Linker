@@ -8,10 +8,9 @@ import {
 	carrierLabelByCarrier,
 } from '@/features/returns/utils/carrier';
 import { viewLabelByView } from '../camera/camera-stream';
-import {
-	carrierBadgeVariants,
-	returnsScannerStyles,
-} from '../returns-scanner.styles';
+import { carrierBadgeVariants } from '../carrier-badge.styles';
+import { scannerGlassStyles } from '../scanner-glass.styles';
+import { scannerControlsStyles } from './scanner-controls.styles';
 
 type ScannerControlsProps = {
 	camera: UseCameraResult;
@@ -36,12 +35,12 @@ export function ScannerControls({
 		statusDot,
 		statusText: statusTextStyle,
 		visuallyHidden,
-		glassButton,
 		glassButtonStacked,
 		zoomGroup,
 		actions,
 		bottomBar,
-	} = returnsScannerStyles;
+	} = scannerControlsStyles;
+	const { glassButton } = scannerGlassStyles;
 	const { zoom } = camera;
 	const stackedButton = cn(glassButton, glassButtonStacked);
 

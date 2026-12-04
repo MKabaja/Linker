@@ -55,6 +55,7 @@ import {
 import { buildScanFinishedEvent } from './scan-log/scan-events';
 import { ScannerCandidatesSheet } from './scanner-candidates-sheet/scanner-candidates-sheet';
 import { ScannerControls } from './scanner-controls/scanner-controls';
+import { scannerGlassStyles } from './scanner-glass.styles';
 import { ScannerManualEntrySheet } from './scanner-manual-entry-sheet/scanner-manual-entry-sheet';
 import { ScannerOverlay } from './scanner-overlay/scanner-overlay';
 import { ScannerPendingReturnsSheet } from './scanner-pending-returns-sheet/scanner-pending-returns-sheet';
@@ -405,8 +406,8 @@ export function ReturnsScanner() {
 			camera.status.kind === 'error' ? camera.status.message : null,
 		problem: isOcrUnauthorized ? 'unauthorized' : traceSearch.problem,
 	});
-	const { root, video, centerNotice, glassButton, glassButtonAccent } =
-		returnsScannerStyles;
+	const { root, video, centerNotice } = returnsScannerStyles;
+	const { glassButton, glassButtonAccent } = scannerGlassStyles;
 
 	if (cameraStart === 'unknown') {
 		return <div className={root} />;

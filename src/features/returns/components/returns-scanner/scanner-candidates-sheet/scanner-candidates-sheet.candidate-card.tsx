@@ -5,12 +5,13 @@ import type {
 	ConfidenceLevel,
 	MatchConfidence,
 } from '@/features/returns/utils/match-confidence';
+import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';
+import { scannerSheetStyles } from '../scanner-sheet.styles';
+import { ScannerCandidateProducts } from './scanner-candidates-sheet.candidate-products';
 import {
 	confidenceBadgeVariants,
-	scannerSheetStyles,
-} from '../returns-scanner.styles';
-import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';
-import { ScannerCandidateProducts } from './scanner-candidates-sheet.candidate-products';
+	scannerCandidatesSheetStyles,
+} from './scanner-candidates-sheet.styles';
 
 type LevelLabelByLevel = Record<ConfidenceLevel, string>;
 
@@ -45,8 +46,6 @@ export function ScannerCandidateCard({
 }: ScannerCandidateCardProps) {
 	const {
 		candidateCard,
-		candidateHeader,
-		candidateId,
 		candidateReasons,
 		weakNote,
 		weakNoteIcon,
@@ -54,7 +53,8 @@ export function ScannerCandidateCard({
 		productsToggle,
 		productsToggleIcon,
 		pickButton,
-	} = scannerSheetStyles;
+	} = scannerCandidatesSheetStyles;
+	const { candidateHeader, candidateId } = scannerSheetStyles;
 	const productsId = `candidate-products-${candidate.orderId}`;
 	const reasons = candidate.reasons.map((reason) => reason.label).join(' · ');
 

@@ -12,11 +12,10 @@ import {
 } from '@/features/returns/utils/carrier';
 import { splitPackageNumber } from '@/features/returns/utils/package-suffix-highlight';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
-import {
-	carrierBadgeVariants,
-	scannerSheetStyles,
-} from '../returns-scanner.styles';
+import { carrierBadgeVariants } from '../carrier-badge.styles';
 import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';
+import { scannerSheetStyles } from '../scanner-sheet.styles';
+import { scannerTypedCandidatesSheetStyles } from './scanner-typed-candidates-sheet.styles';
 
 const VISIBLE_HEAD_LENGTH = 8;
 
@@ -46,9 +45,9 @@ export function ScannerTypedCandidatesSheet({
 		candidateId,
 		candidateBits,
 		candidateNumberRow,
-		candidateNumberTail,
 		candidateMeta,
 	} = scannerSheetStyles;
+	const { candidateNumberTail } = scannerTypedCandidatesSheetStyles;
 
 	return (
 		<Sheet open={isOpen} onOpenChange={onOpenChange}>

@@ -1,7 +1,7 @@
 import { ProductThumbnail } from '@/features/products/components/product-thumbnail';
 import { Skeleton } from '@/shared/components/skeleton';
 import type { CandidateProductsState } from './use-candidate-products';
-import { scannerSheetStyles } from '../returns-scanner.styles';
+import { scannerCandidatesSheetStyles } from './scanner-candidates-sheet.styles';
 
 const SKELETON_KEYS = ['first', 'second'] as const;
 
@@ -28,7 +28,7 @@ export function ScannerCandidateProducts({
 		productSkeleton,
 		productsNote,
 		productsRetry,
-	} = scannerSheetStyles;
+	} = scannerCandidatesSheetStyles;
 
 	if (!state || state.status === 'loading') {
 		return (

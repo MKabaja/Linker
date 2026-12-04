@@ -1,6 +1,6 @@
 import type { ExistingReturn } from '@/features/returns/model/order-search.types';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
-import { scannerSheetStyles } from '../returns-scanner.styles';
+import { scannerExistingReturnNoteStyles } from './scanner-existing-return-note.styles';
 
 type ScannerExistingReturnNoteProps = { existingReturn: ExistingReturn };
 
@@ -11,7 +11,7 @@ export function ScannerExistingReturnNote({
 		existingReturn;
 
 	return (
-		<span className={scannerSheetStyles.existingReturn}>
+		<span className={scannerExistingReturnNoteStyles.existingReturn}>
 			Zwrot przyjęty {formatWarsawDateTime(new Date(receivedAt))} przez{' '}
 			{receivedByName}
 			{deletedAt &&
