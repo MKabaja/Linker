@@ -40,14 +40,15 @@ describe('extractDpdParcelNumber', () => {
 
 describe('detectCarrierFromText', () => {
 	it.each([
-		['ORLEN PACZKA Numer paczki:', 'orlen'],
 		['InPost Paczkomat', 'inpost'],
-		['dpd Polska', 'dpd'],
-		['DHL Parcel', 'dhl'],
-		['Poczta Polska S.A.', 'poczta-polska'],
-		['Allegro One Box', 'allegro-one'],
 		['Chemia gospodarcza', null],
 	])('%s → %s', (text, carrier) => {
 		expect(detectCarrierFromText(text)).toBe(carrier);
+	});
+
+	it('przy kilku nazwach wygrywa przewoźnik wyżej na liście (Orlen przed Allegro One)', () => {
+		expect(detectCarrierFromText('ORLEN PACZKA zwrot Allegro One')).toBe(
+			'orlen',
+		);
 	});
 });

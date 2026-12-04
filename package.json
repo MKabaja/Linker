@@ -23,7 +23,8 @@
     "returns:sync": "tsx --conditions=react-server scripts/sync-orders.ts",
     "returns:seed": "tsx --conditions=react-server scripts/seed-returns.ts",
     "returns:import-demo": "tsx --conditions=react-server scripts/import-demo-returns.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "bench": "vitest bench --run"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
