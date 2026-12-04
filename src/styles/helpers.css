@@ -1,5 +1,5 @@
 @utility card {
-	@apply rounded-card border border-line bg-card shadow-soft;
+	@apply rounded-card border border-line bg-card;
 }
 
 @utility field {
@@ -8,4 +8,12 @@
 
 @utility focus-ring {
 	@apply outline-2 outline-offset-2 outline-brand;
+}
+
+@utility section-label {
+	@apply text-sm text-dim;
+}
+
+@utility card-hover {
+	@apply motion-safe:transition-colors motion-safe:duration-150 hover:border-line-strong hover:bg-hover/40;
 }

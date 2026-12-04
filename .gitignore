@@ -28,6 +28,10 @@ next-env.d.ts
 /data/*
 !/data/demo/
 
+# usługa OCR (środowisko Pythona)
+/ocr-service/.venv/
+__pycache__/
+
 # logs
 *.log
 npm-debug.log*
@@ -48,9 +52,7 @@ desktop.ini
 
 # editors
 .idea/
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
+.vscode/
 *.swp
 
 # misc
@@ -60,4 +62,14 @@ desktop.ini
 .claude/settings.local.json
 
 # lokalne notatki
-/docs/PRIMAVERA_normalizacja_nazw_produktow.md
+/docs/referencje/PRIMAVERA_normalizacja_nazw_produktow.md
+
+# próbki etykiet i zrzuty z danymi osobowymi klientów
+/docs/referencje/etykiety/
+
+# dziennik zdarzeń zwrotów
+/logs/
+
+certificates
+docs/referencje/wyglad/
+/backups/

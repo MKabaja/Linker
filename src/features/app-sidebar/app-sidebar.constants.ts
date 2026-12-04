@@ -1,23 +1,41 @@
 import type { LucideIcon } from 'lucide-react';
-import { ClipboardList, Package, Settings, ShoppingCart } from 'lucide-react';
+import { Package, PackageOpen } from 'lucide-react';
 import type { Route } from 'next';
+import type { UserRole } from '@/features/auth/model/auth.schemas';
 
-type NavigationLink = {
+export type NavigationLink = {
 	href: Route;
+	mobileHref?: Route;
 	label: string;
 	icon: LucideIcon;
 };
 
-export const NAVIGATION_LINKS: NavigationLink[] = [
-	{ href: '/orders', label: 'Zamówienia', icon: ClipboardList },
-	{ href: '/products', label: 'Produkty z Primavery', icon: Package },
-	{ href: '/shopping-list', label: 'Lista zakupów', icon: ShoppingCart },
-];
-
-export const SETTINGS_LINK: NavigationLink = {
-	href: '/settings',
-	label: 'Ustawienia',
-	icon: Settings,
+type NavigationGroup = {
+	label: string;
+	links: NavigationLink[];
 };
 
-export const GUEST_LABEL = 'Gość';
+export const NAVIGATION_GROUPS: NavigationGroup[] = [
+	{
+		label: 'Sprzedaż',
+		links: [
+			{
+				href: '/returns',
+				mobileHref: '/returns/scan',
+				label: 'Zwroty',
+				icon: PackageOpen,
+			},
+		],
+	},
+	{
+		label: 'Magazyn',
+		links: [
+			{ href: '/products', label: 'Produkty z Primavery', icon: Package },
+		],
+	},
+];
+
+export const ROLE_LABEL_BY_ROLE: Record<UserRole, string> = {
+	admin: 'Administrator',
+	employee: 'Pracownik',
+};
