@@ -7,28 +7,41 @@ import type { TypedNumberSearchResult } from '@/features/returns/model/typed-num
 import type { SaveResult } from './returns-scanner.types';
 
 const SAVE_TIMEOUT_MS = 15_000;
+const TYPED_SEARCH_TIMEOUT_MS = 15_000;
 
 async function saveReturn(input: CreateReturnInput): Promise<SaveResult> {
-	const timeout = new Promise<SaveResult>((resolve) =>
-		setTimeout(() => resolve({ status: 'timeout' }), SAVE_TIMEOUT_MS),
+	return raceWithTimeout<SaveResult>(
+		() => createReturnAction(input),
+		{ status: 'timeout' },
+		SAVE_TIMEOUT_MS,
 	);
-	try {
-		return await Promise.race([createReturnAction(input), timeout]);
-	} catch {
-		return { status: 'timeout' };
-	}
 }
 
 async function requestTypedNumber(
 	input: Parameters<typeof searchTypedNumberAction>[0],
 ): Promise<TypedNumberSearchResult> {
-	const timeout = new Promise<TypedNumberSearchResult>((resolve) =>
-		setTimeout(() => resolve({ status: 'invalid' }), SAVE_TIMEOUT_MS),
+	return raceWithTimeout(
+		() => searchTypedNumberAction(input),
+		{ status: 'invalid' },
+		TYPED_SEARCH_TIMEOUT_MS,
 	);
+}
+
+async function raceWithTimeout<T>(
+	run: () => Promise<T>,
+	fallback: NoInfer<T>,
+	timeoutMs: number,
+): Promise<T> {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const timeout = new Promise<T>((resolve) => {
+		timer = setTimeout(() => resolve(fallback), timeoutMs);
+	});
 	try {
-		return await Promise.race([searchTypedNumberAction(input), timeout]);
+		return await Promise.race([run(), timeout]);
 	} catch {
-		return { status: 'invalid' };
+		return fallback;
+	} finally {
+		clearTimeout(timer);
 	}
 }
 
