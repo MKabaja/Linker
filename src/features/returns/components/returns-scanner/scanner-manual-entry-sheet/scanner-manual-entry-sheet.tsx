@@ -7,7 +7,8 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from '@/shared/components/sheet';
-import { scannerSheetStyles } from '../returns-scanner.styles';
+import { scannerSheetStyles } from '../scanner-sheet.styles';
+import { scannerManualEntrySheetStyles } from './scanner-manual-entry-sheet.styles';
 
 type ScannerManualEntrySheetProps = {
 	isOpen: boolean;
@@ -27,16 +28,9 @@ export function ScannerManualEntrySheet({
 	onSubmit,
 	onOpenPendingReturns,
 }: ScannerManualEntrySheetProps) {
-	const {
-		content,
-		form,
-		input,
-		inputRow,
-		modeToggle,
-		note,
-		secondaryAction,
-		submit,
-	} = scannerSheetStyles;
+	const { content } = scannerSheetStyles;
+	const { form, input, inputRow, modeToggle, note, secondaryAction, submit } =
+		scannerManualEntrySheetStyles;
 	const inputRef = useRef<HTMLInputElement>(null);
 	const [isTextMode, setIsTextMode] = useState(false);
 	const [value, setValue] = useState('');

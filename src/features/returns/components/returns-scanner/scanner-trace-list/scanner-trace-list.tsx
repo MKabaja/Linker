@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import type { SearchResponse } from '@/features/returns/model/order-search.types';
 import type { TraceEntry } from '@/features/returns/model/traces.types';
-import { returnsScannerStyles } from '../returns-scanner.styles';
+import { scannerTraceListStyles } from './scanner-trace-list.styles';
 
 const VISIBLE_TRACE_COUNT = 3;
 
@@ -14,7 +14,8 @@ type ScannerTraceListProps = {
  * Trzy ostatnie tropy skanu ze stanem: czytam, nic nie znaleziono, kandydaci albo trafienie.
  */
 export function ScannerTraceList({ entries, result }: ScannerTraceListProps) {
-	const { glassPanel, traceList, traceItem, traceText } = returnsScannerStyles;
+	const { glassPanel, traceList, traceItem, traceText } =
+		scannerTraceListStyles;
 	const latest = entries.slice(-VISIBLE_TRACE_COUNT).reverse();
 	if (latest.length === 0) {
 		return null;

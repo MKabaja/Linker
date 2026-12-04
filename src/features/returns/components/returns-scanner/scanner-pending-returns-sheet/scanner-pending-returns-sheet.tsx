@@ -14,10 +14,9 @@ import {
 } from '@/features/returns/utils/carrier';
 import { shortenNumber } from '@/features/returns/utils/trace-format';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
-import {
-	carrierBadgeVariants,
-	scannerSheetStyles,
-} from '../returns-scanner.styles';
+import { carrierBadgeVariants } from '../carrier-badge.styles';
+import { scannerSheetStyles } from '../scanner-sheet.styles';
+import { scannerPendingReturnsSheetStyles } from './scanner-pending-returns-sheet.styles';
 
 type ScannerPendingReturnsSheetProps = {
 	isOpen: boolean;
@@ -72,10 +71,9 @@ function PendingReturnsList({ onPick, onRetry }: PendingReturnsListProps) {
 		candidateBits,
 		candidateNumberRow,
 		candidateMeta,
-		candidateProducts,
-		sheetNote,
-		sheetRetry,
 	} = scannerSheetStyles;
+	const { candidateProducts, sheetNote, sheetRetry } =
+		scannerPendingReturnsSheetStyles;
 
 	if (state.status === 'loading') {
 		return (

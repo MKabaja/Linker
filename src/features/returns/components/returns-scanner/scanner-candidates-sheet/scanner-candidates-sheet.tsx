@@ -9,8 +9,9 @@ import {
 import { useCandidateProducts } from './use-candidate-products';
 import type { SearchCandidate } from '@/features/returns/model/order-search.types';
 import { estimateMatchConfidence } from '@/features/returns/utils/match-confidence';
-import { scannerSheetStyles } from '../returns-scanner.styles';
+import { scannerSheetStyles } from '../scanner-sheet.styles';
 import { ScannerCandidateCard } from './scanner-candidates-sheet.candidate-card';
+import { scannerCandidatesSheetStyles } from './scanner-candidates-sheet.styles';
 
 const MAX_VISIBLE_CANDIDATES = 3;
 
@@ -34,7 +35,8 @@ export function ScannerCandidatesSheet({
 	onOpenChange,
 	onPick,
 }: ScannerCandidatesSheetProps) {
-	const { candidatesContent, list } = scannerSheetStyles;
+	const { candidatesContent } = scannerCandidatesSheetStyles;
+	const { list } = scannerSheetStyles;
 	const [expandedOrderId, setExpandedOrderId] = useState<number | null>(null);
 	const { productsByOrderId, loadProducts } = useCandidateProducts();
 	const visibleCandidates = candidates.slice(0, MAX_VISIBLE_CANDIDATES);
