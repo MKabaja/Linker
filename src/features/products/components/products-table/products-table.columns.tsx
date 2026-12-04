@@ -1,10 +1,10 @@
 import { createColumnHelper, tableFeatures } from '@tanstack/react-table';
+import { CopyValueButton } from '@/shared/components/copy-value-button';
 import type { PrimaveraProduct } from '@/features/products/model/products.types';
 import {
 	formatPriceAmount,
 	formatPriceWithCurrency,
 } from '@/features/products/utils/format-price';
-import { CopyValueButton } from '../copy-value-button';
 import { ProductThumbnail } from '../product-thumbnail';
 
 export const productsTableFeatures = tableFeatures({});
@@ -18,7 +18,12 @@ export const productsTableColumns = columnHelper.columns([
 	columnHelper.display({
 		id: 'thumbnail',
 		header: 'Zdjęcie',
-		cell: (info) => <ProductThumbnail ean={info.row.original.ean} />,
+		cell: (info) => (
+			<ProductThumbnail
+				ean={info.row.original.ean}
+				name={info.row.original.name}
+			/>
+		),
 	}),
 	columnHelper.accessor('ean', {
 		header: 'EAN',

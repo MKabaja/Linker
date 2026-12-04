@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -18,8 +18,12 @@ Integracja produktów Primavera z BaseLinkerem. Stack: Next.js 16.3 (App Router,
 - `npm run lint:fix` — Biome (lint + format + importy); `npm run lint` bez zapisu
 - `npm run typecheck` — `tsc --noEmit`; gdy brakuje typów `LayoutProps`/`PageProps`, najpierw `npx next typegen`
 - `npm run build` — pełny build
+- `npm test` — Vitest; pojedynczy plik: `npx vitest run <ścieżka>`
+- `npm run bench` — pomiar czasu punktacji, uruchamiany ręcznie (poza `npm test`)
 
-Gotowe = `lint:fix` i `typecheck` bez błędów, przy większych zmianach także `build`. Podawaj rzeczywiste wyniki. Testów (frameworka) jeszcze nie ma.
+Gotowe = `lint:fix`, `typecheck` i `npm test` bez błędów, przy większych zmianach także `build`. Podawaj rzeczywiste wyniki.
+
+Testy leżą obok pliku (`x.test.ts`) i sprawdzają tylko reguły biznesowe i bezpieczeństwa w czystych funkcjach; bez testów renderowania, konfiguracji i trywialnych mapowań.
 
 ## Komunikacja i sposób pracy
 
@@ -57,9 +61,11 @@ Clean Code, KISS, YAGNI. Priorytety: poprawność, bezpieczeństwo, czytelność
 - Nazwy: funkcje to czasowniki, boolean `is`/`has`/`can`/`should`, bez `data`/`item`/`temp`/`helper`. Jednostka w nazwie (`millisecondsSinceFetch`). Mapy jak zdanie: `type ResolverByFreshness`, `const resolverByFreshness`.
 - Funkcje: jedna odpowiedzialność, 0–2 argumenty (maks. 3, więcej w obiekt), bez argumentów flagowych, guard clauses. Decyzje (czyste funkcje) oddzielone od efektów; czas i losowość jako argumenty.
 - Stepdown: główne API na górze pliku, helpery niżej. Deklaracje `function`, nie `const f = () => {}`.
+- Eksporty: jeden eksport inline (`export function`), więcej niż jeden jako lista `export { a, type B }` na końcu pliku. Dotyczy nowego kodu, istniejących plików nie przepisujemy.
 - TypeScript: `type` zamiast `interface`; bez `any`, nieuzasadnionych `as`, `!`, `@ts-ignore`. Dane z API i plików walidowane w czasie działania. Stan jako discriminated union; zamiast `switch` po unii obiekt `Record<Stan, Handler>`. Złożone typy (`Record<...>`, sygnatury) jako nazwane aliasy.
 - React: render czysty; nie trzymaj w stanie tego, co da się obliczyć; `useEffect` tylko do synchronizacji z systemem zewnętrznym, z cleanup. Bez ręcznego `useMemo`/`useCallback`/`memo` (działa React Compiler). Reguły biznesowe w zwykłych funkcjach, nie w hookach. Props z `variant`/`size` zamiast mnożenia booleanów, typ propsów w pliku komponentu jako nazwany alias, także dla prymitywów base-ui (`type InputProps = InputPrimitive.Props`, bez przestrzeni nazw w sygnaturze). Nazwane importy z `react`. Semantyczny HTML i obsługa klawiatury.
 - Klasy Tailwinda w `*.styles.ts` obok komponentu: `xStyles` (`satisfies Record<string, string>`) albo `xVariants` (cva).
+- Wygląd (tokeny, promienie, typografia, wzory komponentów): `docs/design.md`. Przeczytaj przed każdą zmianą UI.
 - Next.js: Server Components domyślnie, `'use client'` tylko na granicy interaktywności (także plik z hookami/kontekstem eksportowany przez barrel do Server Componentu). Błędy oczekiwane (zła odpowiedź API, brak danych) jako zwracane wartości; nieoczekiwane jako wyjątki do `error.tsx`. Uwzględniaj loading, error i empty. Linki typowane przez `Route` z `next`.
 
 ```ts
