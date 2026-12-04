@@ -1,7 +1,6 @@
 'use client';
 
 import { cn } from 'cn';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useIsCoarsePointer } from '@/shared/hooks/use-is-coarse-pointer';
@@ -14,20 +13,14 @@ import {
 	type AutoMatch,
 	useTraceSearch,
 } from './trace-search/use-trace-search';
-import {
-	createReturnAction,
-	saveScanLogAction,
-	searchTypedNumberAction,
-} from '@/features/returns/actions';
+import { saveScanLogAction } from '@/features/returns/actions';
 import type { SearchCandidate } from '@/features/returns/model/order-search.types';
 import type { CreateReturnInput } from '@/features/returns/model/returns.schemas';
-import type { CreateReturnResult } from '@/features/returns/model/returns.types';
 import type { ScanLogInput } from '@/features/returns/model/scan-log.schemas';
 import type { TraceEntry } from '@/features/returns/model/traces.types';
 import type {
 	PendingReturnView,
 	TypedNumberCandidate,
-	TypedNumberSearchResult,
 } from '@/features/returns/model/typed-number.types';
 import { decideCameraStart } from '@/features/returns/utils/camera-start';
 import {
@@ -46,6 +39,7 @@ import type { DetectedCode } from './barcode/barcode-reader';
 import { playHitFeedback, unlockAudio } from './feedback/scanner-feedback';
 import { showDuplicateToast, showMatchToast } from './feedback/scanner-toast';
 import { returnsScannerStyles } from './returns-scanner.styles';
+import type { Phase } from './returns-scanner.types';
 import { createScanDiagnostics } from './scan-log/scan-diagnostics';
 import {
 	beginScan,
@@ -53,10 +47,13 @@ import {
 	recordScanEvent,
 } from './scan-log/scan-event-recorder';
 import { buildScanFinishedEvent } from './scan-log/scan-events';
+import { describeSaveFailure, describeStatus } from './scan-messages';
+import { requestTypedNumber, saveReturn } from './scanner-actions';
 import { ScannerCandidatesSheet } from './scanner-candidates-sheet/scanner-candidates-sheet';
 import { ScannerControls } from './scanner-controls/scanner-controls';
 import { scannerGlassStyles } from './scanner-glass.styles';
 import { ScannerManualEntrySheet } from './scanner-manual-entry-sheet/scanner-manual-entry-sheet';
+import { ScannerNotice } from './scanner-notice/scanner-notice';
 import { ScannerOverlay } from './scanner-overlay/scanner-overlay';
 import { ScannerPendingReturnsSheet } from './scanner-pending-returns-sheet/scanner-pending-returns-sheet';
 import { ScannerStartScreen } from './scanner-start-screen/scanner-start-screen';
@@ -64,7 +61,6 @@ import { ScannerTraceList } from './scanner-trace-list/scanner-trace-list';
 import { ScannerTypedCandidatesSheet } from './scanner-typed-candidates-sheet/scanner-typed-candidates-sheet';
 import { toManualCandidate } from './trace-search/manual-candidate';
 
-const SAVE_TIMEOUT_MS = 15_000;
 const CLOCK_TICK_MS = 500;
 const MIN_ABORTED_SCAN_MS = 3_000;
 
@@ -76,17 +72,7 @@ type TypedSearchOutcome =
 	| { status: 'found'; search: TypedSearch }
 	| { status: 'failed'; message: string };
 
-type Phase =
-	| { kind: 'scanning' }
-	| { kind: 'saving'; orderId: number }
-	| { kind: 'failed'; message: string };
-
 type MatchedBy = NonNullable<CreateReturnInput['matchedBy']>;
-
-type SaveResult =
-	| CreateReturnResult
-	| { status: 'invalid' }
-	| { status: 'timeout' };
 
 type FinishScanInput = AutoMatch & { matchedBy: MatchedBy };
 
@@ -400,13 +386,7 @@ export function ReturnsScanner() {
 		traceSearch.result?.decision === 'candidates'
 			? traceSearch.result.candidates
 			: [];
-	const notice = describeNotice({
-		phase,
-		cameraErrorMessage:
-			camera.status.kind === 'error' ? camera.status.message : null,
-		problem: isOcrUnauthorized ? 'unauthorized' : traceSearch.problem,
-	});
-	const { root, video, centerNotice } = returnsScannerStyles;
+	const { root, video } = returnsScannerStyles;
 	const { glassButton, glassButtonAccent } = scannerGlassStyles;
 
 	if (cameraStart === 'unknown') {
@@ -465,30 +445,14 @@ export function ReturnsScanner() {
 						/>
 					</ScannerControls>
 
-					{notice && (
-						<div className={centerNotice} role="alert">
-							<p>{notice.message}</p>
-							{notice.action === 'retry' && (
-								<button
-									type="button"
-									className={cn(glassButton, glassButtonAccent)}
-									onClick={
-										phase.kind === 'failed' ? retryAfterFailure : camera.retry
-									}
-								>
-									Spróbuj ponownie
-								</button>
-							)}
-							{notice.action === 'login' && (
-								<Link
-									href="/login"
-									className={cn(glassButton, glassButtonAccent)}
-								>
-									Zaloguj się
-								</Link>
-							)}
-						</div>
-					)}
+					<ScannerNotice
+						phase={phase}
+						cameraErrorMessage={
+							camera.status.kind === 'error' ? camera.status.message : null
+						}
+						problem={isOcrUnauthorized ? 'unauthorized' : traceSearch.problem}
+						onRetry={phase.kind === 'failed' ? retryAfterFailure : camera.retry}
+					/>
 				</>
 			)}
 
@@ -518,91 +482,4 @@ export function ReturnsScanner() {
 			/>
 		</div>
 	);
-}
-
-type NoticeAction = 'retry' | 'login' | null;
-
-type Notice = { message: string; action: NoticeAction };
-
-type NoticeInput = {
-	phase: Phase;
-	cameraErrorMessage: string | null;
-	problem: 'unauthorized' | 'unavailable' | null;
-};
-
-function describeNotice({
-	phase,
-	cameraErrorMessage,
-	problem,
-}: NoticeInput): Notice | null {
-	if (phase.kind === 'saving') {
-		return {
-			message: `Znaleziono zamówienie ${phase.orderId}. Zapisuję zwrot…`,
-			action: null,
-		};
-	}
-	if (phase.kind === 'failed') {
-		return { message: phase.message, action: 'retry' };
-	}
-	if (problem === 'unauthorized') {
-		return { message: 'Sesja wygasła. Zaloguj się ponownie.', action: 'login' };
-	}
-	if (cameraErrorMessage) {
-		return { message: cameraErrorMessage, action: 'retry' };
-	}
-	return null;
-}
-
-function describeStatus(
-	phase: Phase,
-	cameraStatus: 'starting' | 'ready' | 'error',
-	entries: TraceEntry[],
-): string {
-	if (phase.kind === 'saving') {
-		return 'Znaleziono';
-	}
-	if (phase.kind === 'failed' || cameraStatus === 'error') {
-		return 'Błąd';
-	}
-	if (cameraStatus === 'starting') {
-		return 'Uruchamiam aparat…';
-	}
-	return entries.length > 0 ? `Tropy: ${entries.length}` : 'Skanuję';
-}
-
-function describeSaveFailure(result: SaveResult, orderId: number): string {
-	if (result.status === 'notFound') {
-		return `Nie znaleziono zamówienia ${orderId}.`;
-	}
-	if (result.status === 'error') {
-		return `Znaleziono zamówienie ${orderId}, ale nie udało się dodać zwrotu: ${result.message}`;
-	}
-	if (result.status === 'timeout') {
-		return 'Brak odpowiedzi serwera. Sprawdź połączenie i spróbuj ponownie.';
-	}
-	return 'Nie udało się zapisać zwrotu (nieprawidłowe dane).';
-}
-
-async function saveReturn(input: CreateReturnInput): Promise<SaveResult> {
-	const timeout = new Promise<SaveResult>((resolve) =>
-		setTimeout(() => resolve({ status: 'timeout' }), SAVE_TIMEOUT_MS),
-	);
-	try {
-		return await Promise.race([createReturnAction(input), timeout]);
-	} catch {
-		return { status: 'timeout' };
-	}
-}
-
-async function requestTypedNumber(
-	input: Parameters<typeof searchTypedNumberAction>[0],
-): Promise<TypedNumberSearchResult> {
-	const timeout = new Promise<TypedNumberSearchResult>((resolve) =>
-		setTimeout(() => resolve({ status: 'invalid' }), SAVE_TIMEOUT_MS),
-	);
-	try {
-		return await Promise.race([searchTypedNumberAction(input), timeout]);
-	} catch {
-		return { status: 'invalid' };
-	}
 }
