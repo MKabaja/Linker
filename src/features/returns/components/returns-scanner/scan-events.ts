@@ -76,9 +76,6 @@ function buildTraceStateEvents(
 	return events;
 }
 
-/**
- * Buduje `scan.finished` z wpisu dziennika skanów i danych aparatu.
- */
 function buildScanFinishedEvent({
 	scanLog,
 	view,

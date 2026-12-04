@@ -19,9 +19,7 @@ type PackageSuffixQuery = {
 	suffix: string;
 	orders: IndexedOrder[];
 	carrier?: Carrier;
-	/** Zamówienia z już przyjętym zwrotem. */
 	excludedOrderIds?: ReadonlySet<number>;
-	/** Tropy bieżącego skanu; częściowe odczyty numerów paczek ustawiają kolejność wyników. */
 	traces?: TraceQuery[];
 };
 

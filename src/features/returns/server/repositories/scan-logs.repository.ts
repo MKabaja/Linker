@@ -36,9 +36,6 @@ async function insertScanLog({ scanLog, userId }: NewScanLog): Promise<void> {
 		.onConflictDoNothing({ target: scanLogs.scanId });
 }
 
-/**
- * Zwraca najnowsze wpisy w kształcie do statystyk.
- */
 async function findRecentScanSummaries(
 	limit: number,
 ): Promise<ScanSummaryEntry[]> {

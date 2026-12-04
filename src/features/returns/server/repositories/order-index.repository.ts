@@ -43,9 +43,7 @@ type IndexedOrderItemsByOrderId = Map<number, IndexedOrderItem[]>;
 
 type PendingPackagesQuery = {
 	limit: number;
-	/** Świeże zamówienia bez paczki sprawdzone przed tą chwilą są sprawdzane ponownie. */
 	recheckCheckedBefore: Date;
-	/** Ponowne sprawdzanie tylko dla zamówień potwierdzonych od tej chwili. */
 	recheckConfirmedFrom: Date;
 };
 
@@ -199,9 +197,6 @@ async function findOrderIdsPendingPackages({
 	return rows.map((row) => row.orderId);
 }
 
-/**
- * Zwraca spośród podanych identyfikatorów te zamówienia, które są w indeksie.
- */
 async function findIndexedOrderIds(orderIds: number[]): Promise<number[]> {
 	if (orderIds.length === 0) {
 		return [];
@@ -290,9 +285,6 @@ async function findAllIndexedOrders(): Promise<IndexedOrder[]> {
 	}));
 }
 
-/**
- * Zwraca zamówienie z indeksu z pozycjami i przesyłkami albo `null`, gdy go nie ma.
- */
 async function findIndexedOrderEntry(
 	orderId: number,
 ): Promise<OrderIndexEntry | null> {

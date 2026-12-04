@@ -40,9 +40,6 @@ const SEED_LENGTH = 6;
 const SEED_FROM = 7;
 const PHONE_LENGTH = 9;
 
-/**
- * Widok indeksu z wartościami przeliczonymi raz na tablicę zamówień (cache po referencji tablicy).
- */
 type OrderIndexView = {
 	orders: IndexedOrder[];
 	orderIds: string[];
@@ -52,18 +49,9 @@ type OrderIndexView = {
 	packageProfiles: PackageProfileByHead;
 };
 
-/**
- * Dopasowanie jednego tropu do zamówień, budowane raz na trop.
- * `costAt` zwraca `Infinity`, gdy zamówienie nie pasuje.
- */
 type OrderMatcher = {
 	costAt: (orderIndex: number) => number;
-	/** Wartość z zamówienia, która dała najlepszy koszt (do opisu powodu); `''` dla imienia. */
 	matchedValueAt: (orderIndex: number) => string;
-	/**
-	 * Koszt jako dowód tożsamości: dla numeru paczki bez skalowania długich numerów i tylko na pozycjach
-	 * informacyjnych profilu (pozycje strukturalne nie odróżniają numerów). Dla pozostałych tropów równy `costAt`.
-	 */
 	evidenceCostAt: (orderIndex: number) => number;
 };
 
@@ -71,7 +59,6 @@ type CostMatcher = Omit<OrderMatcher, 'evidenceCostAt'>;
 
 type PackageVariant = (value: string, maxCost: number) => number;
 
-/** Zamówienie dla kodu zwrotu Allegro (`NZ5J/2026`), znalezione poza indeksem. */
 type OrderIdByReturnReference = ReadonlyMap<string, number>;
 
 type MatcherContext = {

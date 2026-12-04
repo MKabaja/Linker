@@ -31,7 +31,6 @@ type AutoMatch = {
 };
 
 type UseTraceSearchOptions = {
-	/** Identyfikator skanu: nagłówek zapytań i dziennik zdarzeń. */
 	scanId: string;
 	onAutoMatch: (match: AutoMatch) => void;
 };
@@ -41,11 +40,8 @@ type UseTraceSearchResult = {
 	result: SearchResponse | null;
 	problem: SearchProblem | null;
 	addReads: (reads: RawRead[]) => void;
-	/** Dodaje odczyty i czeka, aż skończą się wyszukiwania; zwraca ostatni wynik. */
 	searchReads: (reads: RawRead[]) => Promise<SearchResponse | null>;
-	/** Po wyborze zamówienia kończy dalsze szukanie i ignoruje spóźnione odpowiedzi. */
 	stop: () => void;
-	/** Wznawia szukanie po nieudanym zapisie zwrotu. */
 	resume: () => void;
 };
 

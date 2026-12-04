@@ -23,7 +23,6 @@ const VISIBLE_HEAD_LENGTH = 8;
 type ScannerTypedCandidatesSheetProps = {
 	isOpen: boolean;
 	candidates: TypedNumberCandidate[];
-	/** Wpisana końcówka numeru (wielkie litery i cyfry), wyróżniana w numerach paczek. */
 	suffix: string;
 	onOpenChange: (isOpen: boolean) => void;
 	onPick: (candidate: TypedNumberCandidate) => void;

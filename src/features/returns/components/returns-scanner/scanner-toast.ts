@@ -55,9 +55,6 @@ function showMatchToast(input: MatchedParcelInput): void {
 	});
 }
 
-/**
- * Ostrzega, że zwrot dla tego zamówienia już przyjęto, z datą i osobą.
- */
 function showDuplicateToast({
 	existingReturn,
 	...input

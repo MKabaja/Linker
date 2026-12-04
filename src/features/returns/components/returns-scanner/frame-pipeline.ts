@@ -21,20 +21,11 @@ type CapturedFrame = FrameCrop & { blob: Blob; isStrip: boolean };
 
 type FramePipeline = {
 	reset: () => void;
-	/** Ostrość i ruch na miniaturze 160 px; `null`, gdy wideo nie ma jeszcze klatki. */
 	measure: (video: HTMLVideoElement) => Promise<GateResult | null>;
-	/**
-	 * Cała klatka (maks. 1280 px) albo wycinek `region` w układzie wideo (powiększony 2×), jako JPEG q 0,75.
-	 * Zwraca `null`, gdy wideo nie ma klatki albo wycinek jest za mały.
-	 */
 	capture: (
 		video: HTMLVideoElement,
 		region?: Rect,
 	) => Promise<CapturedFrame | null>;
-	/**
-	 * Wycinek wokół tapniętego celu w wyższej rozdzielczości niż zwykła klatka (do 2× i maks. 2048 px na boku).
-	 * Czytany jak pełna klatka (`isStrip: false`); `null` jak w `capture`.
-	 */
 	captureTarget: (
 		video: HTMLVideoElement,
 		region: Rect,

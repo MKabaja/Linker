@@ -6,7 +6,6 @@ import { returnsDaySummaryStyles } from './returns-day-summary.styles';
 
 type ReturnsDaySummaryProps = {
 	summary: DayReturns['summary'];
-	/** Zakres listy; kafel „Bez korekty” włącza w nim filtr korekty (a gdy jest włączony, wyłącza go). */
 	scope: ReturnsListScope;
 };
 

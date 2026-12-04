@@ -43,19 +43,16 @@ type LiveLookupResult =
 
 type LiveHit = { result: ScoreResult; trace: LiveTrace; orderId: number };
 
-/** Szuka zamówień po kodach zwrotu Allegro (`NZ5J/2026`); klucz mapy to kod w tej samej postaci. */
 type ReturnReferenceLookup = (
 	references: string[],
 ) => Promise<Map<string, number>>;
 
 type MatchDependencies = {
-	/** Bez tej funkcji tropy `returnReference` nic nie dają. */
 	findOrderIdsByReturnReference?: ReturnReferenceLookup;
 };
 
 type MatchOutcome = {
 	result: ScoreResult;
-	/** Ile razy zapytano BaseLinker na żywo (bez wywołań pominiętych z braku tokenu). */
 	liveLookupCount: number;
 };
 
@@ -195,10 +192,6 @@ function toLiveHit({ result, trace, orderId }: LiveHit): ScoreResult {
 	};
 }
 
-/**
- * Tropy numeru zamówienia i ID zewnętrznego z w pełni znanym wzorcem, których nie ma w indeksie.
- * Numery zamówień pierwsze, bez powtórzeń.
- */
 function selectLiveTraces(
 	traces: TraceQuery[],
 	orders: IndexedOrder[],
@@ -256,9 +249,6 @@ function isValidLiveValue(kind: LiveTraceKind, value: string): boolean {
 	);
 }
 
-/**
- * Allegro trzyma ID zewnętrzne jako UUID z myślnikami, małymi literami; etykieta ma 32 znaki bez myślników.
- */
 function toApiExternalId(value: string): string {
 	const lowerValue = value.toLowerCase();
 

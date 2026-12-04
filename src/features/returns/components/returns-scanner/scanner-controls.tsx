@@ -22,9 +22,6 @@ type ScannerControlsProps = {
 	children: ReactNode;
 };
 
-/**
- * Przyciski nałożone na podgląd: zamknięcie i status u góry, zoom z boku, widok i „Wpisz” na dole.
- */
 export function ScannerControls({
 	camera,
 	statusText,

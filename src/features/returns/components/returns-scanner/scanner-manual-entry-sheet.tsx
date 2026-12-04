@@ -12,7 +12,6 @@ import { scannerSheetStyles } from './returns-scanner.styles';
 type ScannerManualEntrySheetProps = {
 	isOpen: boolean;
 	onOpenChange: (isOpen: boolean) => void;
-	/** Zwraca komunikat dla użytkownika albo pusty tekst, gdy panel ma się zamknąć. */
 	onSubmit: (text: string) => Promise<string>;
 	onOpenPendingReturns: () => void;
 };

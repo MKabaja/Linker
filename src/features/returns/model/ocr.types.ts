@@ -11,9 +11,6 @@ type OcrLine = { text: string; confidence: number; bbox: Rect; engine: string };
 
 type OcrTimingsInMilliseconds = Record<string, number>;
 
-/**
- * Wspólny kształt odpowiedzi silników OCR. `bbox` w pikselach klatki o wymiarach `width` × `height`.
- */
 type OcrResponse = {
 	orientation: 0 | 180;
 	width: number;

@@ -4,7 +4,6 @@ import { returnHeaderStyles } from './return-header.styles';
 
 type ReturnHeaderProps = {
 	orderId: number;
-	/** Przewoźnik z dopasowania; `null`, gdy nie udało się go rozpoznać. */
 	carrierLabel: string | null;
 	source: string;
 	statusLabel: string;

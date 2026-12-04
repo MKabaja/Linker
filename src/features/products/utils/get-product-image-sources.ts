@@ -7,7 +7,6 @@ type ProductImageVariant = 'small' | 'medium' | 'large';
 
 type ProductImageSource = {
 	src: string;
-	/** `true` tylko dla hosta dopuszczonego w `images.remotePatterns`. */
 	isOptimizable: boolean;
 };
 

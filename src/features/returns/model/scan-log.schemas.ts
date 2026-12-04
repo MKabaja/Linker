@@ -14,10 +14,6 @@ const shortText = z.string().max(80);
 const milliseconds = z.number().min(0).max(MAX_DURATION_MILLISECONDS);
 const counter = z.number().int().min(0).max(1_000_000);
 
-/**
- * Wpis dziennika skanów, jeden na skan. Bez zdjęć i danych osobowych: tropy jako wzorce
- * (to, co i tak jest zamaskowane na etykiecie, np. `7320___83`), kandydaci jako numer zamówienia i bity.
- */
 const scanLogInputSchema = z.object({
 	scanId: z.uuid().optional(),
 	startedAt: z.iso.datetime({ offset: true }),

@@ -7,7 +7,6 @@ const START_TIMEOUT_MS = 15_000;
 type DetectedCode = { value: string; bbox: Rect | undefined };
 
 type BarcodeReader = {
-	/** Zwraca pustą listę, gdy wideo nie ma jeszcze klatki albo wątek zawiódł (zostaje OCR i „Wpisz”). */
 	detect: (video: HTMLVideoElement) => Promise<DetectedCode[]>;
 	dispose: () => void;
 };

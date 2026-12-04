@@ -5,9 +5,6 @@ type OrderReturnProduct = {
 	quantity: number;
 };
 
-/**
- * Zwrot z modułu zwrotów BaseLinkera. `packageNumber` jest znormalizowany (wielkie litery, tylko `A-Z0-9`) albo `''`.
- */
 type OrderReturnRecord = {
 	returnId: number;
 	orderId: number;

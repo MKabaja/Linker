@@ -9,10 +9,8 @@ const PERCENT = 100;
 type ConfidenceLevel = 'high' | 'medium' | 'low';
 
 type MatchConfidence = {
-	/** Szacowany udział kandydata wśród pokazanych, 0–100. */
 	percent: number;
 	level: ConfidenceLevel;
-	/** Opis słabego dopasowania (np. „tylko kod pocztowy”) albo `null` przy tropie identyfikującym. */
 	weakEvidence: string | null;
 };
 

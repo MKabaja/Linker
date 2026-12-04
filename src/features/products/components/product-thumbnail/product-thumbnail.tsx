@@ -8,7 +8,6 @@ import { productThumbnailStyles } from './product-thumbnail.styles';
 type ProductThumbnailProps = {
 	ean: string;
 	name: string;
-	/** Adres zdjęcia z BaseLinkera; bez niego albo przy błędzie działa miniatura pvex po EAN. */
 	imageUrl?: string;
 };
 

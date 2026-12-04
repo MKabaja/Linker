@@ -5,7 +5,6 @@ import type { ScannerMatchedBy } from '@/features/returns/model/return-origin.co
 import type { ScanOutcome } from '@/features/returns/model/scan-log.schemas';
 import type { TraceKind } from '@/features/returns/model/traces.types';
 
-/** Wersja formatu linii dziennika; rośnie przy zmianie niezgodnej wstecz. */
 const EVENT_LOG_VERSION = 1;
 
 type DistributiveOmit<Union, Key extends PropertyKey> = Union extends unknown
@@ -84,17 +83,13 @@ type ReturnsEventContext = {
 	scanId?: string;
 	userId?: number;
 	userName?: string;
-	/** ISO 8601 z zegara przeglądarki; tylko dla zdarzeń klienta. */
 	clientAt?: string;
 };
 
-/** Zdarzenie przekazywane do `logReturnsEvent`; `v`, `at` i `appVersion` dokleja zapis. */
 type ReturnsEventInput = ReturnsEventFields & ReturnsEventContext;
 
-/** Jedna linia pliku dziennika. */
 type ReturnsEvent = ReturnsEventInput & {
 	v: typeof EVENT_LOG_VERSION;
-	/** ISO 8601 w UTC z zegara serwera. */
 	at: string;
 	appVersion: string | null;
 };

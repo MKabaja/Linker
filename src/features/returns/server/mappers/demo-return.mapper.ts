@@ -10,7 +10,6 @@ import type {
 
 type DemoRecords = {
 	records: DemoReturn[];
-	/** Pozycje w pliku (od 0) rekordów, które nie przeszły walidacji. */
 	invalidIndexes: number[];
 };
 

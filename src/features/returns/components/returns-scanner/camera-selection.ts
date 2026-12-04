@@ -11,10 +11,6 @@ type CameraFacing = 'back' | 'front' | 'unknown';
 
 type CameraNumberByView = Record<CameraView, number>;
 
-/**
- * Numery aparatów (od 1, na liście tylne najpierw), które na telefonie testowym czytały etykiety:
- * 4 i 2. Obowiązują tylko, gdy tam leżą tylne aparaty.
- */
 const preferredCameraNumberByView: CameraNumberByView = { near: 4, wide: 2 };
 
 const FRONT_LABEL = /front|user|przedni|selfie/i;
