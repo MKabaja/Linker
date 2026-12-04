@@ -20,6 +20,7 @@ import { indexedOrderReturns } from '@/database/schema/indexed-order-returns.sch
 import { indexedOrders } from '@/database/schema/indexed-orders.schema';
 import { indexedPackages } from '@/database/schema/indexed-packages.schema';
 import type {
+	IndexedOrderItem,
 	IndexedPackage,
 	OrderIndexEntry,
 } from '@/features/returns/model/order-index.types';
@@ -37,6 +38,8 @@ type ReplacePackages = {
 	packages: IndexedPackage[];
 	checkedAt: Date;
 };
+
+type IndexedOrderItemsByOrderId = Map<number, IndexedOrderItem[]>;
 
 type PendingPackagesQuery = {
 	limit: number;
@@ -345,6 +348,35 @@ async function findIndexedOrderEntry(
 	};
 }
 
+/**
+ * Zwraca pozycje zamówień z indeksu jednym zapytaniem, w kolejności pozycji.
+ *
+ * @remarks Zamówień spoza indeksu nie ma w mapie.
+ */
+async function findIndexedOrderItems(
+	orderIds: number[],
+): Promise<IndexedOrderItemsByOrderId> {
+	const itemsByOrderId: IndexedOrderItemsByOrderId = new Map();
+
+	if (orderIds.length === 0) {
+		return itemsByOrderId;
+	}
+
+	const itemRows = await db
+		.select()
+		.from(indexedOrderItems)
+		.where(inArray(indexedOrderItems.orderId, orderIds))
+		.orderBy(asc(indexedOrderItems.orderId), asc(indexedOrderItems.position));
+
+	for (const { orderId, ...item } of itemRows) {
+		const orderItems = itemsByOrderId.get(orderId) ?? [];
+		orderItems.push(item);
+		itemsByOrderId.set(orderId, orderItems);
+	}
+
+	return itemsByOrderId;
+}
+
 function toOrderRow(order: OrderIndexEntry['order'], syncedAt: Date) {
 	return {
 		orderId: order.orderId,
@@ -380,6 +412,7 @@ export {
 	findAllIndexedOrders,
 	findIndexedOrderEntry,
 	findIndexedOrderIds,
+	findIndexedOrderItems,
 	findOrderIdsPendingPackages,
 	markPackagesChecked,
 	replaceOrderPackages,

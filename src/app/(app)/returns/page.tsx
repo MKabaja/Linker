@@ -6,6 +6,7 @@ import { PageHeader } from '@/shared/components/page-header';
 import { Reveal } from '@/shared/components/reveal';
 import { requireUser } from '@/features/auth/server/services/current-user.service';
 import { returnsListSearchParamsSchema } from '@/features/returns/model/returns-page.schemas';
+import { getReturnedItemImageUrls } from '@/features/returns/server/services/return-item-images.service';
 import { getReturnsOfDay } from '@/features/returns/server/services/returns.service';
 import { toWarsawDateKey } from '@/shared/lib/warsaw-time';
 
@@ -15,6 +16,7 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 		returnsListSearchParamsSchema.parse(await props.searchParams);
 	const scope = { ...filters, date };
 	const dayReturns = await getReturnsOfDay(scope);
+	const imageUrlByItemIdPromise = getReturnedItemImageUrls(dayReturns.returns);
 
 	return (
 		<Reveal as="section">
@@ -25,7 +27,11 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 			/>
 			<ReturnsDaySummary summary={dayReturns.summary} scope={scope} />
 			<PageContent>
-				<ReturnsDayTable returns={dayReturns.returns} listScope={scope} />
+				<ReturnsDayTable
+					returns={dayReturns.returns}
+					listScope={scope}
+					imageUrlByItemIdPromise={imageUrlByItemIdPromise}
+				/>
 			</PageContent>
 		</Reveal>
 	);

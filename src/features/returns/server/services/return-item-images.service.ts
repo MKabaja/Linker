@@ -3,12 +3,13 @@ import type {
 	ImageUrlByItemId,
 	ProductImageRecord,
 } from '@/features/returns/model/product-images.types';
+import type { ReturnRecord } from '@/features/returns/model/returns.types';
 import {
 	type MatchableReturnItem,
 	mapProductImageRecords,
 	matchReturnItemProductIds,
 } from '@/features/returns/server/mappers/product-image.mapper';
-import { findIndexedOrderEntry } from '@/features/returns/server/repositories/order-index.repository';
+import { findIndexedOrderItems } from '@/features/returns/server/repositories/order-index.repository';
 import {
 	findProductImages,
 	saveProductImages,
@@ -16,11 +17,14 @@ import {
 import { fetchBaseLinkerProductImages } from '@/features/returns/server/sources/baselinker.client';
 import { getBaseLinkerConfig } from '@/features/returns/server/sources/baselinker.config';
 import { selectStaleProductIds } from '@/features/returns/utils/product-image-freshness';
+import { selectReturnedItems } from '@/features/returns/utils/returned-items';
 
 type ReturnItemImagesQuery = {
 	orderId: number;
 	items: MatchableReturnItem[];
 };
+
+type ProductIdByItemId = Map<number, number>;
 
 /**
  * Zwraca adresy zdjęć produktów pozycji zwrotu (po id pozycji) z cache w bazie.
@@ -28,12 +32,34 @@ type ReturnItemImagesQuery = {
  * @remarks
  * Brakujące lub starsze niż 30 dni wpisy pobiera jednym wywołaniem `getInventoryProductsData` z katalogu `BASELINKER_INVENTORY_ID`. Nie rzuca: błąd bazy lub BaseLinkera daje to, co jest w cache (albo `{}`). Pozycje bez zdjęcia lub bez `product_id` w indeksie zamówienia nie występują w wyniku.
  */
-async function getReturnItemImageUrls({
-	orderId,
-	items,
-}: ReturnItemImagesQuery): Promise<ImageUrlByItemId> {
+function getReturnItemImageUrls(
+	query: ReturnItemImagesQuery,
+): Promise<ImageUrlByItemId> {
+	return resolveImageUrlsSafely([query]);
+}
+
+/**
+ * Zwraca adresy zdjęć pozycji, które faktycznie wróciły, dla całej listy zwrotów (po id pozycji).
+ *
+ * @remarks
+ * Stała liczba zapytań niezależnie od długości listy: jedno o pozycje zamówień, jedno o cache zdjęć i najwyżej jedno wywołanie BaseLinkera. Błędy jak w {@link getReturnItemImageUrls}.
+ */
+function getReturnedItemImageUrls(
+	returns: ReturnRecord[],
+): Promise<ImageUrlByItemId> {
+	return resolveImageUrlsSafely(
+		returns.map(({ orderId, items }) => ({
+			orderId,
+			items: selectReturnedItems(items),
+		})),
+	);
+}
+
+async function resolveImageUrlsSafely(
+	queries: ReturnItemImagesQuery[],
+): Promise<ImageUrlByItemId> {
 	try {
-		return await resolveImageUrls({ orderId, items });
+		return await resolveImageUrls(queries);
 	} catch (error) {
 		console.error(
 			'Nie udało się ustalić zdjęć produktów zwrotu.',
@@ -44,18 +70,16 @@ async function getReturnItemImageUrls({
 	}
 }
 
-async function resolveImageUrls({
-	orderId,
-	items,
-}: ReturnItemImagesQuery): Promise<ImageUrlByItemId> {
-	const entry = await findIndexedOrderEntry(orderId);
+async function resolveImageUrls(
+	queries: ReturnItemImagesQuery[],
+): Promise<ImageUrlByItemId> {
+	const productIdByItemId = await matchProductIds(queries);
+	const productIds = [...new Set(productIdByItemId.values())];
 
-	if (!entry) {
+	if (productIds.length === 0) {
 		return {};
 	}
 
-	const productIdByItemId = matchReturnItemProductIds(items, entry.items);
-	const productIds = [...new Set(productIdByItemId.values())];
 	const cachedRecords = await findProductImages(productIds);
 	const staleProductIds = selectStaleProductIds({
 		productIds,
@@ -77,6 +101,29 @@ async function resolveImageUrls({
 	}
 
 	return imageUrlByItemId;
+}
+
+async function matchProductIds(
+	queries: ReturnItemImagesQuery[],
+): Promise<ProductIdByItemId> {
+	const queriesWithItems = queries.filter(({ items }) => items.length > 0);
+	const itemsByOrderId = await findIndexedOrderItems([
+		...new Set(queriesWithItems.map(({ orderId }) => orderId)),
+	]);
+	const productIdByItemId: ProductIdByItemId = new Map();
+
+	for (const { orderId, items } of queriesWithItems) {
+		const indexedItems = itemsByOrderId.get(orderId) ?? [];
+
+		for (const [itemId, productId] of matchReturnItemProductIds(
+			items,
+			indexedItems,
+		)) {
+			productIdByItemId.set(itemId, productId);
+		}
+	}
+
+	return productIdByItemId;
 }
 
 async function refreshProductImages(
@@ -107,4 +154,4 @@ async function refreshProductImages(
 	return [...cachedRecords, ...freshRecords];
 }
 
-export { getReturnItemImageUrls };
+export { getReturnedItemImageUrls, getReturnItemImageUrls };
