@@ -12,6 +12,7 @@ import {
 	findPacking,
 	findShipmentDate,
 } from '@/features/returns/utils/order-shipping';
+import { deleteExpiredEntries } from '@/shared/lib/delete-expired-entries';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 
 const LIVE_DETAILS_TTL_MILLISECONDS = 10 * 60_000;
@@ -85,6 +86,7 @@ async function getOrderLiveDetails(
 		},
 	};
 
+	deleteExpiredEntries(liveDetailsCache, now.getTime());
 	liveDetailsCache.set(orderId, {
 		details,
 		expiresAt: now.getTime() + LIVE_DETAILS_TTL_MILLISECONDS,

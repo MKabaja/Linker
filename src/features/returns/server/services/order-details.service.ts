@@ -13,6 +13,7 @@ import {
 	findOrderStatusNames,
 	findRemoteOrderById,
 } from '@/features/returns/server/repositories/remote-orders.repository';
+import { deleteExpiredEntries } from '@/shared/lib/delete-expired-entries';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 
 const REMOTE_ENTRY_TTL_MILLISECONDS = 10 * 60_000;
@@ -81,6 +82,7 @@ async function findOrderEntry(
 		return { status: 'notFound' };
 	}
 
+	deleteExpiredEntries(remoteEntryCache, now.getTime());
 	remoteEntryCache.set(orderId, {
 		entry: remote.data,
 		expiresAt: now.getTime() + REMOTE_ENTRY_TTL_MILLISECONDS,
