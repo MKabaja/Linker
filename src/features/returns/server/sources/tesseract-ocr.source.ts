@@ -31,6 +31,11 @@ type TesseractRead = {
 	lines: OcrLine[];
 	durationMilliseconds: number;
 };
+type TimedJob<Result> = {
+	pool: Promise<Scheduler>;
+	scheduler: Scheduler;
+	job: Promise<Result>;
+};
 
 const tesseractParamsByEngine: TesseractParamsByEngine = {
 	'tess-general': {
@@ -61,34 +66,39 @@ async function fetchTesseractOcr(
 	image: Buffer,
 	options: TesseractReadOptions,
 ): Promise<TesseractRead> {
-	const scheduler = await getTesseractPool();
+	const pool = getTesseractPool();
+	const scheduler = await pool;
 	const startedAt = performance.now();
 	const recognizeOptions: Partial<RecognizeOptions> & TesseractParams = {
 		...tesseractParamsByEngine[engine],
 		...(options.region && { rectangle: toRectangle(options.region) }),
 		...(options.orientation === 180 && { rotateRadians: Math.PI }),
 	};
-	const { data } = await runWithTimeout(
+	const { data } = await runWithTimeout({
+		pool,
 		scheduler,
-		scheduler.addJob('recognize', image, recognizeOptions, {
+		job: scheduler.addJob('recognize', image, recognizeOptions, {
 			text: false,
 			blocks: true,
 		}),
-	);
+	});
 	return {
 		...collectText(data, engine),
 		durationMilliseconds: Math.round(performance.now() - startedAt),
 	};
 }
 
-async function runWithTimeout<Result>(
-	scheduler: Scheduler,
-	job: Promise<Result>,
-): Promise<Result> {
+async function runWithTimeout<Result>({
+	pool,
+	scheduler,
+	job,
+}: TimedJob<Result>): Promise<Result> {
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const timeout = new Promise<never>((_resolve, reject) => {
 		timer = setTimeout(() => {
-			tesseractStore.linkerTesseractPool = undefined;
+			if (tesseractStore.linkerTesseractPool === pool) {
+				tesseractStore.linkerTesseractPool = undefined;
+			}
 			scheduler.terminate().catch(() => undefined);
 			reject(new Error('Przekroczono limit czasu tesseract.js.'));
 		}, TESSERACT_JOB_TIMEOUT_MS);
