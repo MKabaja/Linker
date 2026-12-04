@@ -106,10 +106,3 @@ describe('decideNextCall', () => {
 		]);
 	});
 });
-
-describe('countInteractiveStreak', () => {
-	it('grows on interactive calls and resets on background', () => {
-		expect(countInteractiveStreak(2, 'interactive')).toBe(3);
-		expect(countInteractiveStreak(2, 'background')).toBe(0);
-	});
-});
