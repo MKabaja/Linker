@@ -8,6 +8,7 @@ import { useWakeLock } from '@/shared/hooks/use-wake-lock';
 import { useBarcodeLoop } from './barcode/use-barcode-loop';
 import { useCamera } from './camera/use-camera';
 import { useTapTarget } from './camera/use-tap-target';
+import { useManualEntry } from './manual-entry/use-manual-entry';
 import { useOcrLoop } from './ocr/use-ocr-loop';
 import {
 	type AutoMatch,
@@ -23,9 +24,6 @@ import type {
 } from '@/features/returns/model/typed-number.types';
 import { decideCameraStart } from '@/features/returns/utils/camera-start';
 import type { Carrier } from '@/features/returns/utils/carrier';
-import { normalizeCode } from '@/features/returns/utils/normalize-text';
-import { MIN_SUFFIX_LENGTH } from '@/features/returns/utils/package-suffix-search';
-import { readsFromManual } from '@/features/returns/utils/read-classifier';
 import { pickScannedLabel } from '@/features/returns/utils/scanned-label';
 import type { DetectedCode } from './barcode/barcode-reader';
 import { toBarcodeReadout } from './barcode/barcode-readout';
@@ -41,7 +39,7 @@ import {
 } from './scan-log/scan-event-recorder';
 import { buildScanFinishedEvent } from './scan-log/scan-events';
 import { describeSaveFailure, describeStatus } from './scan-messages';
-import { requestTypedNumber, saveReturn } from './scanner-actions';
+import { saveReturn } from './scanner-actions';
 import { ScannerCandidatesSheet } from './scanner-candidates-sheet/scanner-candidates-sheet';
 import { ScannerControls } from './scanner-controls/scanner-controls';
 import { scannerGlassStyles } from './scanner-glass.styles';
@@ -57,12 +55,6 @@ import { toManualCandidate } from './trace-search/manual-candidate';
 const MIN_ABORTED_SCAN_MS = 3_000;
 
 type Panel = 'none' | 'manual' | 'candidates' | 'typed' | 'pending';
-
-type TypedSearch = { suffix: string; candidates: TypedNumberCandidate[] };
-
-type TypedSearchOutcome =
-	| { status: 'found'; search: TypedSearch }
-	| { status: 'failed'; message: string };
 
 type MatchedBy = NonNullable<CreateReturnInput['matchedBy']>;
 
@@ -81,10 +73,6 @@ export function ReturnsScanner() {
 	const [phase, setPhase] = useState<Phase>({ kind: 'scanning' });
 	const [panel, setPanel] = useState<Panel>('none');
 	const [detectedCarrier, setDetectedCarrier] = useState<Carrier | null>(null);
-	const [typedSearch, setTypedSearch] = useState<TypedSearch>({
-		suffix: '',
-		candidates: [],
-	});
 	const [isOcrUnauthorized, setIsOcrUnauthorized] = useState(false);
 	const [isStartRequested, setIsStartRequested] = useState(false);
 	const isCoarsePointer = useIsCoarsePointer();
@@ -130,6 +118,15 @@ export function ReturnsScanner() {
 		isPaused,
 		onCodes: handleCodes,
 		onDetectionTime: diagnostics.noteBarcodeCall,
+	});
+	const manualEntry = useManualEntry({
+		entries: traceSearch.entries,
+		carrier: detectedCarrier,
+		searchReads: traceSearch.searchReads,
+		isFinishing: () => isFinishingRef.current,
+		onSubmit: diagnostics.noteManualEntry,
+		onCandidatesFound: () => setPanel('candidates'),
+		onTypedCandidatesFound: () => setPanel('typed'),
 	});
 	useWakeLock(true, {
 		onIssue: (issue) =>
@@ -303,70 +300,6 @@ export function ReturnsScanner() {
 		});
 	}
 
-	async function submitManualEntry(text: string): Promise<string> {
-		diagnostics.noteManualEntry();
-		const reads = readsFromManual(text);
-		if (reads.length > 0) {
-			const result = await traceSearch.searchReads(reads);
-			if (isFinishingRef.current) {
-				return '';
-			}
-			if (!result) {
-				return 'Nie udało się wyszukać. Spróbuj ponownie.';
-			}
-			if (result.decision === 'candidates') {
-				setPanel('candidates');
-				return '';
-			}
-			if (reads.every((read) => read.kind === 'name')) {
-				return 'Nie znaleziono zamówienia dla tego imienia i nazwiska.';
-			}
-		}
-		const outcome = await searchTypedSuffix(text);
-		if (isFinishingRef.current) {
-			return '';
-		}
-		if (outcome.status === 'failed') {
-			return outcome.message;
-		}
-		setTypedSearch(outcome.search);
-		setPanel('typed');
-		return '';
-	}
-
-	async function searchTypedSuffix(text: string): Promise<TypedSearchOutcome> {
-		const suffix = normalizeCode(text);
-		if (suffix.length < MIN_SUFFIX_LENGTH) {
-			return {
-				status: 'failed',
-				message:
-					'Nie rozpoznano numeru. Wpisz co najmniej 4 ostatnie znaki numeru paczki, kod zwrotu, numer zamówienia, ID zewnętrzne albo telefon.',
-			};
-		}
-		const result = await requestTypedNumber({
-			text,
-			carrier: detectedCarrier ?? undefined,
-			traces: traceSearch.entries.map(({ query }) => query),
-		});
-		if (result.status !== 'ok') {
-			return {
-				status: 'failed',
-				message: 'Nie udało się wyszukać. Spróbuj ponownie.',
-			};
-		}
-		if (result.candidates.length === 0) {
-			return {
-				status: 'failed',
-				message:
-					'Nic nie znaleziono dla wpisanego numeru. Spróbuj z listy oczekujących zwrotów.',
-			};
-		}
-		return {
-			status: 'found',
-			search: { suffix, candidates: result.candidates },
-		};
-	}
-
 	function retryAfterFailure() {
 		setPhase({ kind: 'scanning' });
 		camera.retry();
@@ -448,13 +381,13 @@ export function ReturnsScanner() {
 			<ScannerManualEntrySheet
 				isOpen={panel === 'manual'}
 				onOpenChange={(isOpen) => setPanel(isOpen ? 'manual' : 'none')}
-				onSubmit={submitManualEntry}
+				onSubmit={manualEntry.submit}
 				onOpenPendingReturns={() => setPanel('pending')}
 			/>
 			<ScannerTypedCandidatesSheet
 				isOpen={panel === 'typed'}
-				candidates={typedSearch.candidates}
-				suffix={typedSearch.suffix}
+				candidates={manualEntry.typedSearch.candidates}
+				suffix={manualEntry.typedSearch.suffix}
 				onOpenChange={(isOpen) => setPanel(isOpen ? 'typed' : 'manual')}
 				onPick={pickTypedCandidate}
 			/>
