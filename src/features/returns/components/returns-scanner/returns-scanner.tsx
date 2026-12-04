@@ -1,8 +1,7 @@
 'use client';
 
 import { cn } from 'cn';
-import { useRouter } from 'next/navigation';
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useIsCoarsePointer } from '@/shared/hooks/use-is-coarse-pointer';
 import { useWakeLock } from '@/shared/hooks/use-wake-lock';
 import { useBarcodeLoop } from './barcode/use-barcode-loop';
@@ -10,66 +9,33 @@ import { useCamera } from './camera/use-camera';
 import { useTapTarget } from './camera/use-tap-target';
 import { useManualEntry } from './manual-entry/use-manual-entry';
 import { useOcrLoop } from './ocr/use-ocr-loop';
-import {
-	type AutoMatch,
-	useTraceSearch,
-} from './trace-search/use-trace-search';
-import { saveScanLogAction } from '@/features/returns/actions';
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
-import type { CreateReturnInput } from '@/features/returns/model/returns.schemas';
-import type { ScanLogInput } from '@/features/returns/model/scan-log.schemas';
-import type {
-	PendingReturnView,
-	TypedNumberCandidate,
-} from '@/features/returns/model/typed-number.types';
+import { useScanSession } from './scan-session/use-scan-session';
+import { useTraceSearch } from './trace-search/use-trace-search';
 import { decideCameraStart } from '@/features/returns/utils/camera-start';
 import type { Carrier } from '@/features/returns/utils/carrier';
-import { pickScannedLabel } from '@/features/returns/utils/scanned-label';
 import type { DetectedCode } from './barcode/barcode-reader';
 import { toBarcodeReadout } from './barcode/barcode-readout';
-import { playHitFeedback, unlockAudio } from './feedback/scanner-feedback';
-import { showDuplicateToast, showMatchToast } from './feedback/scanner-toast';
 import { returnsScannerStyles } from './returns-scanner.styles';
-import type { Phase } from './returns-scanner.types';
+import type { Panel, Phase } from './returns-scanner.types';
 import { createScanDiagnostics } from './scan-log/scan-diagnostics';
-import {
-	beginScan,
-	endScan,
-	recordScanEvent,
-} from './scan-log/scan-event-recorder';
-import { buildScanFinishedEvent } from './scan-log/scan-events';
-import { describeSaveFailure, describeStatus } from './scan-messages';
-import { saveReturn } from './scanner-actions';
-import { ScannerCandidatesSheet } from './scanner-candidates-sheet/scanner-candidates-sheet';
+import { recordScanEvent } from './scan-log/scan-event-recorder';
+import { describeStatus } from './scan-messages';
 import { ScannerControls } from './scanner-controls/scanner-controls';
 import { scannerGlassStyles } from './scanner-glass.styles';
-import { ScannerManualEntrySheet } from './scanner-manual-entry-sheet/scanner-manual-entry-sheet';
 import { ScannerNotice } from './scanner-notice/scanner-notice';
 import { ScannerOverlay } from './scanner-overlay/scanner-overlay';
-import { ScannerPendingReturnsSheet } from './scanner-pending-returns-sheet/scanner-pending-returns-sheet';
+import { ScannerPanels } from './scanner-panels/scanner-panels';
 import { ScannerStartScreen } from './scanner-start-screen/scanner-start-screen';
 import { ScannerTraceList } from './scanner-trace-list/scanner-trace-list';
-import { ScannerTypedCandidatesSheet } from './scanner-typed-candidates-sheet/scanner-typed-candidates-sheet';
-import { toManualCandidate } from './trace-search/manual-candidate';
-
-const MIN_ABORTED_SCAN_MS = 3_000;
-
-type Panel = 'none' | 'manual' | 'candidates' | 'typed' | 'pending';
-
-type MatchedBy = NonNullable<CreateReturnInput['matchedBy']>;
-
-type FinishScanInput = AutoMatch & { matchedBy: MatchedBy };
 
 /**
  * Ekran skanera zwrotów: podgląd aparatu na cały ekran, odczyt kodów i OCR, szukanie zamówienia
  * i zapis zwrotu. W całym przepływie nie ma pełnego przeładowania strony, tylko `router.push`.
  */
 export function ReturnsScanner() {
-	const router = useRouter();
 	const videoRef = useRef<HTMLVideoElement>(null);
-	const isFinishingRef = useRef(false);
 	const [diagnostics] = useState(() => createScanDiagnostics(Date.now()));
-	const scanSession = diagnostics.scanId;
+	const scanId = diagnostics.scanId;
 	const [phase, setPhase] = useState<Phase>({ kind: 'scanning' });
 	const [panel, setPanel] = useState<Panel>('none');
 	const [detectedCarrier, setDetectedCarrier] = useState<Carrier | null>(null);
@@ -90,18 +56,14 @@ export function ReturnsScanner() {
 	const isPaused = panel !== 'none' && panel !== 'candidates';
 
 	const traceSearch = useTraceSearch({
-		scanId: scanSession,
-		onAutoMatch: (match) =>
-			void finishScan({
-				...match,
-				matchedBy: diagnostics.isManualEntry() ? 'manual-entry' : 'auto',
-			}),
+		scanId,
+		onAutoMatch: (match) => session.finishAutoMatch(match),
 	});
 	const ocrLoop = useOcrLoop({
 		videoRef,
 		isEnabled: isLoopRunning,
 		isPaused,
-		scanSession,
+		scanSession: scanId,
 		diagnostics,
 		onReads: traceSearch.addReads,
 		onUnauthorized: () => setIsOcrUnauthorized(true),
@@ -119,67 +81,26 @@ export function ReturnsScanner() {
 		onCodes: handleCodes,
 		onDetectionTime: diagnostics.noteBarcodeCall,
 	});
+	useWakeLock(true, {
+		onIssue: (issue) =>
+			recordScanEvent(scanId, { type: 'scan.wake-lock', issue }),
+	});
+	const session = useScanSession({
+		diagnostics,
+		camera,
+		traceSearch,
+		setPhase,
+		onFinishStart: () => setPanel('none'),
+	});
 	const manualEntry = useManualEntry({
 		entries: traceSearch.entries,
 		carrier: detectedCarrier,
 		searchReads: traceSearch.searchReads,
-		isFinishing: () => isFinishingRef.current,
+		isFinishing: session.isFinishing,
 		onSubmit: diagnostics.noteManualEntry,
 		onCandidatesFound: () => setPanel('candidates'),
 		onTypedCandidatesFound: () => setPanel('typed'),
 	});
-	useWakeLock(true, {
-		onIssue: (issue) =>
-			recordScanEvent(scanSession, { type: 'scan.wake-lock', issue }),
-	});
-
-	const logAbortedScan = useEffectEvent(() => {
-		if (isFinishingRef.current) {
-			return;
-		}
-		const nowMs = Date.now();
-		if (nowMs - diagnostics.startedAtMs < MIN_ABORTED_SCAN_MS) {
-			return;
-		}
-		const scanLog = diagnostics.toScanLog({
-			outcome: 'aborted',
-			nowMs,
-			entries: traceSearch.entries,
-			candidates: traceSearch.result?.candidates ?? [],
-		});
-		recordScanFinished(scanLog);
-		void saveScanLogAction(scanLog).catch(() => undefined);
-	});
-
-	function recordScanFinished(scanLog: ScanLogInput) {
-		recordScanEvent(
-			scanSession,
-			buildScanFinishedEvent({
-				scanLog,
-				view: camera.view,
-				zoom: camera.zoom?.value,
-				frame: camera.frameSize,
-			}),
-		);
-	}
-
-	useEffect(() => {
-		document.addEventListener('pointerdown', unlockAudio, { once: true });
-		beginScan(scanSession);
-		recordScanEvent(scanSession, {
-			type: 'scan.started',
-			viewport: {
-				width: window.innerWidth,
-				height: window.innerHeight,
-				pixelRatio: window.devicePixelRatio,
-			},
-		});
-		return () => {
-			document.removeEventListener('pointerdown', unlockAudio);
-			logAbortedScan();
-			endScan(scanSession);
-		};
-	}, [scanSession]);
 
 	function handleCodes(codes: DetectedCode[]) {
 		const { reads, carriers, returnLabelBoxes } = toBarcodeReadout(
@@ -196,113 +117,6 @@ export function ReturnsScanner() {
 			ocrLoop.noteReturnLabel(bbox);
 		}
 		traceSearch.addReads(reads);
-	}
-
-	async function finishScan({
-		candidate,
-		entries,
-		candidates,
-		matchedBy,
-	}: FinishScanInput) {
-		if (isFinishingRef.current) {
-			return;
-		}
-		isFinishingRef.current = true;
-		traceSearch.stop();
-		playHitFeedback();
-		camera.close();
-		setPanel('none');
-		setPhase({ kind: 'saving', orderId: candidate.orderId });
-		const scanLog = diagnostics.toScanLog({
-			outcome: matchedBy,
-			nowMs: Date.now(),
-			chosenOrderId: candidate.orderId,
-			entries,
-			candidates,
-		});
-		const candidateRank = candidates.findIndex(
-			({ orderId }) => orderId === candidate.orderId,
-		);
-		recordScanEvent(scanSession, {
-			type: 'scan.decision',
-			decision: matchedBy,
-			orderId: candidate.orderId,
-			candidateRank: candidateRank === -1 ? undefined : candidateRank,
-			bits: candidate.bits,
-		});
-		recordScanFinished(scanLog);
-		void saveScanLogAction(scanLog).catch(() => undefined);
-
-		const result = await saveReturn({
-			orderId: candidate.orderId,
-			matchedBy,
-			scannedLabel: pickScannedLabel({ entries, candidate }),
-		});
-
-		if (result.status === 'created') {
-			endScan(scanSession);
-			showMatchToast({ entries, candidate });
-			router.push(`/returns/${result.returnRecord.id}`);
-			return;
-		}
-		if (result.status === 'duplicate') {
-			recordScanEvent(scanSession, {
-				type: 'scan.decision',
-				decision: 'duplicate',
-				orderId: candidate.orderId,
-			});
-			endScan(scanSession);
-			showDuplicateToast({
-				entries,
-				candidate,
-				existingReturn: result.existingReturn,
-			});
-			router.push(`/returns/${result.existingReturn.returnId}?duplicate=1`);
-			return;
-		}
-		isFinishingRef.current = false;
-		traceSearch.resume();
-		setPhase({
-			kind: 'failed',
-			message: describeSaveFailure(result, candidate.orderId),
-		});
-	}
-
-	function pickCandidate(candidate: SearchCandidate) {
-		void finishScan({
-			candidate,
-			entries: traceSearch.entries,
-			candidates: traceSearch.result?.candidates ?? [candidate],
-			matchedBy: diagnostics.isManualEntry() ? 'manual-entry' : 'manual-pick',
-		});
-	}
-
-	function pickTypedCandidate(candidate: TypedNumberCandidate) {
-		const manualCandidate = toManualCandidate(candidate);
-		void finishScan({
-			candidate: manualCandidate,
-			entries: traceSearch.entries,
-			candidates: [manualCandidate],
-			matchedBy: 'manual-entry',
-		});
-	}
-
-	function pickPendingReturn(pendingReturn: PendingReturnView) {
-		const manualCandidate = toManualCandidate({
-			orderId: pendingReturn.orderId,
-			existingReturn: null,
-		});
-		void finishScan({
-			candidate: manualCandidate,
-			entries: traceSearch.entries,
-			candidates: [manualCandidate],
-			matchedBy: 'manual-pick',
-		});
-	}
-
-	function retryAfterFailure() {
-		setPhase({ kind: 'scanning' });
-		camera.retry();
 	}
 
 	const candidates =
@@ -373,34 +187,22 @@ export function ReturnsScanner() {
 							camera.status.kind === 'error' ? camera.status.message : null
 						}
 						problem={isOcrUnauthorized ? 'unauthorized' : traceSearch.problem}
-						onRetry={phase.kind === 'failed' ? retryAfterFailure : camera.retry}
+						onRetry={
+							phase.kind === 'failed' ? session.retryAfterFailure : camera.retry
+						}
 					/>
 				</>
 			)}
 
-			<ScannerManualEntrySheet
-				isOpen={panel === 'manual'}
-				onOpenChange={(isOpen) => setPanel(isOpen ? 'manual' : 'none')}
-				onSubmit={manualEntry.submit}
-				onOpenPendingReturns={() => setPanel('pending')}
-			/>
-			<ScannerTypedCandidatesSheet
-				isOpen={panel === 'typed'}
-				candidates={manualEntry.typedSearch.candidates}
-				suffix={manualEntry.typedSearch.suffix}
-				onOpenChange={(isOpen) => setPanel(isOpen ? 'typed' : 'manual')}
-				onPick={pickTypedCandidate}
-			/>
-			<ScannerPendingReturnsSheet
-				isOpen={panel === 'pending'}
-				onOpenChange={(isOpen) => setPanel(isOpen ? 'pending' : 'manual')}
-				onPick={pickPendingReturn}
-			/>
-			<ScannerCandidatesSheet
-				isOpen={panel === 'candidates'}
+			<ScannerPanels
+				panel={panel}
 				candidates={candidates}
-				onOpenChange={(isOpen) => setPanel(isOpen ? 'candidates' : 'none')}
-				onPick={pickCandidate}
+				typedSearch={manualEntry.typedSearch}
+				onPanelChange={setPanel}
+				onSubmitManualEntry={manualEntry.submit}
+				onPickCandidate={session.pickCandidate}
+				onPickTypedCandidate={session.pickTypedCandidate}
+				onPickPendingReturn={session.pickPendingReturn}
 			/>
 		</div>
 	);
