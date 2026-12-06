@@ -31,8 +31,7 @@ const queue = queueStore.linkerOcrQueue;
 /**
  * Uruchamia zadanie OCR w kolejce bez zatorów: najwyżej 2 naraz i 4 czekające.
  *
- * @returns
- * `busy`, gdy kolejka jest pełna; `superseded`, gdy z tego samego skanu przyszła nowsza klatka;
+ * @returns `busy`, gdy kolejka jest pełna; `superseded`, gdy z tego samego skanu przyszła nowsza klatka;
  * `aborted`, gdy klient przerwał żądanie, zanim zadanie ruszyło.
  * @remarks Wyjątek z `run` przechodzi do wołającego, a miejsce w kolejce zostaje zwolnione.
  */

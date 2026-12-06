@@ -96,9 +96,6 @@ async function saveScanFrame(
 	}
 }
 
-/**
- * Zwalnia z pamięci klatkę skanu bez zapisu (np. po dopasowaniu automatycznym).
- */
 function discardScanFrame(scanId: string): void {
 	frameByScanId.delete(scanId);
 }

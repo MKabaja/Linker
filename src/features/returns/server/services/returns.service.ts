@@ -157,7 +157,7 @@ async function deleteReturn({
 }
 
 /**
- * Przywraca usunięty zwrot i dopisuje wpis `restored`; `notFound`, gdy zwrotu nie ma albo nie jest usunięty.
+ * Dopisuje wpis `restored`; `notFound`, gdy zwrotu nie ma albo nie jest usunięty.
  */
 async function restoreReturn({
 	returnId,
@@ -187,7 +187,7 @@ function changeReturnCorrection({
 }
 
 /**
- * Zwraca zwrot z historią, także usunięty (wtedy `deletion` mówi kto i kiedy).
+ * Zwraca także usunięty zwrot (wtedy `deletion` mówi kto i kiedy).
  */
 async function getReturn(returnId: number): Promise<ReturnDetails | null> {
 	const returnRecord = await findReturnById(returnId);
@@ -200,8 +200,7 @@ async function getReturn(returnId: number): Promise<ReturnDetails | null> {
 }
 
 /**
- * Zwraca sąsiednie zwroty w kolejności listy o podanym zakresie (dzień, sortowanie, filtr korekty), z pominięciem usuniętych;
- * `previousReturnId` to wiersz nad bieżącym, `nextReturnId` pod nim, a `null` oznacza koniec listy.
+ * Usunięte zwroty są pomijane; `previousReturnId` to wiersz nad bieżącym, `nextReturnId` pod nim, a `null` oznacza koniec listy.
  */
 function getReturnNeighbors(
 	returnId: number,

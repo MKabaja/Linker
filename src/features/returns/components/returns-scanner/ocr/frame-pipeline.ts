@@ -38,8 +38,8 @@ type VideoSize = { videoWidth: number; videoHeight: number };
 type EncodeAreaInput = { area: Rect; scale: number };
 
 /**
- * Obróbka klatek poza głównym wątkiem (`frame.worker.ts`): bramka ostrości i ruchu oraz kodowanie JPEG.
- * Strona robi tylko asynchroniczny `createImageBitmap` już zmniejszony do docelowego rozmiaru.
+ * Strona robi tylko asynchroniczny `createImageBitmap` już zmniejszony do docelowego rozmiaru;
+ * resztę (bramka ostrości i ruchu, JPEG) liczy worker.
  */
 function createFramePipeline(): FramePipeline {
 	const client = createWorkerClient(

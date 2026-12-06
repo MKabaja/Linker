@@ -25,7 +25,7 @@ type ScannerTypedCandidatesSheetProps = {
 };
 
 /**
- * Lista zamówień pasujących do wpisanej końcówki numeru paczki albo kodu zwrotu. Wybór zapisuje zwrot.
+ * Wybór kandydata zapisuje zwrot.
  */
 export function ScannerTypedCandidatesSheet({
 	isOpen,

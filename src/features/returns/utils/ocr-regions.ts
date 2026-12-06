@@ -56,9 +56,6 @@ function findDigitRegions(words: OcrWord[], size: ImageSize): Rect[] {
 	].slice(0, MAX_DIGIT_REGIONS);
 }
 
-/**
- * Przelicza ramkę z obrazu obróconego o 180° na układ klatki.
- */
 function rotateRectBy180(rect: Rect, size: ImageSize): Rect {
 	return {
 		x: size.width - rect.x - rect.width,

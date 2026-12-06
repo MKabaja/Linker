@@ -18,7 +18,7 @@ async function findProductImages(
 }
 
 /**
- * Zapisuje zdjęcia w cache (upsert po `productId`).
+ * Upsert po `productId`.
  */
 async function saveProductImages(records: ProductImageRecord[]): Promise<void> {
 	if (records.length === 0) {

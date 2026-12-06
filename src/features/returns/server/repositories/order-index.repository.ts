@@ -125,9 +125,6 @@ async function upsertBatch(entries: OrderIndexEntry[], syncedAt: Date) {
 	});
 }
 
-/**
- * Zastępuje wszystkie przesyłki zamówienia i oznacza je jako sprawdzone.
- */
 async function replaceOrderPackages({
 	orderId,
 	packages,
