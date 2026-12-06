@@ -153,17 +153,6 @@ async function replaceOrderPackages({
 	});
 }
 
-async function markPackagesChecked(orderIds: number[], checkedAt: Date) {
-	if (orderIds.length === 0) {
-		return;
-	}
-
-	await db
-		.update(indexedOrders)
-		.set({ packagesSyncedAt: checkedAt })
-		.where(inArray(indexedOrders.orderId, orderIds));
-}
-
 /**
  * Zwraca zamówienia do pobrania przesyłek, najnowsze pierwsze: jeszcze niesprawdzone
  * oraz świeże bez żadnej przesyłki, sprawdzone dawno (przesyłka powstaje zwykle po potwierdzeniu).
@@ -229,15 +218,6 @@ async function deleteOrdersBefore(before: Date): Promise<number> {
 	const deleted = await db
 		.delete(indexedOrders)
 		.where(lt(orderDate, before.toISOString()))
-		.returning({ orderId: indexedOrders.orderId });
-
-	return deleted.length;
-}
-
-async function deleteOrdersBySource(source: string): Promise<number> {
-	const deleted = await db
-		.delete(indexedOrders)
-		.where(eq(indexedOrders.orderSource, source))
 		.returning({ orderId: indexedOrders.orderId });
 
 	return deleted.length;
@@ -400,13 +380,11 @@ function toUnixSeconds(date: Date): number {
 export {
 	countOrdersPendingPackages,
 	deleteOrdersBefore,
-	deleteOrdersBySource,
 	findAllIndexedOrders,
 	findIndexedOrderEntry,
 	findIndexedOrderIds,
 	findIndexedOrderItems,
 	findOrderIdsPendingPackages,
-	markPackagesChecked,
 	replaceOrderPackages,
 	upsertIndexedOrders,
 };
