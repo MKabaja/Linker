@@ -25,6 +25,7 @@
     "returns:import-demo": "tsx --conditions=react-server scripts/import-demo-returns.ts",
     "demo:services": "tsx --conditions=react-server scripts/demo/fake-services.ts",
     "seed": "tsx --conditions=react-server scripts/demo/seed-demo.ts",
+    "demo:labels": "tsx --conditions=react-server scripts/demo/demo-labels.ts",
     "test": "vitest run",
     "bench": "vitest bench --run"
   },
