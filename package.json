@@ -21,8 +21,6 @@
     "db:migrate": "drizzle-kit migrate --config src/database/config/drizzle.config.ts",
     "user:create": "tsx --conditions=react-server scripts/create-user.ts",
     "returns:sync": "tsx --conditions=react-server scripts/sync-orders.ts",
-    "returns:seed": "tsx --conditions=react-server scripts/seed-returns.ts",
-    "returns:import-demo": "tsx --conditions=react-server scripts/import-demo-returns.ts",
     "demo:services": "tsx --conditions=react-server scripts/demo/fake-services.ts",
     "seed": "tsx --conditions=react-server scripts/demo/seed-demo.ts",
     "demo:labels": "tsx --conditions=react-server scripts/demo/demo-labels.ts",

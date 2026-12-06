@@ -14,8 +14,6 @@ type ConditionLabelByCondition = Record<ReturnItemCondition, string>;
 
 const BONUS_TRACE_ID = 'bonus';
 
-const SEED_ORDER_SOURCE = 'seed';
-
 const BASELINKER_PANEL_ORDER_URL =
 	'https://panel-d.baselinker.com/orders.php#order:';
 
@@ -46,5 +44,4 @@ export {
 	matchedByLabelByMatchedBy,
 	RETURN_NOTE_MAX_LENGTH,
 	returnKindLabelByKind,
-	SEED_ORDER_SOURCE,
 };
