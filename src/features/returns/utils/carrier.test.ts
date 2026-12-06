@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
 	detectCarrier,
-	detectCarrierFromText,
 	extractDpdParcelNumber,
 	isInpostReturnNumber,
 } from '@/features/returns/utils/carrier';
@@ -35,20 +34,5 @@ describe('extractDpdParcelNumber', () => {
 			'1055513876329U',
 		);
 		expect(extractDpdParcelNumber('1055513876329U')).toBeNull();
-	});
-});
-
-describe('detectCarrierFromText', () => {
-	it.each([
-		['InPost Paczkomat', 'inpost'],
-		['Chemia gospodarcza', null],
-	])('%s → %s', (text, carrier) => {
-		expect(detectCarrierFromText(text)).toBe(carrier);
-	});
-
-	it('przy kilku nazwach wygrywa przewoźnik wyżej na liście (Orlen przed Allegro One)', () => {
-		expect(detectCarrierFromText('ORLEN PACZKA zwrot Allegro One')).toBe(
-			'orlen',
-		);
 	});
 });

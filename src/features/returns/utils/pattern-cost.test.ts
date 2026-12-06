@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { matchCost, matchPackage } from '@/features/returns/utils/pattern-cost';
+import {
+	compilePattern,
+	matchCost,
+	matchPackageCompiled,
+} from '@/features/returns/utils/pattern-cost';
 
 describe('matchCost', () => {
 	it('koszty pozycji: zgodny, dziura, alternatywa, pomyłka, inna', () => {
@@ -19,14 +23,20 @@ describe('matchCost', () => {
 	});
 
 	it('numer paczki zawarty w dłuższym kodzie', () => {
-		expect(matchPackage([...'%00123456789012345'], '123456789012345')).toBe(
-			0.3,
-		);
-		expect(matchPackage([...'123456789012345'], '%00123456789012345')).toBe(
-			0.3,
-		);
-		expect(matchPackage([...'1234567'], '12345678901')).toBe(
-			Number.POSITIVE_INFINITY,
-		);
+		expect(
+			matchPackageCompiled(
+				compilePattern([...'%00123456789012345']),
+				'123456789012345',
+			),
+		).toBe(0.3);
+		expect(
+			matchPackageCompiled(
+				compilePattern([...'123456789012345']),
+				'%00123456789012345',
+			),
+		).toBe(0.3);
+		expect(
+			matchPackageCompiled(compilePattern([...'1234567']), '12345678901'),
+		).toBe(Number.POSITIVE_INFINITY);
 	});
 });

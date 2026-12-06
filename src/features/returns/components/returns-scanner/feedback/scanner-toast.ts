@@ -81,4 +81,4 @@ function describeExistingReturn(
 		: received;
 }
 
-export { describeMatchedParcel, showDuplicateToast, showMatchToast };
+export { showDuplicateToast, showMatchToast };

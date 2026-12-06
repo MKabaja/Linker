@@ -1,12 +1,6 @@
 'use client';
 
-import {
-	type RefObject,
-	useEffect,
-	useEffectEvent,
-	useRef,
-	useState,
-} from 'react';
+import { type RefObject, useEffect, useEffectEvent, useRef } from 'react';
 import type { TapTarget } from '../camera/use-tap-target';
 import { ocrResponseSchema } from '@/features/returns/model/ocr.schemas';
 import type { OcrResponse } from '@/features/returns/model/ocr.types';
@@ -84,7 +78,6 @@ type UseOcrLoopOptions = {
 type UseOcrLoopResult = {
 	noteReturnLabel: (bbox: Rect | undefined) => void;
 	aimAt: (target: TapTarget) => void;
-	hasReturnLabel: boolean;
 };
 
 /**
@@ -102,7 +95,6 @@ function useOcrLoop({
 	onReads,
 	onUnauthorized,
 }: UseOcrLoopOptions): UseOcrLoopResult {
-	const [hasReturnLabel, setHasReturnLabel] = useState(false);
 	const pipelineRef = useRef<FramePipeline | null>(null);
 	const runtimeRef = useRef<ScheduleRuntime>(createRuntime(0));
 	const handleReads = useEffectEvent(onReads);
@@ -247,7 +239,6 @@ function useOcrLoop({
 	}, [isEnabled, isPaused, videoRef, scanSession, diagnostics]);
 
 	function noteReturnLabel(bbox: Rect | undefined) {
-		setHasReturnLabel(true);
 		if (bbox && isSquareLike(bbox)) {
 			runtimeRef.current.returnLabel = { bbox, seenAtMs: Date.now() };
 		}
@@ -257,7 +248,7 @@ function useOcrLoop({
 		runtimeRef.current.target = target;
 	}
 
-	return { noteReturnLabel, aimAt, hasReturnLabel };
+	return { noteReturnLabel, aimAt };
 }
 
 type SendFrameInput = {
