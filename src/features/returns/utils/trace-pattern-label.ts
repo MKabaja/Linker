@@ -3,7 +3,7 @@ import { patternToString } from '@/features/returns/utils/pattern-parser';
 import { formatPhoneMask } from '@/features/returns/utils/trace-format';
 
 /**
- * Zapisuje wzorzec tropu do dziennika, np. `7320___83` (dziura to `_`, alternatywy w `[]`), `ko* dr*` dla imienia.
+ * Np. `7320___83` (dziura to `_`, alternatywy w `[]`), `ko* dr*` dla imienia.
  */
 function toTracePatternLabel(query: TraceQuery): string {
 	if (query.kind === 'name') {

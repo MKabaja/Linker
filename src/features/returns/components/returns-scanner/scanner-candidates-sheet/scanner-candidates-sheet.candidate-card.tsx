@@ -32,8 +32,7 @@ type ScannerCandidateCardProps = {
 };
 
 /**
- * Karta kandydata: numer zamówienia, szansa w procentach, ostrzeżenie przy słabym dopasowaniu,
- * powody i rozwijana lista produktów. Wybór zapisuje zwrot dopiero po „Wybierz”.
+ * Wybór zapisuje zwrot dopiero po „Wybierz”.
  */
 export function ScannerCandidateCard({
 	candidate,

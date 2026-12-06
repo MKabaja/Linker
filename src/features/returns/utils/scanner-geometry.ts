@@ -52,8 +52,7 @@ function mapRectToCover({
 }
 
 /**
- * Wycinek z małym drukiem „Zwrot do nadawcy do paczki: …” pod kwadratowym DataMatrix etykiety zwrotnej InPost.
- * Geometria względem ramki kodu, gdzie `side` to dłuższy bok.
+ * Wycinek z drukiem „Zwrot do nadawcy do paczki: …” pod DataMatrix etykiety zwrotnej InPost.
  */
 function stripRegionBelowDataMatrix(bbox: Rect): Rect {
 	const side = Math.max(bbox.width, bbox.height);
@@ -65,9 +64,6 @@ function stripRegionBelowDataMatrix(bbox: Rect): Rect {
 	};
 }
 
-/**
- * Sprawdza, czy ramka kodu jest w przybliżeniu kwadratowa (DataMatrix), a nie paskiem kodu kreskowego.
- */
 function isSquareLike(bbox: Rect): boolean {
 	const ratio = bbox.width / Math.max(1, bbox.height);
 	return ratio > SQUARE_MIN_RATIO && ratio < SQUARE_MAX_RATIO;

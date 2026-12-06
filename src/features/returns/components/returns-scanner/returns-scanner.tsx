@@ -32,8 +32,7 @@ import { ScannerTraceList } from './scanner-trace-list/scanner-trace-list';
 type ReturnsScannerProps = { shop: ShopMatchingConfig };
 
 /**
- * Ekran skanera zwrotów: podgląd aparatu na cały ekran, odczyt kodów i OCR, szukanie zamówienia
- * i zapis zwrotu. W całym przepływie nie ma pełnego przeładowania strony, tylko `router.push`.
+ * W całym przepływie nie ma pełnego przeładowania strony, tylko `router.push`.
  */
 export function ReturnsScanner({ shop }: ReturnsScannerProps) {
 	const videoRef = useRef<HTMLVideoElement>(null);
