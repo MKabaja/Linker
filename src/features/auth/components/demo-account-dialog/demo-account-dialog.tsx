@@ -1,8 +1,10 @@
 'use client';
 
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
+import { useRef } from 'react';
 import { Button } from '@/shared/components/button';
 import type { DemoAccount } from '@/features/auth/model/auth.types';
+import { DEMO_LABELS_PATH } from './demo-account-dialog.constants';
 import { demoAccountDialogStyles } from './demo-account-dialog.styles';
 
 type DemoAccountDialogProps = {
@@ -18,6 +20,7 @@ export function DemoAccountDialog({
 	onOpenChange,
 	onFill,
 }: DemoAccountDialogProps) {
+	const fillButtonRef = useRef<HTMLButtonElement>(null);
 	const {
 		overlay,
 		popup,
@@ -26,6 +29,8 @@ export function DemoAccountDialog({
 		credentials,
 		credentialLabel,
 		credentialValue,
+		hint,
+		link,
 		actions,
 	} = demoAccountDialogStyles;
 
@@ -33,7 +38,7 @@ export function DemoAccountDialog({
 		<DialogPrimitive.Root open={isOpen} onOpenChange={onOpenChange}>
 			<DialogPrimitive.Portal>
 				<DialogPrimitive.Backdrop className={overlay} />
-				<DialogPrimitive.Popup className={popup}>
+				<DialogPrimitive.Popup className={popup} initialFocus={fillButtonRef}>
 					<DialogPrimitive.Title className={title}>
 						Wersja demonstracyjna
 					</DialogPrimitive.Title>
@@ -47,11 +52,22 @@ export function DemoAccountDialog({
 						<dt className={credentialLabel}>Hasło</dt>
 						<dd className={credentialValue}>{account.password}</dd>
 					</dl>
+					<p className={hint}>
+						Bez telefonu? W skanerze użyj „Wpisz” i wpisz numer z etykiety.{' '}
+						<a
+							href={DEMO_LABELS_PATH}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={link}
+						>
+							Etykiety do skanowania
+						</a>
+					</p>
 					<div className={actions}>
 						<DialogPrimitive.Close render={<Button variant="outline" />}>
 							Zamknij
 						</DialogPrimitive.Close>
-						<Button variant="accent" onClick={onFill}>
+						<Button ref={fillButtonRef} variant="accent" onClick={onFill}>
 							Wypełnij formularz
 						</Button>
 					</div>
