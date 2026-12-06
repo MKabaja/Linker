@@ -59,8 +59,12 @@ describe('selectCamera', () => {
 		expect(selectCamera(cameras, 'wide').deviceId).toBe('b0');
 	});
 
-	it('bez etykiet bierze pierwszą kamerę i ukrywa przełącznik', () => {
-		const cameras = [camera('a', ''), camera('b', ''), camera('c', '')];
+	it('bez etykiet tylnych bierze pierwszą nieprzednią kamerę i ukrywa przełącznik', () => {
+		const cameras = [
+			camera('p', 'Kamera przednia'),
+			camera('a', ''),
+			camera('b', ''),
+		];
 		expect(selectCamera(cameras, 'near')).toEqual({
 			deviceId: 'a',
 			canSwitchView: false,

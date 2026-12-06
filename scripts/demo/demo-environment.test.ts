@@ -49,6 +49,10 @@ describe('checkDemoEnvironment', () => {
 	it.each([
 		['baza produkcyjna', 'postgres://u:p@127.0.0.1:5432/linker'],
 		['demo na początku nazwy', 'postgres://u:p@127.0.0.1:5432/demo_linker'],
+		[
+			'_demo w środku nazwy',
+			'postgres://u:p@127.0.0.1:5432/linker_demo_backup',
+		],
 		['brak nazwy bazy', 'postgres://u:p@127.0.0.1:5432'],
 		['brak DATABASE_URL', undefined],
 		['zły URL', 'nie-url'],

@@ -4,7 +4,10 @@ import { pickClientIp } from './pick-client-ip';
 describe('pickClientIp', () => {
 	it('bierze ostatni adres, bo wcześniejsze kontroluje klient', () => {
 		expect(
-			pickClientIp({ forwardedFor: '1.1.1.1, 2.2.2.2, 9.9.9.9', realIp: null }),
+			pickClientIp({
+				forwardedFor: '1.1.1.1, 2.2.2.2, 9.9.9.9',
+				realIp: '8.8.8.8',
+			}),
 		).toBe('9.9.9.9');
 	});
 

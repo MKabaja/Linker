@@ -87,9 +87,12 @@ describe('createFrameGate', () => {
 		gate.measure(sharp, SIZE, SIZE);
 
 		gate.reset();
+		const sameFrameAfterReset = gate.measure(sharp, SIZE, SIZE);
+		gate.reset();
 		const firstAfterReset = gate.measure(blurred, SIZE, SIZE);
 		const secondAfterReset = gate.measure(blurred, SIZE, SIZE);
 
+		expect(sameFrameAfterReset.isReady).toBe(false);
 		expect(firstAfterReset.isReady).toBe(false);
 		expect(secondAfterReset.isReady).toBe(true);
 	});

@@ -53,7 +53,9 @@ describe('matchOrdersByTraces', () => {
 
 		expect(liveLookupCount).toBe(1);
 		expect(result.decision).toBe('candidates');
+		expect(findRemoteOrderById).toHaveBeenCalledWith(LIVE_ORDER_ID);
 		expect(result.candidates[0]?.orderId).toBe(LIVE_ORDER_ID);
+		expect(result.candidates[0]?.isIdentified).toBe(true);
 	});
 
 	it('kod zwrotu rozwiązuje przekazana funkcja wyszukująca, jednym wywołaniem', async () => {

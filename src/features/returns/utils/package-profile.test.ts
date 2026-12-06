@@ -44,6 +44,24 @@ describe('profil pozycji numerów 24-cyfrowych', () => {
 		expect(
 			findPackageProfile(profiles, `5209996${sample.slice(7)}`),
 		).toBeUndefined();
+
+		const numbersWithHead = (head: string, count: number) =>
+			Array.from({ length: count }, (_, index) =>
+				makeOrder({
+					orderId: index + 1,
+					packageNumbers: [`${head}${String(index).padStart(18, '0')}`],
+				}),
+			);
+		const borderline = collectPackageProfiles([
+			...numbersWithHead('520999', 29),
+			...numbersWithHead('530999', 30),
+		]);
+		expect(
+			findPackageProfile(borderline, `520999${'0'.repeat(18)}`),
+		).toBeUndefined();
+		expect(
+			findPackageProfile(borderline, `530999${'0'.repeat(18)}`),
+		).toBeDefined();
 	});
 
 	it.each([
@@ -78,5 +96,10 @@ describe('profil pozycji numerów 24-cyfrowych', () => {
 		read[STRUCTURAL_POSITION] = sample[STRUCTURAL_POSITION] === '6' ? '4' : '6';
 
 		expect(profile && informationalCost(read, sample, profile)).toBe(0);
+
+		const tailRead = withDigitAt(23, sample[23] === '5' ? '6' : '5');
+		expect(
+			profile && informationalCost(tailRead, sample, profile),
+		).toBeGreaterThan(0);
 	});
 });

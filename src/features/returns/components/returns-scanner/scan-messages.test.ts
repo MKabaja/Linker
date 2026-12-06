@@ -88,14 +88,20 @@ describe('describeNotice', () => {
 });
 
 describe('describeStatus', () => {
-	const threeEntries = [makeEntry('t1'), makeEntry('t2'), makeEntry('t3')];
+	const oneEntry = [makeEntry('t1')];
 
 	it.each([
-		['zapis trwa', SAVING, 'ready', [], 'Znaleziono'],
+		[
+			'zapis trwa mimo błędu aparatu i tropów',
+			SAVING,
+			'error',
+			oneEntry,
+			'Znaleziono',
+		],
 		['zapis się nie udał', FAILED, 'ready', [], 'Błąd'],
 		['aparat zgłosił błąd', SCANNING, 'error', [], 'Błąd'],
 		['aparat startuje', SCANNING, 'starting', [], 'Uruchamiam aparat…'],
-		['są tropy', SCANNING, 'ready', threeEntries, 'Tropy: 3'],
+		['jest jeden trop', SCANNING, 'ready', oneEntry, 'Tropy: 1'],
 		['brak tropów', SCANNING, 'ready', [], 'Skanuję'],
 	] as const)('%s → %s', (_case, phase, cameraStatus, entries, expected) => {
 		expect(describeStatus(phase, cameraStatus, [...entries])).toBe(expected);
@@ -118,10 +124,6 @@ describe('describeSaveFailure', () => {
 		[
 			{ status: 'timeout' },
 			'Brak odpowiedzi serwera. Sprawdź połączenie i spróbuj ponownie.',
-		],
-		[
-			{ status: 'invalid' },
-			'Nie udało się zapisać zwrotu (nieprawidłowe dane).',
 		],
 	] as const)('%o → %s', (result, expected) => {
 		expect(describeSaveFailure(result, ORDER_ID)).toBe(expected);

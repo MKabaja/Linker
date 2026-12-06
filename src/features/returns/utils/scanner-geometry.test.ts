@@ -58,12 +58,12 @@ describe('stripRegionBelowDataMatrix', () => {
 		const strip = stripRegionBelowDataMatrix({
 			x: 500,
 			y: 100,
-			width: 100,
-			height: 90,
+			width: 90,
+			height: 100,
 		});
 
 		expect(strip.x).toBeCloseTo(400);
-		expect(strip.y).toBeCloseTo(100 + 90 + 45);
+		expect(strip.y).toBeCloseTo(100 + 100 + 45);
 		expect(strip.width).toBeCloseTo(290);
 		expect(strip.height).toBeCloseTo(60);
 	});
@@ -73,6 +73,9 @@ describe('isSquareLike', () => {
 	it('odróżnia DataMatrix od paska kodu kreskowego', () => {
 		expect(isSquareLike({ x: 0, y: 0, width: 100, height: 95 })).toBe(true);
 		expect(isSquareLike({ x: 0, y: 0, width: 300, height: 60 })).toBe(false);
+		expect(isSquareLike({ x: 0, y: 0, width: 100, height: 160 })).toBe(false);
+		expect(isSquareLike({ x: 0, y: 0, width: 100, height: 75 })).toBe(true);
+		expect(isSquareLike({ x: 0, y: 0, width: 100, height: 60 })).toBe(false);
 	});
 });
 
@@ -119,6 +122,17 @@ describe('mapPointFromCover', () => {
 	});
 
 	it('zwraca null dla punktu poza klatką i pustego wymiaru', () => {
+		const container = { width: 800, height: 600 };
+
+		expect(
+			mapPointFromCover({ point: { x: 10, y: -10 }, frame, container }),
+		).toBeNull();
+		expect(
+			mapPointFromCover({ point: { x: 10, y: 700 }, frame, container }),
+		).toBeNull();
+		expect(
+			mapPointFromCover({ point: { x: 900, y: 10 }, frame, container }),
+		).toBeNull();
 		expect(
 			mapPointFromCover({
 				point: { x: -10, y: 10 },
@@ -165,6 +179,13 @@ describe('pickNearestToPoint', () => {
 	it('wybiera kod, którego ramka jest najbliżej punktu', () => {
 		expect(pickNearestToPoint([left, right], { x: 500, y: 20 })).toBe(right);
 		expect(pickNearestToPoint([left, right], { x: 50, y: 20 })).toBe(left);
+		expect(pickNearestToPoint([left, right], { x: 350, y: 20 })).toBe(left);
+		const wide = { bbox: { x: 0, y: 0, width: 1000, height: 40 } };
+		const near = { bbox: { x: 560, y: 0, width: 10, height: 40 } };
+		expect(pickNearestToPoint([near, wide], { x: 500, y: 20 })).toBe(wide);
+		const above = { bbox: { x: 0, y: 0, width: 100, height: 40 } };
+		const below = { bbox: { x: 0, y: 300, width: 100, height: 40 } };
+		expect(pickNearestToPoint([above, below], { x: 50, y: 250 })).toBe(below);
 	});
 
 	it('pomija kody bez ramki', () => {

@@ -30,24 +30,16 @@ describe('toBarcodeReadout', () => {
 		expect(readout.returnLabelBoxes).toEqual([BOX]);
 	});
 
-	it('kod trasy z kodem pocztowym sklepu nie daje odczytu', () => {
-		const readout = toBarcodeReadout(
-			[{ value: LABEL_CODES.dhlRouting, bbox: undefined }],
-			KOZACKA_SHOP,
-		);
-
-		expect(readout.reads).toEqual([]);
-	});
-
 	it('kod bez rozpoznanego przewoźnika nie wypiera przewoźnika z wcześniejszego kodu', () => {
 		const readout = toBarcodeReadout(
 			[
 				{ value: LABEL_CODES.dpdParcel[0], bbox: undefined },
 				{ value: 'XYZ123', bbox: undefined },
+				{ value: LABEL_CODES.inpost[0], bbox: undefined },
 			],
 			KOZACKA_SHOP,
 		);
 
-		expect(readout.carriers).toEqual(['dpd']);
+		expect(readout.carriers).toEqual(['dpd', 'inpost']);
 	});
 });

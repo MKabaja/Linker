@@ -40,7 +40,12 @@ describe('indexOrderIdsByReturnReference', () => {
 });
 
 describe('parseReturnReference', () => {
-	it('łączy kod rozdzielony spacjami', () => {
-		expect(parseReturnReference('NZ5J / 2026')).toBe('NZ5J/2026');
+	it.each([
+		['NZ5J / 2026', 'NZ5J/2026'],
+		['nz5j/2026', null],
+		['NZ5J/26', null],
+		['NZ5/2026', null],
+	])('%s → %s', (text, reference) => {
+		expect(parseReturnReference(text)).toBe(reference);
 	});
 });

@@ -104,7 +104,7 @@ describe('scoreOrders', () => {
 		expect(
 			result.candidates.every((candidate) => candidate.bits < result.threshold),
 		).toBe(true);
-		expect(result.decision).not.toBe('auto');
+		expect(result.decision).toBe('candidates');
 	});
 
 	it('inicjały i 2 cyfry telefonu razem przekraczają próg', () => {
@@ -132,11 +132,11 @@ describe('scoreOrders', () => {
 	it('dwóch kandydatów z podobnym wynikiem → lista zamiast automatu', () => {
 		const orders = [
 			...withTarget({ orderId: TARGET_ID, phoneDigits: '732012383' }),
-			makeOrder({ orderId: TARGET_ID + 1, phoneDigits: '732099383' }),
+			makeOrder({ orderId: TARGET_ID + 1, phoneDigits: '732012393' }),
 		];
 
 		const result = scoreOrders(
-			[phoneTrace('u', '732****83')],
+			[phoneTrace('u', '732012**3'), nameTrace('n', 'xa* qu*')],
 			orders,
 			SCORING_OPTIONS,
 		);
@@ -228,7 +228,7 @@ describe('scoreOrders', () => {
 			expect(result.candidates[0].orderId).toBe(TARGET_ID);
 		});
 
-		it('z dwiema typowymi pomyłkami w ogonie czeka na drugi głos (bez skalowania długich numerów)', () => {
+		it('z dwiema typowymi pomyłkami w ogonie czeka na drugi głos', () => {
 			const misread = withDigits(number, { 13: '8', 16: '5' });
 
 			const single = scoreSingleRead(misread, true);
@@ -256,12 +256,8 @@ describe('scoreOrders', () => {
 
 		function scoreWithOlder(olderNumber: string) {
 			const orders = [
+				makeOrder({ orderId: olderId, packageNumbers: [olderNumber] }),
 				...withTarget({ orderId: TARGET_ID, packageNumbers: [current] }),
-				makeOrder({
-					orderId: olderId,
-					packageNumbers: [olderNumber],
-					dateConfirmed: 1,
-				}),
 			];
 			return scoreOrders(
 				[{ ...packageTrace('p', misread), isSingleOcrRead: true }],
@@ -270,8 +266,8 @@ describe('scoreOrders', () => {
 			);
 		}
 
-		it('starsze zamówienie ze złą głową i ogonem z 2 pomyłkami nie wygrywa', () => {
-			const result = scoreWithOlder(withDigits(misread, { 13: '8', 16: '5' }));
+		it('zamówienie ze złą głową i ogonem z 1 pomyłką (ten sam bonus) nie wygrywa', () => {
+			const result = scoreWithOlder(withDigits(misread, { 13: '8' }));
 
 			expect(result.candidates[0].orderId).toBe(TARGET_ID);
 		});
@@ -308,12 +304,12 @@ describe('scoreOrders', () => {
 			];
 
 			const result = scoreOrders(
-				[{ ...packageTrace('p', ambiguousRead), isSingleOcrRead: true }],
+				[packageTrace('p', ambiguousRead), nameTrace('n', 'xa* qu*')],
 				orders,
 				SCORING_OPTIONS,
 			);
 
-			expect(result.decision).not.toBe('auto');
+			expect(result.decision).toBe('candidates');
 			expect(
 				result.candidates.slice(0, 2).map((candidate) => candidate.orderId),
 			).toContain(TARGET_ID);
@@ -365,10 +361,14 @@ describe('scoreOrders: numery Allegro One (ZDN)', () => {
 		expect(result.candidates[0].orderId).toBe(ALLEGRO_ONE_ORDER_ID + 2);
 	});
 
-	it.each(['A00868THMS'])('zbyt błędny odczyt %s nie trafia auto', (text) => {
-		const result = scoreOrders([allegroTrace(text)], orders, SCORING_OPTIONS);
+	it('odczyt z dwiema błędnymi cyframi (nie pomyłkami OCR) nie trafia auto', () => {
+		const result = scoreOrders(
+			[allegroTrace('A0066RMXY6')],
+			orders,
+			SCORING_OPTIONS,
+		);
 
-		expect(result.decision).not.toBe('auto');
+		expect(result.decision).toBe('none');
 	});
 
 	it('inny kod z tej samej etykiety (A006A485G0) nie daje kandydata', () => {

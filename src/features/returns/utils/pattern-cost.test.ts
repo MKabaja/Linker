@@ -1,15 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import {
-	COST_CONFUSION,
-	matchCost,
-	matchPackage,
-} from '@/features/returns/utils/pattern-cost';
+import { matchCost, matchPackage } from '@/features/returns/utils/pattern-cost';
 
 describe('matchCost', () => {
 	it('koszty pozycji: zgodny, dziura, alternatywa, pomyłka, inna', () => {
 		expect(matchCost(['1', '', '3'], '123')).toBe(0);
 		expect(matchCost(['1', '56', '3'], '163')).toBe(0.1);
-		expect(matchCost(['1', '5', '3'], '163')).toBe(COST_CONFUSION);
+		expect(matchCost(['1', '5', '3'], '163')).toBe(0.3);
 		expect(matchCost(['1', '4', '3'], '163')).toBe(1);
 	});
 
@@ -23,8 +19,14 @@ describe('matchCost', () => {
 	});
 
 	it('numer paczki zawarty w dłuższym kodzie', () => {
-		expect(
-			matchPackage([...'%00123456789012345'], '123456789012345'),
-		).toBeLessThan(1);
+		expect(matchPackage([...'%00123456789012345'], '123456789012345')).toBe(
+			0.3,
+		);
+		expect(matchPackage([...'123456789012345'], '%00123456789012345')).toBe(
+			0.3,
+		);
+		expect(matchPackage([...'1234567'], '12345678901')).toBe(
+			Number.POSITIVE_INFINITY,
+		);
 	});
 });

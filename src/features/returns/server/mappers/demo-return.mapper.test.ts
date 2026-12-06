@@ -43,10 +43,22 @@ describe('parseDemoRecords', () => {
 		const { records, invalidIndexes } = parseDemoRecords([
 			buildRawRecord(),
 			buildRawRecord({ orderId: '356648562' }),
-			buildRawRecord({ items: [{ key: '1', quantityOrdered: -1 }] }),
+			buildRawRecord({
+				items: [
+					{
+						key: '1',
+						name: 'Krem',
+						ean: '',
+						sku: '',
+						quantityOrdered: -1,
+						quantityReceived: 1,
+					},
+				],
+			}),
 		]);
 
 		expect(records).toHaveLength(1);
+		expect(records[0]?.orderId).toBe(356_648_562);
 		expect(invalidIndexes).toEqual([1, 2]);
 	});
 
