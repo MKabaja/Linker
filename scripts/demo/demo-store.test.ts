@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultShopMatchingConfig } from '@/features/returns/model/returns.constants';
+import { shopMatchingConfigByProfile } from '@/features/returns/model/shop-profiles.constants';
 import { mapBaseLinkerOrder } from '@/features/returns/server/mappers/baselinker-order.mapper';
 import {
 	getCourierPackagesStatusHistoryResponseSchema,
@@ -13,6 +13,10 @@ import {
 	getOrderStatusListResponseSchema,
 	getOrdersResponseSchema,
 } from '@/features/returns/server/sources/baselinker.schemas';
+import {
+	isShopPhone,
+	isShopText,
+} from '@/features/returns/utils/shop-exclusions';
 import { createDemoStore } from './demo-store';
 
 const SEED = 42;
@@ -182,7 +186,7 @@ describe('createDemoStore', () => {
 
 		it('mapper indeksu odczytuje numer WAPRO, kod WMS i status wysyłki', () => {
 			const parsed = getOrdersResponseSchema.parse({ orders: shippedOrders });
-			const { shippingStatusIds } = defaultShopMatchingConfig;
+			const { shippingStatusIds } = shopMatchingConfigByProfile.demo;
 
 			for (const order of parsed.orders) {
 				const { order: indexed } = mapBaseLinkerOrder(order);
@@ -222,7 +226,7 @@ describe('createDemoStore', () => {
 		});
 
 		it('dane klientów nie zawierają telefonu ani kodu pocztowego sklepu', () => {
-			const { phoneSuffix, postcode } = defaultShopMatchingConfig;
+			const { phoneSuffix, postcode } = shopMatchingConfigByProfile.demo;
 
 			expect(
 				store.orders.some(
@@ -231,6 +235,27 @@ describe('createDemoStore', () => {
 						order.delivery_postcode.replace('-', '') === postcode,
 				),
 			).toBe(false);
+		});
+		it('żadne pole klienta z etykiety nie jest uznawane za dane sklepu demo', () => {
+			const demoShop = shopMatchingConfigByProfile.demo;
+
+			for (const order of store.orders) {
+				const textFields = [
+					order.delivery_fullname,
+					order.delivery_address,
+					order.delivery_city,
+					order.delivery_postcode,
+					order.delivery_point_name,
+					order.delivery_point_address,
+					order.delivery_point_city,
+					order.delivery_point_postcode,
+				];
+
+				for (const text of textFields) {
+					expect(isShopText(text, demoShop), text).toBe(false);
+				}
+				expect(isShopPhone(order.phone, demoShop), order.phone).toBe(false);
+			}
 		});
 	});
 });

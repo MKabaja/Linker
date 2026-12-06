@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SearchResponse } from '@/features/returns/model/order-search.types';
 import type { TypedNumberCandidate } from '@/features/returns/model/typed-number.types';
+import { KOZACKA_SHOP } from '@/features/returns/utils/fixtures.test-helper';
 import { readsFromManual } from '@/features/returns/utils/read-classifier';
 import {
 	checkTypedSuffix,
@@ -28,8 +29,8 @@ function makeResponse(decision: SearchResponse['decision']): SearchResponse {
 }
 
 describe('decideAfterTraceSearch', () => {
-	const nameReads = readsFromManual('Jan Kowalski');
-	const phoneReads = readsFromManual('600100200');
+	const nameReads = readsFromManual('Jan Kowalski', KOZACKA_SHOP);
+	const phoneReads = readsFromManual('600100200', KOZACKA_SHOP);
 
 	it('nieudane wyszukiwanie prosi o ponowienie', () => {
 		const step = decideAfterTraceSearch(phoneReads, null);
@@ -64,7 +65,7 @@ describe('decideAfterTraceSearch', () => {
 	});
 
 	it('imię wpisane razem z numerem bez wyniku też szuka dalej po końcówce numeru', () => {
-		const mixedReads = readsFromManual('Jan Kowalski, 600100200');
+		const mixedReads = readsFromManual('Jan Kowalski, 600100200', KOZACKA_SHOP);
 
 		expect(decideAfterTraceSearch(mixedReads, makeResponse('none'))).toEqual({
 			kind: 'search-typed-number',

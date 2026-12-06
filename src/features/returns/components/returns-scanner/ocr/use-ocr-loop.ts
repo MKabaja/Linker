@@ -10,6 +10,7 @@ import {
 import type { TapTarget } from '../camera/use-tap-target';
 import { ocrResponseSchema } from '@/features/returns/model/ocr.schemas';
 import type { OcrResponse } from '@/features/returns/model/ocr.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import type { RawRead, Rect } from '@/features/returns/model/traces.types';
 import { readsFromOcr } from '@/features/returns/utils/read-classifier';
 import {
@@ -70,6 +71,7 @@ const loopPlanByTargetFrame: Record<TargetFrame, TickPlan> = {
 };
 
 type UseOcrLoopOptions = {
+	shop: ShopMatchingConfig;
 	videoRef: RefObject<HTMLVideoElement | null>;
 	isEnabled: boolean;
 	isPaused: boolean;
@@ -95,6 +97,7 @@ function useOcrLoop({
 	isEnabled,
 	isPaused,
 	scanSession,
+	shop,
 	diagnostics,
 	onReads,
 	onUnauthorized,
@@ -103,6 +106,7 @@ function useOcrLoop({
 	const pipelineRef = useRef<FramePipeline | null>(null);
 	const runtimeRef = useRef<ScheduleRuntime>(createRuntime(0));
 	const handleReads = useEffectEvent(onReads);
+	const getShop = useEffectEvent(() => shop);
 	const handleUnauthorized = useEffectEvent(onUnauthorized);
 
 	useEffect(() => {
@@ -223,7 +227,7 @@ function useOcrLoop({
 				const ocr = ocrResponseSchema.parse(await response.json());
 				diagnostics.noteOcr(ocr, performance.now() - startedAt);
 				if (!signal.aborted) {
-					handleReads(readsFromOcr(toVideoCoordinates(ocr, frame)));
+					handleReads(readsFromOcr(toVideoCoordinates(ocr, frame), getShop()));
 				}
 			} catch {
 				if (!signal.aborted) {

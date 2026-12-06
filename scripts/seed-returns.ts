@@ -4,10 +4,8 @@ import type {
 	IndexedPackage,
 	OrderIndexEntry,
 } from '@/features/returns/model/order-index.types';
-import {
-	defaultShopMatchingConfig,
-	SEED_ORDER_SOURCE,
-} from '@/features/returns/model/returns.constants';
+import { SEED_ORDER_SOURCE } from '@/features/returns/model/returns.constants';
+import { shopMatchingConfigByProfile } from '@/features/returns/model/shop-profiles.constants';
 import {
 	normalizeText,
 	splitFullName,
@@ -117,7 +115,10 @@ function createEntry({
 			externalOrderId: createExternalOrderId(random),
 			source: SEED_ORDER_SOURCE,
 			sourceId: 1 + Math.floor(random() * 5),
-			statusId: pick(random, defaultShopMatchingConfig.shippingStatusIds),
+			statusId: pick(
+				random,
+				shopMatchingConfigByProfile.kozacka.shippingStatusIds,
+			),
 			dateAdd,
 			dateConfirmed: new Date(dateAdd.getTime() + random() * 7_200_000),
 			firstNameNormalized: firstName,

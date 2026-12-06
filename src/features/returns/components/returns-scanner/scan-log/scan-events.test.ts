@@ -3,6 +3,7 @@ import type {
 	RawRead,
 	TraceEntry,
 } from '@/features/returns/model/traces.types';
+import { KOZACKA_SHOP } from '@/features/returns/utils/fixtures.test-helper';
 import { parseNumberRead } from '@/features/returns/utils/pattern-parser';
 import { buildReadEvents, buildTraceStateEvents } from './scan-events';
 
@@ -35,8 +36,8 @@ describe('buildReadEvents', () => {
 		const seen = new Set<string>();
 		const read = makePackageRead('620999648845787530634222');
 
-		const first = buildReadEvents([read], seen);
-		const second = buildReadEvents([read], seen);
+		const first = buildReadEvents([read], seen, KOZACKA_SHOP);
+		const second = buildReadEvents([read], seen, KOZACKA_SHOP);
 
 		expect(first).toEqual([
 			expect.objectContaining({

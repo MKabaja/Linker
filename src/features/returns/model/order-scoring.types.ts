@@ -44,7 +44,7 @@ type ScoreResult = {
 
 type ScoringOptions = {
 	nowMs: number;
-	shop?: ShopMatchingConfig;
+	shop: ShopMatchingConfig;
 	orderIdByReturnReference?: ReadonlyMap<string, number>;
 };
 

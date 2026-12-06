@@ -12,6 +12,7 @@ const LOOPBACK_HOSTNAMES = new Set(['127.0.0.1', 'localhost', '[::1]']);
 const HTTP_PROTOCOLS = new Set(['http:', 'https:']);
 const DATABASE_PROTOCOLS = new Set(['postgres:', 'postgresql:']);
 const DEMO_DATABASE_SUFFIX = '_demo';
+const DEMO_SHOP_PROFILE = 'demo';
 const DEFAULT_DATABASE_PORT = '5432';
 
 /**
@@ -19,11 +20,17 @@ const DEFAULT_DATABASE_PORT = '5432';
  *
  * @remarks
  * `BASELINKER_ENDPOINT` musi wskazywać host `127.0.0.1`, `localhost` albo `::1` (pusta wartość to prawdziwe API),
- * a nazwa bazy z `DATABASE_URL` musi kończyć się na `_demo`. Wynik `ok` zawiera `host:port/nazwa_bazy` bez danych logowania.
+ * a nazwa bazy z `DATABASE_URL` musi kończyć się na `_demo`. `SHOP_PROFILE` musi mieć wartość `demo`. Wynik `ok` zawiera `host:port/nazwa_bazy` bez danych logowania.
  */
 function checkDemoEnvironment(
 	variables: DemoEnvironmentVariables,
 ): DemoEnvironmentCheck {
+	const profileReason = findShopProfileRefusalReason(variables.SHOP_PROFILE);
+
+	if (profileReason) {
+		return { status: 'refused', reason: profileReason };
+	}
+
 	const endpointReason = findEndpointRefusalReason(
 		variables.BASELINKER_ENDPOINT,
 	);
@@ -39,6 +46,14 @@ function checkDemoEnvironment(
 	}
 
 	return { status: 'ok', databaseTarget: database.target };
+}
+
+function findShopProfileRefusalReason(
+	value: string | undefined,
+): string | null {
+	return value?.trim() === DEMO_SHOP_PROFILE
+		? null
+		: `SHOP_PROFILE musi mieć wartość "${DEMO_SHOP_PROFILE}", a demo z innym profilem sklepu źle dopasowuje etykiety.`;
 }
 
 function findEndpointRefusalReason(value: string | undefined): string | null {
