@@ -1,4 +1,4 @@
-import { defaultShopMatchingConfig } from '@/features/returns/model/returns.constants';
+import { shopMatchingConfigByProfile } from '@/features/returns/model/shop-profiles.constants';
 import type {
 	BaseLinkerJournalLog,
 	BaseLinkerOrder,
@@ -170,10 +170,10 @@ const shippedStatusNames = [
 ];
 
 const shippedStatusIdByCourierCode: NumberByCourierCode = {
-	paczkomaty: defaultShopMatchingConfig.shippingStatusIds[0],
-	inpostkurier: defaultShopMatchingConfig.shippingStatusIds[1],
-	dpd: defaultShopMatchingConfig.shippingStatusIds[2],
-	dhl: defaultShopMatchingConfig.shippingStatusIds[3],
+	paczkomaty: shopMatchingConfigByProfile.demo.shippingStatusIds[0],
+	inpostkurier: shopMatchingConfigByProfile.demo.shippingStatusIds[1],
+	dpd: shopMatchingConfigByProfile.demo.shippingStatusIds[2],
+	dhl: shopMatchingConfigByProfile.demo.shippingStatusIds[3],
 };
 
 const deliveryMethodByCourierCode: StringByCourierCode = {
@@ -309,7 +309,7 @@ function createOrder({
 		order_source_id: 1 + Math.floor(random() * ORDER_SOURCE_COUNT),
 		order_status_id: isShipped
 			? (shippedStatusIdByCourierCode[courierCode] ??
-				defaultShopMatchingConfig.shippingStatusIds[0])
+				shopMatchingConfigByProfile.demo.shippingStatusIds[0])
 			: UNSHIPPED_STATUS_ID,
 		date_add: confirmedAt - Math.floor(random() * 2 * SECONDS_PER_HOUR),
 		date_confirmed: confirmedAt,
@@ -553,7 +553,7 @@ function createOrderReturn({
 function createOrderStatuses(): BaseLinkerOrderStatus[] {
 	return [
 		{ id: UNSHIPPED_STATUS_ID, name: 'Nowe zamówienia' },
-		...defaultShopMatchingConfig.shippingStatusIds.map((id, index) => ({
+		...shopMatchingConfigByProfile.demo.shippingStatusIds.map((id, index) => ({
 			id,
 			name: shippedStatusNames[index] ?? `Wysłane ${index + 1}`,
 		})),
@@ -563,14 +563,14 @@ function createOrderStatuses(): BaseLinkerOrderStatus[] {
 function createPhone(random: Random): string {
 	const phone = `${5 + Math.floor(random() * 4)}${digits(random, 8)}`;
 
-	return phone.endsWith(defaultShopMatchingConfig.phoneSuffix)
+	return phone.endsWith(shopMatchingConfigByProfile.demo.phoneSuffix)
 		? createPhone(random)
 		: phone;
 }
 
 const excludedPostcodes = [
-	defaultShopMatchingConfig.postcode,
-	...defaultShopMatchingConfig.intermediaryPostcodes,
+	shopMatchingConfigByProfile.demo.postcode,
+	...shopMatchingConfigByProfile.demo.intermediaryPostcodes,
 ];
 
 function createPostcode(random: Random): string {

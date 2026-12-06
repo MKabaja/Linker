@@ -1,5 +1,4 @@
 import type { OcrLine, OcrResponse } from '@/features/returns/model/ocr.types';
-import { defaultShopMatchingConfig } from '@/features/returns/model/returns.constants';
 import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import type {
 	RawRead,
@@ -144,7 +143,7 @@ const textExtractors: readonly TextExtractor[] = [
  */
 function readsFromOcr(
 	response: OcrResponse,
-	shop: ShopMatchingConfig = defaultShopMatchingConfig,
+	shop: ShopMatchingConfig,
 ): RawRead[] {
 	const digitLines = response.lines.filter(
 		(line) => line.engine === 'tess-digits',
@@ -164,10 +163,7 @@ function readsFromOcr(
  * Zamienia tekst wpisany ręcznie na odczyty. Kilka wartości rozdziela się nową linią, przecinkiem lub średnikiem.
  * Same litery (1–4 słowa, np. `Jan Kowalski`) to imię i nazwisko.
  */
-function readsFromManual(
-	text: string,
-	shop: ShopMatchingConfig = defaultShopMatchingConfig,
-): RawRead[] {
+function readsFromManual(text: string, shop: ShopMatchingConfig): RawRead[] {
 	return text.split(/[\n,;]+/).flatMap((part) => {
 		const nameRead = readTypedName(part);
 		return nameRead
@@ -182,8 +178,8 @@ function readsFromManual(
  */
 function readFromBarcode(
 	code: string,
-	bbox?: Rect,
-	shop: ShopMatchingConfig = defaultShopMatchingConfig,
+	bbox: Rect | undefined,
+	shop: ShopMatchingConfig,
 ): RawRead | null {
 	const read = classifyBarcode(code, bbox, shop);
 	return read && !isShopTrace(read.query, shop) ? read : null;

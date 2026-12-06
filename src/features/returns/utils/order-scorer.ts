@@ -6,10 +6,7 @@ import type {
 	TraceContribution,
 	TraceScore,
 } from '@/features/returns/model/order-scoring.types';
-import {
-	BONUS_TRACE_ID,
-	defaultShopMatchingConfig,
-} from '@/features/returns/model/returns.constants';
+import { BONUS_TRACE_ID } from '@/features/returns/model/returns.constants';
 import type {
 	TraceKind,
 	TraceQuery,
@@ -83,7 +80,7 @@ export function scoreOrders(
 	}
 	const bonusContext: BonusContext = {
 		nowMs: options.nowMs,
-		shop: options.shop ?? defaultShopMatchingConfig,
+		shop: options.shop,
 	};
 	const threshold = Math.log2(indexSize);
 	const view = getOrderIndexView(orders);

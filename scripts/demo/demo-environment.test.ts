@@ -4,10 +4,15 @@ import { checkDemoEnvironment } from './demo-environment';
 const LOCAL_BASELINKER = 'http://127.0.0.1:4010/connector.php';
 const DEMO_DATABASE = 'postgres://user:secret@127.0.0.1:5432/linker_demo';
 
-function check(baseLinkerEndpoint?: string, databaseUrl?: string) {
+function check(
+	baseLinkerEndpoint?: string,
+	databaseUrl?: string,
+	shopProfile = 'demo',
+) {
 	return checkDemoEnvironment({
 		BASELINKER_ENDPOINT: baseLinkerEndpoint,
 		DATABASE_URL: databaseUrl,
+		SHOP_PROFILE: shopProfile,
 	});
 }
 
@@ -50,5 +55,25 @@ describe('checkDemoEnvironment', () => {
 		['inny protokół', 'mysql://u:p@127.0.0.1:3306/linker_demo'],
 	])('odmawia bazy: %s', (_label, databaseUrl) => {
 		expect(check(LOCAL_BASELINKER, databaseUrl).status).toBe('refused');
+	});
+});
+
+describe('checkDemoEnvironment: profil sklepu', () => {
+	it.each([
+		['kozacka', 'kozacka'],
+		['puste', ''],
+	])('odmawia profilu: %s', (_label, shopProfile) => {
+		expect(check(LOCAL_BASELINKER, DEMO_DATABASE, shopProfile).status).toBe(
+			'refused',
+		);
+	});
+
+	it('odmawia, gdy SHOP_PROFILE nie jest ustawiony', () => {
+		expect(
+			checkDemoEnvironment({
+				BASELINKER_ENDPOINT: LOCAL_BASELINKER,
+				DATABASE_URL: DEMO_DATABASE,
+			}).status,
+		).toBe('refused');
 	});
 });

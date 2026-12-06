@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { RawRead } from '@/features/returns/model/traces.types';
 import { detectCarrier } from '@/features/returns/utils/carrier';
-import { LABEL_CODES } from '@/features/returns/utils/fixtures.test-helper';
+import {
+	KOZACKA_SHOP,
+	LABEL_CODES,
+} from '@/features/returns/utils/fixtures.test-helper';
 import { createOcrResponse } from '@/features/returns/utils/ocr.test-helper';
 import { patternToString } from '@/features/returns/utils/pattern-parser';
 import {
@@ -25,6 +28,7 @@ describe('klasyfikacja odczytów', () => {
 				['tess-general', 'tel. 500 10 90 93'],
 				['tess-general', 'ID 1234X567890'],
 			]),
+			KOZACKA_SHOP,
 		);
 
 		expect(reads.map((read) => `${read.kind}:${read.source}`)).toEqual([
@@ -58,6 +62,7 @@ describe('klasyfikacja odczytów', () => {
 					{ x: 0, y: 600, width: 400, height: 30 },
 				],
 			]),
+			KOZACKA_SHOP,
 		);
 
 		expect(reads.map((read) => read.kind)).toEqual([
@@ -78,17 +83,20 @@ describe('klasyfikacja odczytów', () => {
 	});
 
 	it('numer zwrotny InPost z kodu nie jest tropem, ale przewoźnik jest rozpoznany', () => {
-		expect(readFromBarcode('620999669102333123456789')).toBeNull();
+		expect(
+			readFromBarcode('620999669102333123456789', undefined, KOZACKA_SHOP),
+		).toBeNull();
 		expect(detectCarrier('620999669102333123456789')).toBe('inpost-zwrot');
-		expect(readFromBarcode('620999669161234567890166', BOX)?.kind).toBe(
-			'package',
-		);
+		expect(
+			readFromBarcode('620999669161234567890166', BOX, KOZACKA_SHOP)?.kind,
+		).toBe('package');
 		expect(detectCarrier('1012345678901U')).toBe('dpd');
 	});
 
 	it('cyfra przed literami nie zaczyna maski imienia (12a*** to nie prefiks a)', () => {
 		const reads = readsFromOcr(
 			createOcrResponse([['rapid', 'ZI*** GÓ*** 12a***']]),
+			KOZACKA_SHOP,
 		);
 
 		expect(
@@ -106,7 +114,9 @@ describe('klasyfikacja odczytów', () => {
 		'54P',
 		'PL/KR4',
 	])('wymiary, waga, data, godzina i rejon %s nie dają tropu', (text) => {
-		expect(readsFromOcr(createOcrResponse([['rapid', text]]))).toEqual([]);
+		expect(
+			readsFromOcr(createOcrResponse([['rapid', text]]), KOZACKA_SHOP),
+		).toEqual([]);
 	});
 
 	it.each([
@@ -114,7 +124,10 @@ describe('klasyfikacja odczytów', () => {
 		'Paczki: 620999669161234567890166 15.10',
 		'Paczki: 620999669161234567890166 12:45',
 	])('data lub godzina obok numeru nie dokleja się do niego: %s', (text) => {
-		const reads = readsFromOcr(createOcrResponse([['rapid', text]]));
+		const reads = readsFromOcr(
+			createOcrResponse([['rapid', text]]),
+			KOZACKA_SHOP,
+		);
 
 		expect(
 			reads.map(
@@ -125,7 +138,7 @@ describe('klasyfikacja odczytów', () => {
 	});
 
 	it('ręczne wpisanie', () => {
-		const reads = readsFromManual('312345678, 7320***83');
+		const reads = readsFromManual('312345678, 7320***83', KOZACKA_SHOP);
 
 		expect(reads.map((read) => read.kind)).toEqual(['orderId', 'phone']);
 		expect(reads.every((read) => read.source === 'manual')).toBe(true);
@@ -150,13 +163,16 @@ describe('etykiety z 27.11.2026', () => {
 		['LP: A0O66RM306', 'package:A0066RM3[0O]6'],
 		['AOO66RM3O6', 'package:A0066RM3[0O]6'],
 	])('numer Allegro One z tekstu %s', (text, expected) => {
-		const reads = readsFromOcr(createOcrResponse([['rapid', text]]));
+		const reads = readsFromOcr(
+			createOcrResponse([['rapid', text]]),
+			KOZACKA_SHOP,
+		);
 
 		expect(describeReads(reads)).toEqual([expected]);
 	});
 
 	it('pełny kod DPD z kodu kreskowego daje sam numer paczki', () => {
-		const read = readFromBarcode(LABEL_CODES.dpdFull[0], BOX);
+		const read = readFromBarcode(LABEL_CODES.dpdFull[0], BOX, KOZACKA_SHOP);
 
 		expect(read && describeReads([read])).toEqual([
 			`package:${LABEL_CODES.dpdParcel[0]}`,
@@ -166,6 +182,7 @@ describe('etykiety z 27.11.2026', () => {
 	it('pełny kod DPD przeczytany przez OCR też daje sam numer paczki', () => {
 		const reads = readsFromOcr(
 			createOcrResponse([['rapid', '10324321055932027487U101616']]),
+			KOZACKA_SHOP,
 		);
 
 		expect(describeReads(reads)).toEqual([
@@ -180,12 +197,13 @@ describe('etykiety z 27.11.2026', () => {
 		LABEL_CODES.dhl[0],
 		LABEL_CODES.dhl[1],
 	])('kod %s jest tropem paczki', (code) => {
-		expect(readFromBarcode(code, BOX)?.kind).toBe('package');
+		expect(readFromBarcode(code, BOX, KOZACKA_SHOP)?.kind).toBe('package');
 	});
 
 	it('kod zwrotu Allegro z tekstu to trop returnReference', () => {
 		const reads = readsFromOcr(
 			createOcrResponse([['rapid', LABEL_CODES.returnReferenceText]]),
+			KOZACKA_SHOP,
 		);
 
 		expect(describeReads(reads)).toEqual(['returnReference:NZ5J/2026']);
@@ -194,7 +212,10 @@ describe('etykiety z 27.11.2026', () => {
 	it.each(['Faktura 1234/2026', 'nz5j/2026'])(
 		'%s nie jest kodem zwrotu',
 		(text) => {
-			const reads = readsFromOcr(createOcrResponse([['rapid', text]]));
+			const reads = readsFromOcr(
+				createOcrResponse([['rapid', text]]),
+				KOZACKA_SHOP,
+			);
 
 			expect(reads.some((read) => read.kind === 'returnReference')).toBe(false);
 		},
@@ -220,14 +241,19 @@ describe('telefony z kierunkowym i wpis ręczny', () => {
 		['48600100200', 'phone:600100200'],
 	])('%s to telefon', (text, expected) => {
 		expect(
-			describeReads(readsFromOcr(createOcrResponse([['rapid', text]]))),
+			describeReads(
+				readsFromOcr(createOcrResponse([['rapid', text]]), KOZACKA_SHOP),
+			),
 		).toEqual([expected]);
 	});
 
 	it('długi numer paczki bez kierunkowego zostaje paczką', () => {
 		expect(
 			describeReads(
-				readsFromOcr(createOcrResponse([['rapid', '491512345678901']])),
+				readsFromOcr(
+					createOcrResponse([['rapid', '491512345678901']]),
+					KOZACKA_SHOP,
+				),
 			),
 		).toEqual(['package:']);
 	});
@@ -237,16 +263,20 @@ describe('telefony z kierunkowym i wpis ręczny', () => {
 		['Patrik Lačina', 'name:patrik lacina'],
 		['nowak', 'name:nowak'],
 	])('wpisane %s to imię i nazwisko', (text, expected) => {
-		expect(describeReads(readsFromManual(text))).toEqual([expected]);
+		expect(describeReads(readsFromManual(text, KOZACKA_SHOP))).toEqual([
+			expected,
+		]);
 	});
 
 	it('wpisany kod Allegro A00… to numer paczki', () => {
-		expect(describeReads(readsFromManual('A0065KB9D7'))).toEqual(['package:']);
+		expect(describeReads(readsFromManual('A0065KB9D7', KOZACKA_SHOP))).toEqual([
+			'package:',
+		]);
 	});
 
 	it('wpisany telefon z kierunkowym to telefon', () => {
-		expect(describeReads(readsFromManual('+420 608 191 897'))).toEqual([
-			'phone:608191897',
-		]);
+		expect(
+			describeReads(readsFromManual('+420 608 191 897', KOZACKA_SHOP)),
+		).toEqual(['phone:608191897']);
 	});
 });

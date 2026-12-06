@@ -11,6 +11,7 @@ import { useManualEntry } from './manual-entry/use-manual-entry';
 import { useOcrLoop } from './ocr/use-ocr-loop';
 import { useScanSession } from './scan-session/use-scan-session';
 import { useTraceSearch } from './trace-search/use-trace-search';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import { decideCameraStart } from '@/features/returns/utils/camera-start';
 import type { Carrier } from '@/features/returns/utils/carrier';
 import type { DetectedCode } from './barcode/barcode-reader';
@@ -28,11 +29,13 @@ import { ScannerPanels } from './scanner-panels/scanner-panels';
 import { ScannerStartScreen } from './scanner-start-screen/scanner-start-screen';
 import { ScannerTraceList } from './scanner-trace-list/scanner-trace-list';
 
+type ReturnsScannerProps = { shop: ShopMatchingConfig };
+
 /**
  * Ekran skanera zwrotów: podgląd aparatu na cały ekran, odczyt kodów i OCR, szukanie zamówienia
  * i zapis zwrotu. W całym przepływie nie ma pełnego przeładowania strony, tylko `router.push`.
  */
-export function ReturnsScanner() {
+export function ReturnsScanner({ shop }: ReturnsScannerProps) {
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const [diagnostics] = useState(() => createScanDiagnostics(Date.now()));
 	const scanId = diagnostics.scanId;
@@ -56,10 +59,12 @@ export function ReturnsScanner() {
 	const isPaused = panel !== 'none' && panel !== 'candidates';
 
 	const traceSearch = useTraceSearch({
+		shop,
 		scanId,
 		onAutoMatch: (match) => session.finishAutoMatch(match),
 	});
 	const ocrLoop = useOcrLoop({
+		shop,
 		videoRef,
 		isEnabled: isLoopRunning,
 		isPaused,
@@ -93,6 +98,7 @@ export function ReturnsScanner() {
 		onFinishStart: () => setPanel('none'),
 	});
 	const manualEntry = useManualEntry({
+		shop,
 		entries: traceSearch.entries,
 		carrier: detectedCarrier,
 		searchReads: traceSearch.searchReads,
@@ -105,6 +111,7 @@ export function ReturnsScanner() {
 	function handleCodes(codes: DetectedCode[]) {
 		const { reads, carriers, returnLabelBoxes } = toBarcodeReadout(
 			tapTarget.preferAimed(codes),
+			shop,
 		);
 		for (const carrier of carriers) {
 			diagnostics.noteCarrier(carrier);
