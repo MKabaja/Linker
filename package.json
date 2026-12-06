@@ -23,6 +23,7 @@
     "returns:sync": "tsx --conditions=react-server scripts/sync-orders.ts",
     "returns:seed": "tsx --conditions=react-server scripts/seed-returns.ts",
     "returns:import-demo": "tsx --conditions=react-server scripts/import-demo-returns.ts",
+    "demo:services": "tsx --conditions=react-server scripts/demo/fake-services.ts",
     "test": "vitest run",
     "bench": "vitest bench --run"
   },
