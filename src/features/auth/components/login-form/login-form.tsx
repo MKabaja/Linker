@@ -1,15 +1,63 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
+import { DemoAccountDialog } from '@/features/auth/components/demo-account-dialog';
 import { Button } from '@/shared/components/button';
 import { Input } from '@/shared/components/input';
 import { logIn } from '@/features/auth/actions';
-import type { LogInFormState } from '@/features/auth/model/auth.types';
+import type {
+	DemoAccount,
+	LogInFormState,
+} from '@/features/auth/model/auth.types';
 import { loginFormStyles } from './login-form.styles';
+
+type LoginFormProps = { demoAccount: DemoAccount | null };
+
+type LoginFieldsProps = { filledAccount: DemoAccount | null };
 
 const INITIAL_STATE: LogInFormState = { status: 'idle', email: '' };
 
-export function LoginForm() {
+export function LoginForm({ demoAccount }: LoginFormProps) {
+	const [isDemoDialogOpen, setIsDemoDialogOpen] = useState(
+		demoAccount !== null,
+	);
+	const [fillCount, setFillCount] = useState(0);
+	const { demoButton } = loginFormStyles;
+
+	function fillForm() {
+		setFillCount((count) => count + 1);
+		setIsDemoDialogOpen(false);
+	}
+
+	return (
+		<>
+			<LoginFields
+				key={fillCount}
+				filledAccount={fillCount > 0 ? demoAccount : null}
+			/>
+			{demoAccount && (
+				<>
+					<Button
+						type="button"
+						variant="link"
+						className={demoButton}
+						onClick={() => setIsDemoDialogOpen(true)}
+					>
+						Dane konta demo
+					</Button>
+					<DemoAccountDialog
+						account={demoAccount}
+						isOpen={isDemoDialogOpen}
+						onOpenChange={setIsDemoDialogOpen}
+						onFill={fillForm}
+					/>
+				</>
+			)}
+		</>
+	);
+}
+
+function LoginFields({ filledAccount }: LoginFieldsProps) {
 	const [state, formAction, isPending] = useActionState(logIn, INITIAL_STATE);
 	const { form, field, label, error } = loginFormStyles;
 
@@ -24,7 +72,7 @@ export function LoginForm() {
 					name="email"
 					type="email"
 					autoComplete="username"
-					defaultValue={state.email}
+					defaultValue={state.email || filledAccount?.email}
 					required
 				/>
 			</div>
@@ -37,6 +85,7 @@ export function LoginForm() {
 					name="password"
 					type="password"
 					autoComplete="current-password"
+					defaultValue={filledAccount?.password}
 					required
 				/>
 			</div>
