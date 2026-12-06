@@ -142,14 +142,6 @@ function matchPackageCompiled(
 	return best + COST_WINDOW;
 }
 
-function matchPackage(
-	pattern: Pattern,
-	value: string,
-	maxCost = Number.POSITIVE_INFINITY,
-): number {
-	return matchPackageCompiled(compilePattern(pattern), value, maxCost);
-}
-
 /**
  * Zwraca koszt wzorca przyłożonego do wartości z przesunięciem `shift`
  * (pozycja `i` wzorca porównywana ze znakiem `i + shift` wartości), tylko na części wspólnej.
@@ -259,7 +251,6 @@ export {
 	MIN_WINDOW_LENGTH,
 	matchCompiled,
 	matchCost,
-	matchPackage,
 	matchPackageCompiled,
 	slotCost,
 };

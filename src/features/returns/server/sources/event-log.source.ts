@@ -28,12 +28,8 @@ type EventLogState = {
 	isFlushing: boolean;
 	preparedDays: Set<string>;
 	appVersion: Promise<string | null> | null;
-	failedEventCount: number;
-	droppedEventCount: number;
 	hasWarned: boolean;
 };
-
-type EventLogHealth = { failedEventCount: number; droppedEventCount: number };
 
 const state = getProcessSingleton<EventLogState>('returns.event-log', () => ({
 	queue: [],
@@ -41,8 +37,6 @@ const state = getProcessSingleton<EventLogState>('returns.event-log', () => ({
 	isFlushing: false,
 	preparedDays: new Set(),
 	appVersion: null,
-	failedEventCount: 0,
-	droppedEventCount: 0,
 	hasWarned: false,
 }));
 
@@ -51,7 +45,7 @@ const state = getProcessSingleton<EventLogState>('returns.event-log', () => ({
  *
  * @remarks
  * Nigdy nie rzuca i nie czeka na dysk. Przy wyłączonym `RETURNS_EVENT_LOG` nic nie robi.
- * Błędy zapisu są tylko liczone (`getEventLogHealth`), a pierwszy trafia do `console.warn`.
+ * Pierwszy błąd zapisu trafia do `console.warn`, kolejne są pomijane.
  * Przy pełnej kolejce (5000) nowe zdarzenia są odrzucane. Surowy tekst odczytów trafia na dysk tylko przy `RETURNS_LOG_OCR_TEXT`.
  */
 function logReturnsEvent(event: ReturnsEventInput): void {
@@ -59,7 +53,6 @@ function logReturnsEvent(event: ReturnsEventInput): void {
 		return;
 	}
 	if (state.queue.length >= MAX_QUEUED_EVENTS) {
-		state.droppedEventCount++;
 		return;
 	}
 	state.queue.push({ at: new Date(), event });
@@ -71,13 +64,6 @@ function logReturnsEvent(event: ReturnsEventInput): void {
  */
 function isEventLogEnabled(): boolean {
 	return IS_EVENT_LOG_ENABLED;
-}
-
-function getEventLogHealth(): EventLogHealth {
-	return {
-		failedEventCount: state.failedEventCount,
-		droppedEventCount: state.droppedEventCount,
-	};
 }
 
 function scheduleFlush(): void {
@@ -116,7 +102,6 @@ async function writeBatch(batch: QueuedEvent[]): Promise<void> {
 			);
 		}
 	} catch (error) {
-		state.failedEventCount += batch.length;
 		warnOnce(error);
 	}
 }
@@ -164,9 +149,9 @@ function warnOnce(error: unknown): void {
 	}
 	state.hasWarned = true;
 	console.warn(
-		'[returns-event-log] Zapis dziennika nie powiódł się; kolejne błędy są tylko liczone.',
+		'[returns-event-log] Zapis dziennika nie powiódł się; kolejne błędy są pomijane.',
 		error instanceof Error ? error.message : error,
 	);
 }
 
-export { getEventLogHealth, isEventLogEnabled, logReturnsEvent };
+export { isEventLogEnabled, logReturnsEvent };

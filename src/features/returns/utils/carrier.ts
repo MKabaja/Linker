@@ -43,15 +43,6 @@ const carrierRules: readonly CarrierRule[] = [
 	['gls', [/^\d{12}$/, /^GLS/]],
 ];
 
-const carrierTextHints: readonly (readonly [Carrier, RegExp])[] = [
-	['orlen', /orlen\s*paczka/i],
-	['inpost', /\binpost\b/i],
-	['dhl', /\bdhl\b/i],
-	['dpd', /\bdpd\b/i],
-	['poczta-polska', /poczta\s*polska/i],
-	['allegro-one', /allegro\s*one/i],
-];
-
 /**
  * Sprawdza, czy znormalizowany numer to numer etykiety zwrotnej InPost (`620999669102333…`).
  * BaseLinker go nie zna, więc taki numer nie jest tropem.
@@ -95,20 +86,10 @@ function detectCarrier(code: string): Carrier | null {
 	return rule ? rule[0] : null;
 }
 
-/**
- * Podpowiada przewoźnika z tekstu etykiety (`ORLEN PACZKA`, `InPost`, `DHL`, `DPD`, `Poczta Polska`, `Allegro One`),
- * gdy numer go nie rozstrzyga. Przy kilku nazwach wygrywa pierwsza w tej kolejności.
- */
-function detectCarrierFromText(text: string): Carrier | null {
-	const hint = carrierTextHints.find(([, pattern]) => pattern.test(text));
-	return hint ? hint[0] : null;
-}
-
 export {
 	type Carrier,
 	carrierLabelByCarrier,
 	detectCarrier,
-	detectCarrierFromText,
 	extractDpdParcelNumber,
 	isInpostReturnNumber,
 };

@@ -214,10 +214,6 @@ function getReturnRecord(returnId: number): Promise<ReturnRecord | null> {
 	return findReturnById(returnId);
 }
 
-function getReturnByOrderId(orderId: number): Promise<ReturnRecord | null> {
-	return findReturnByOrderId(orderId);
-}
-
 /**
  * Zwraca zwroty przyjęte danego dnia (strefa Europe/Warsaw) w wybranej kolejności, z liczbą pełnych i częściowych.
  *
@@ -285,7 +281,6 @@ export {
 	deleteReturn,
 	exportReturnsOfDay,
 	getReturn,
-	getReturnByOrderId,
 	getReturnNeighbors,
 	getReturnRecord,
 	getReturnsOfDay,

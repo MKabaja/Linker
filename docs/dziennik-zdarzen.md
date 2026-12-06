@@ -24,6 +24,6 @@ Plik na dysku do debugowania skanera i analizy dopasowania (co znaleziono, po cz
 
 ## Zasady działania
 
-- Serwer dopisuje zdarzenie do kolejki w pamięci (`logReturnsEvent`) i zapisuje porcjami w tle co 0,5 s; żądanie nigdy nie czeka na dysk. Błąd zapisu jest liczony (`getEventLogHealth`), a pierwszy trafia do `console.warn`. Kolejka ma limit 5000 zdarzeń. Przy zatrzymaniu procesu ostatnie ok. 0,5 s zdarzeń może przepaść.
+- Serwer dopisuje zdarzenie do kolejki w pamięci (`logReturnsEvent`) i zapisuje porcjami w tle co 0,5 s; żądanie nigdy nie czeka na dysk. Pierwszy błąd zapisu trafia do `console.warn`, kolejne są pomijane. Kolejka ma limit 5000 zdarzeń. Przy zatrzymaniu procesu ostatnie ok. 0,5 s zdarzeń może przepaść.
 - Skaner zbiera zdarzenia w buforze (maks. 500) i nic nie wysyła w trakcie skanu. Wysyłka na `POST /api/returns/events`: po zakończeniu skanu, po 5 s bezczynności (`requestIdleCallback`) oraz przy `pagehide` i ukryciu karty (`sendBeacon`).
 - Prywatność: dziennik nie zawiera haseł, tokenów ani ciasteczek i nie jest wysyłany poza serwer.
