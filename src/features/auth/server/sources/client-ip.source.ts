@@ -1,20 +1,22 @@
 import 'server-only';
 import { headers } from 'next/headers';
-
-const UNKNOWN_IP = 'unknown';
+import { pickClientIp } from '@/features/auth/utils/pick-client-ip';
 
 /**
- * Zwraca adres klienta z nagłówków proxy.
+ * Zwraca adres klienta z nagłówków reverse proxy.
  *
  * @remarks
- * Ufa nagłówkom `x-forwarded-for` (pierwszy adres) i `x-real-ip`, więc jest bezpieczne tylko
- * za reverse proxy, które je nadpisuje. Bez nagłówków wszyscy klienci dzielą wspólny wpis `unknown`.
+ * Ufa tylko ostatniemu wpisowi `x-forwarded-for`, dopisanemu przez jedno reverse proxy; wcześniejsze
+ * wpisy może ustawić klient. Bez proxy nagłówki można sfałszować, co jest akceptowane w sieci LAN.
+ * Bez nagłówków wszyscy klienci dzielą wspólny wpis `unknown`.
  */
 async function readClientIp(): Promise<string> {
 	const headerList = await headers();
-	const forwardedFor = headerList.get('x-forwarded-for')?.split(',')[0]?.trim();
 
-	return forwardedFor || headerList.get('x-real-ip')?.trim() || UNKNOWN_IP;
+	return pickClientIp({
+		forwardedFor: headerList.get('x-forwarded-for'),
+		realIp: headerList.get('x-real-ip'),
+	});
 }
 
 export { readClientIp };

@@ -1,9 +1,12 @@
 import { LoginForm } from '@/features/auth/components/login-form';
 import { GlowFrame } from '@/shared/components/glow-frame';
+import type { DemoAccount } from '@/features/auth/model/auth.types';
 import { loginCardStyles } from './login-card.styles';
 import { LoginIllustration } from './login-illustration';
 
-export function LoginCard() {
+type LoginCardProps = { demoAccount: DemoAccount | null };
+
+export function LoginCard({ demoAccount }: LoginCardProps) {
 	const { frame, card, intro, logo, logoMark, formPanel, formTitle } =
 		loginCardStyles;
 
@@ -19,7 +22,7 @@ export function LoginCard() {
 				</div>
 				<section className={formPanel}>
 					<h1 className={formTitle}>Zaloguj się</h1>
-					<LoginForm />
+					<LoginForm demoAccount={demoAccount} />
 				</section>
 			</div>
 		</GlowFrame>

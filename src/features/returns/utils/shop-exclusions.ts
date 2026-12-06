@@ -1,4 +1,3 @@
-import { defaultShopMatchingConfig } from '@/features/returns/model/returns.constants';
 import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import type {
 	Pattern,
@@ -29,10 +28,7 @@ const shopTextPatternsByConfig = new WeakMap<ShopMatchingConfig, RegExp[]>();
  * Znaczniki od 5 znaków pasują też wewnątrz słów i z odstępami między literami (`KozackaDrogeria.pl`,
  * `K O Z A C K A`); krótsze (`pcim`, `720`) tylko jako całe słowa, żeby nie wycinać fragmentów numerów.
  */
-function isShopText(
-	text: string,
-	shop: ShopMatchingConfig = defaultShopMatchingConfig,
-): boolean {
+function isShopText(text: string, shop: ShopMatchingConfig): boolean {
 	const folded = foldPolishText(text);
 	return getShopTextPatterns(shop).some((pattern) => pattern.test(folded));
 }
@@ -42,10 +38,7 @@ function isShopText(
  * albo odczyt pełnego telefonu sklepu z jedną błędną, dodatkową lub brakującą cyfrą (`880729083`, `1880729093`).
  * Telefon pośrednika z etykiety zwrotnej (`intermediaryPhones`) też się liczy.
  */
-function isShopPhone(
-	digits: string,
-	shop: ShopMatchingConfig = defaultShopMatchingConfig,
-): boolean {
+function isShopPhone(digits: string, shop: ShopMatchingConfig): boolean {
 	if (!/^\d+$/.test(digits)) {
 		return false;
 	}
@@ -75,10 +68,7 @@ function isShopPhone(
  *   koniec od 4 cyfr może się różnić od końca telefonu sklepu jedną cyfrą (`***3 093`).
  * - Numer paczki z `PL` i kodem pocztowym sklepu (kod trasy DHL `2LPL32432…`) jest kodem sklepu.
  */
-function isShopTrace(
-	query: TraceQuery,
-	shop: ShopMatchingConfig = defaultShopMatchingConfig,
-): boolean {
+function isShopTrace(query: TraceQuery, shop: ShopMatchingConfig): boolean {
 	if (query.kind === 'phone') {
 		return isShopPhoneMask(query, shop);
 	}

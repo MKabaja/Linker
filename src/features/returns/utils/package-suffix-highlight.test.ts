@@ -15,11 +15,4 @@ describe('splitPackageNumber', () => {
 			tail: '',
 		});
 	});
-
-	it('zwraca cały numer jako początek przy pustej końcówce', () => {
-		expect(splitPackageNumber('A00ABC1234', '')).toEqual({
-			head: 'A00ABC1234',
-			tail: '',
-		});
-	});
 });

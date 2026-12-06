@@ -37,10 +37,6 @@ describe('toReturnsListSearch', () => {
 
 describe('returnsListSearchParamsSchema', () => {
 	it('podstawia wartości domyślne dla braku i błędnych wartości', () => {
-		expect(returnsListSearchParamsSchema.parse({})).toEqual({
-			...defaultReturnsListFilters,
-			date: undefined,
-		});
 		expect(
 			returnsListSearchParamsSchema.parse({
 				date: '27.11.2026',

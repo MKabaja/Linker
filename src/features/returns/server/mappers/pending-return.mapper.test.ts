@@ -29,8 +29,8 @@ describe('toPendingReturnView', () => {
 
 	it('zostawia niepełny kod pocztowy bez zmian', () => {
 		expect(
-			toPendingReturnView(buildPendingReturn({ postcode: '' })).postcode,
-		).toBe('');
+			toPendingReturnView(buildPendingReturn({ postcode: '0095' })).postcode,
+		).toBe('0095');
 	});
 
 	it('przekazuje produkty tylko z nazwą i ilością', () => {

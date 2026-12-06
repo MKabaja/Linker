@@ -1,5 +1,4 @@
 import type { ScoreResult } from '@/features/returns/model/order-scoring.types';
-import { defaultShopMatchingConfig } from '@/features/returns/model/returns.constants';
 import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import type {
 	Pattern,
@@ -41,7 +40,7 @@ const weightBySource: WeightBySource = {
 };
 
 type TraceCollectorOptions = {
-	shop?: ShopMatchingConfig;
+	shop: ShopMatchingConfig;
 	now?: () => number;
 };
 
@@ -60,9 +59,9 @@ type TraceCollector = {
  * Trzyma najwyżej 40 tropów; trafienia, kody i wpisy ręczne nie są usuwane.
  */
 function createTraceCollector({
-	shop = defaultShopMatchingConfig,
+	shop,
 	now = Date.now,
-}: TraceCollectorOptions = {}): TraceCollector {
+}: TraceCollectorOptions): TraceCollector {
 	let traces: CollectedTrace[] = [];
 	let nextId = 1;
 	let tick = 0;

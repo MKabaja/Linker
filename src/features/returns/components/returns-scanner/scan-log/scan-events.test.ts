@@ -3,7 +3,11 @@ import type {
 	RawRead,
 	TraceEntry,
 } from '@/features/returns/model/traces.types';
-import { parseNumberRead } from '@/features/returns/utils/pattern-parser';
+import { KOZACKA_SHOP } from '@/features/returns/utils/fixtures.test-helper';
+import {
+	parseNumberRead,
+	parsePhoneMask,
+} from '@/features/returns/utils/pattern-parser';
 import { buildReadEvents, buildTraceStateEvents } from './scan-events';
 
 function makePackageRead(text: string): RawRead {
@@ -35,8 +39,8 @@ describe('buildReadEvents', () => {
 		const seen = new Set<string>();
 		const read = makePackageRead('620999648845787530634222');
 
-		const first = buildReadEvents([read], seen);
-		const second = buildReadEvents([read], seen);
+		const first = buildReadEvents([read], seen, KOZACKA_SHOP);
+		const second = buildReadEvents([read], seen, KOZACKA_SHOP);
 
 		expect(first).toEqual([
 			expect.objectContaining({
@@ -48,6 +52,32 @@ describe('buildReadEvents', () => {
 			}),
 		]);
 		expect(second).toEqual([]);
+
+		const [shopEvent] = buildReadEvents(
+			[
+				{
+					kind: 'phone',
+					source: 'rapid',
+					text: '880729093',
+					query: { id: '', kind: 'phone', ...parsePhoneMask('880729093') },
+				},
+			],
+			new Set<string>(),
+			KOZACKA_SHOP,
+		);
+		expect(shopEvent).toMatchObject({
+			type: 'scan.trace-rejected',
+			reason: 'shop',
+		});
+
+		const [longEvent] = buildReadEvents(
+			[makePackageRead('6'.repeat(400))],
+			new Set<string>(),
+			KOZACKA_SHOP,
+		);
+		expect(longEvent).toMatchObject({ type: 'scan.read' });
+		expect(longEvent).toHaveProperty('text', '6'.repeat(300));
+		expect(longEvent).toHaveProperty('pattern', '6'.repeat(80));
 	});
 });
 
@@ -61,11 +91,15 @@ describe('buildTraceStateEvents', () => {
 			lastLogged,
 		);
 		const changed = buildTraceStateEvents([makeEntry('hit', 1)], lastLogged);
+		const newVersion = buildTraceStateEvents([makeEntry('hit', 2)], lastLogged);
 
 		expect(first).toHaveLength(1);
 		expect(repeated).toEqual([]);
 		expect(changed).toEqual([
 			expect.objectContaining({ type: 'scan.trace-state', state: 'hit' }),
+		]);
+		expect(newVersion).toEqual([
+			expect.objectContaining({ type: 'scan.trace-state', version: 2 }),
 		]);
 	});
 });

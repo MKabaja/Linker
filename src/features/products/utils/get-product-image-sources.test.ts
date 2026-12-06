@@ -47,5 +47,23 @@ describe('getProductImageSources', () => {
 		expect(getProductImageSources({ imageUrl: undefined, ean: '' })).toEqual(
 			[],
 		);
+		expect(
+			getProductImageSources({
+				imageUrl: 'https://kozackadrogeria.pl.evil.com/img/p/1/1.jpg',
+				ean: '',
+			}).map(({ isOptimizable }) => isOptimizable),
+		).toEqual([false, false]);
+		expect(
+			getProductImageSources({
+				imageUrl: 'https://kozackadrogeria.pl/other/a.jpg',
+				ean: 'a/../b',
+			}),
+		).toEqual([
+			{ src: 'https://kozackadrogeria.pl/other/a.jpg', isOptimizable: false },
+			{
+				src: 'https://orders.pvex.pl/thumbs/a%2F..%2Fb.jpg',
+				isOptimizable: false,
+			},
+		]);
 	});
 });
