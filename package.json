@@ -61,6 +61,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "bwip-js": "^4.11.4",
     "drizzle-kit": "^0.31.11",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
