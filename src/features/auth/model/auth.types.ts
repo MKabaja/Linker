@@ -7,6 +7,8 @@ type CurrentUser = {
 	role: UserRole;
 };
 
+type DemoAccount = { email: string; password: string };
+
 type LogInFailureReason = 'invalidCredentials';
 
 type LogInFormState =
@@ -18,4 +20,10 @@ type NewSession = {
 	expiresAt: Date;
 };
 
-export type { CurrentUser, LogInFailureReason, LogInFormState, NewSession };
+export type {
+	CurrentUser,
+	DemoAccount,
+	LogInFailureReason,
+	LogInFormState,
+	NewSession,
+};
