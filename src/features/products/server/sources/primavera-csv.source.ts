@@ -2,8 +2,8 @@ import 'server-only';
 import { primaveraErrorResponseSchema } from '@/features/products/model/products.schemas';
 import type { PrimaveraErrorCode } from '@/features/products/model/products.types';
 import {
+	getPrimaveraPricelistUrl,
 	PRIMAVERA_FETCH_TIMEOUT_MS,
-	PRIMAVERA_PRICELIST_URL,
 } from './primavera.config';
 import { PrimaveraError } from './primavera.errors';
 
@@ -92,7 +92,7 @@ function getPrimaveraToken(): string {
 }
 
 function buildPricelistUrl(token: string): string {
-	const url = new URL(PRIMAVERA_PRICELIST_URL);
+	const url = new URL(getPrimaveraPricelistUrl());
 	url.search = new URLSearchParams({
 		wh: 'all',
 		token,

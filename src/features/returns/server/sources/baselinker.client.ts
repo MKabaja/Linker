@@ -3,7 +3,6 @@ import type { ZodType } from 'zod';
 import type { RemoteResult } from '@/features/returns/model/order-index.types';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 import {
-	BASELINKER_ENDPOINT,
 	BASELINKER_TIMEOUT_MILLISECONDS,
 	getBaseLinkerConfig,
 } from './baselinker.config';
@@ -88,6 +87,7 @@ type ReadOnlyCall<T> = {
 };
 
 type SendRequest = {
+	endpoint: string;
 	token: string;
 	method: ReadOnlyMethod;
 	parameters: BaseLinkerParameters;
@@ -322,14 +322,14 @@ function callReadOnlyMethod<T>({
 		});
 	}
 
-	const { token, pauseMilliseconds } = getBaseLinkerConfig();
+	const { token, endpoint, pauseMilliseconds } = getBaseLinkerConfig();
 
 	if (!token) {
 		return Promise.resolve({ status: 'disabled' });
 	}
 
 	return enqueue({ pauseMilliseconds, priority }, async () => {
-		const response = await send({ token, method, parameters });
+		const response = await send({ endpoint, token, method, parameters });
 
 		if (response.status !== 'ok') {
 			return response;
@@ -414,12 +414,13 @@ function toSchedulerState(queue: CallQueue): SchedulerState {
 }
 
 async function send({
+	endpoint,
 	token,
 	method,
 	parameters,
 }: SendRequest): Promise<BaseLinkerResult<unknown>> {
 	try {
-		const response = await fetch(BASELINKER_ENDPOINT, {
+		const response = await fetch(endpoint, {
 			method: 'POST',
 			headers: {
 				'X-BLToken': token,
