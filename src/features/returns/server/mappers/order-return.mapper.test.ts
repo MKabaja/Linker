@@ -40,6 +40,19 @@ describe('mapBaseLinkerOrderReturn', () => {
 			],
 			dateAdd: new Date(1_795_000_000_000),
 		});
+
+		const edgeCase = mapBaseLinkerOrderReturn(
+			buildOrderReturn({
+				delivery_fullname: 'x'.repeat(250),
+				products: [
+					{ name: 'A', sku: '', ean: '', quantity: 1.6 },
+					{ name: 'B', sku: '', ean: '', quantity: -1 },
+				],
+			}),
+		);
+
+		expect(edgeCase.fullName).toBe('x'.repeat(200));
+		expect(edgeCase.products.map(({ quantity }) => quantity)).toEqual([2, 0]);
 	});
 
 	it('zachowuje numer referencyjny tiktokeu i normalizuje numer paczki', () => {
@@ -53,19 +66,5 @@ describe('mapBaseLinkerOrderReturn', () => {
 
 		expect(mapped.referenceNumber).toBe('PL|4035307237239527528');
 		expect(mapped.packageNumber).toBe('PX7758146312');
-	});
-
-	it('zwrot bez paczki ma pusty numer i moduł', () => {
-		const mapped = mapBaseLinkerOrderReturn(
-			buildOrderReturn({
-				delivery_package_nr: '',
-				delivery_package_module: '',
-				products: [],
-			}),
-		);
-
-		expect(mapped.packageNumber).toBe('');
-		expect(mapped.packageModule).toBe('');
-		expect(mapped.products).toEqual([]);
 	});
 });

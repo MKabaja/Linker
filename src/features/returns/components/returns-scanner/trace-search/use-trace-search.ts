@@ -6,6 +6,7 @@ import type {
 	SearchCandidate,
 	SearchResponse,
 } from '@/features/returns/model/order-search.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import type {
 	RawRead,
 	TraceEntry,
@@ -31,6 +32,7 @@ type AutoMatch = {
 };
 
 type UseTraceSearchOptions = {
+	shop: ShopMatchingConfig;
 	scanId: string;
 	onAutoMatch: (match: AutoMatch) => void;
 };
@@ -52,9 +54,10 @@ type UseTraceSearchResult = {
  */
 function useTraceSearch({
 	scanId,
+	shop,
 	onAutoMatch,
 }: UseTraceSearchOptions): UseTraceSearchResult {
-	const [collector] = useState(createTraceCollector);
+	const [collector] = useState(() => createTraceCollector({ shop }));
 	const [entries, setEntries] = useState<TraceEntry[]>([]);
 	const [result, setResult] = useState<SearchResponse | null>(null);
 	const [problem, setProblem] = useState<SearchProblem | null>(null);
@@ -77,7 +80,7 @@ function useTraceSearch({
 		if (reads.length === 0 || isStoppedRef.current) {
 			return;
 		}
-		for (const event of buildReadEvents(reads, seenReadsRef.current)) {
+		for (const event of buildReadEvents(reads, seenReadsRef.current, shop)) {
 			recordScanEvent(scanId, event);
 		}
 		const changed = collector.addReads(reads);

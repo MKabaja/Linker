@@ -1,4 +1,5 @@
 import type { ClientEventFields } from '@/features/returns/model/event-log.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import type { ScanLogInput } from '@/features/returns/model/scan-log.schemas';
 import type {
 	RawRead,
@@ -29,6 +30,7 @@ type FinishedEventInput = {
 function buildReadEvents(
 	reads: RawRead[],
 	seen: Set<string>,
+	shop: ShopMatchingConfig,
 ): ClientEventFields[] {
 	return reads
 		.filter((read) => markReadAsNew(seen, read))
@@ -39,7 +41,7 @@ function buildReadEvents(
 				pattern: toTracePatternLabel(read.query).slice(0, MAX_PATTERN_LENGTH),
 				text: read.text.slice(0, MAX_TEXT_LENGTH),
 			};
-			return isShopTrace(read.query)
+			return isShopTrace(read.query, shop)
 				? { type: 'scan.trace-rejected', reason: 'shop', ...base }
 				: { type: 'scan.read', ...base };
 		});

@@ -23,6 +23,10 @@ describe('repairPrefix', () => {
 	});
 
 	it('nie rusza numerów innych przewoźników', () => {
-		expect(repair('00259007738012345678')).toBe('00259007738012345678');
+		expect(repairPrefix([...'00259007738012345678'], '6209996', 24)).toBeNull();
+		expect(
+			repairPrefix([...'620999668641300663603'], '6209996', 24),
+		).toBeNull();
+		expect(repairPrefix([...'57099966864'], '6209996', 24)).toBeNull();
 	});
 });

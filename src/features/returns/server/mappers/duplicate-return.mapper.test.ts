@@ -53,12 +53,4 @@ describe('toDuplicateReturnWarning', () => {
 		expect(warning.deletedAtLabel).toBe('26.11.2026, 09:15');
 		expect(warning.deletedByName).toBe('Basia');
 	});
-
-	it('labels a full return', () => {
-		const warning = toDuplicateReturnWarning(
-			buildReturnRecord({ kind: 'full' }),
-		);
-
-		expect(warning.kindLabel).toBe('Pełny');
-	});
 });

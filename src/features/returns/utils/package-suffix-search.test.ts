@@ -59,8 +59,17 @@ describe('findOrdersByPackageSuffix', () => {
 			orders: ORDERS,
 			carrier: 'dpd',
 		});
+		const inpostResult = findOrdersByPackageSuffix({
+			suffix: '6164',
+			orders: ORDERS,
+			carrier: 'inpost',
+		});
 
 		expect(result).toEqual({ status: 'orders', matches: [] });
+		expect(
+			inpostResult.status === 'orders' &&
+				inpostResult.matches.map((match) => match.order.orderId),
+		).toEqual([2, 1]);
 	});
 
 	it('pomija zamówienia z przyjętym zwrotem', () => {

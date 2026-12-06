@@ -73,3 +73,6 @@ desktop.ini
 certificates
 docs/referencje/wyglad/
 /backups/
+
+# wygenerowane pliki demo (etykiety)
+/.demo/

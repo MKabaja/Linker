@@ -1,3 +1,4 @@
+import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import type { RawRead, Rect } from '@/features/returns/model/traces.types';
 import {
 	type Carrier,
@@ -20,7 +21,10 @@ type BarcodeReadout = {
  *
  * @remarks Kod zwrotny InPost i kody sklepu nie dają odczytu. Kod bez rozpoznanego przewoźnika nie trafia do `carriers`.
  */
-export function toBarcodeReadout(codes: DetectedCode[]): BarcodeReadout {
+export function toBarcodeReadout(
+	codes: DetectedCode[],
+	shop: ShopMatchingConfig,
+): BarcodeReadout {
 	const readout: BarcodeReadout = {
 		reads: [],
 		carriers: [],
@@ -35,7 +39,7 @@ export function toBarcodeReadout(codes: DetectedCode[]): BarcodeReadout {
 		if (isInpostReturnNumber(normalizeCode(value))) {
 			readout.returnLabelBoxes.push(bbox);
 		}
-		const read = readFromBarcode(value, bbox);
+		const read = readFromBarcode(value, bbox, shop);
 		if (read) {
 			readout.reads.push(read);
 		}

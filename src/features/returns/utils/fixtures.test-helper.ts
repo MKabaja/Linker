@@ -2,7 +2,7 @@ import type {
 	IndexedOrder,
 	ScoringOptions,
 } from '@/features/returns/model/order-scoring.types';
-import { defaultShopMatchingConfig } from '@/features/returns/model/returns.constants';
+import { shopMatchingConfigByProfile } from '@/features/returns/model/shop-profiles.constants';
 
 const FIRST_NAMES = [
 	'anna',
@@ -67,9 +67,11 @@ const INDEX_DAYS = 45;
 const TARGET_AGE_DAYS = 10;
 const INPOST_PREFIX = '6209996691';
 
+const KOZACKA_SHOP = shopMatchingConfigByProfile.kozacka;
+
 const SCORING_OPTIONS: ScoringOptions = {
 	nowMs: NOW_MS,
-	shop: { ...defaultShopMatchingConfig, shippingStatusIds: [SHIPPING_STATUS] },
+	shop: { ...KOZACKA_SHOP, shippingStatusIds: [SHIPPING_STATUS] },
 };
 
 type OrderOverrides = Partial<IndexedOrder> & { orderId: number };
@@ -186,6 +188,7 @@ export {
 	createRandom,
 	generateOrders,
 	INPOST_PREFIX,
+	KOZACKA_SHOP,
 	LABEL_CODES,
 	makeAllegroOneOrders,
 	makeOrder,

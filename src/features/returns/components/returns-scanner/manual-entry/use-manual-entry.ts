@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { SearchResponse } from '@/features/returns/model/order-search.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
 import type {
 	RawRead,
 	TraceEntry,
@@ -16,6 +17,7 @@ import {
 } from './manual-entry-steps';
 
 type UseManualEntryOptions = {
+	shop: ShopMatchingConfig;
 	entries: TraceEntry[];
 	carrier: Carrier | null;
 	searchReads: (reads: RawRead[]) => Promise<SearchResponse | null>;
@@ -36,6 +38,7 @@ type ManualEntry = {
  * @remarks `submit` zwraca komunikat dla pracownika albo pusty tekst, gdy panel ma się zamknąć (także gdy skan w tym czasie się zakończył).
  */
 export function useManualEntry({
+	shop,
 	entries,
 	carrier,
 	searchReads,
@@ -51,7 +54,7 @@ export function useManualEntry({
 
 	async function submit(text: string): Promise<string> {
 		onSubmit();
-		const reads = readsFromManual(text);
+		const reads = readsFromManual(text, shop);
 		if (reads.length > 0) {
 			const result = await searchReads(reads);
 			if (isFinishing()) {

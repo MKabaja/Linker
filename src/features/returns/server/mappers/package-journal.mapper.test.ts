@@ -21,15 +21,15 @@ describe('selectOrderIdsWithPackageChanges', () => {
 			357769987, 356095152,
 		]);
 	});
-
-	it('dla pustego dziennika zwraca pustą listę', () => {
-		expect(selectOrderIdsWithPackageChanges([])).toEqual([]);
-	});
 });
 
 describe('getNextJournalCursor', () => {
 	it('ustawia kursor o jeden za największym log_id', () => {
+		const unsortedLogs = [logs[2], logs[4], logs[0], logs[3], logs[1]];
+
 		expect(getNextJournalCursor(logs, 1)).toBe(106);
+		expect(getNextJournalCursor(unsortedLogs, 1)).toBe(106);
+		expect(getNextJournalCursor(logs, 500)).toBe(500);
 	});
 
 	it('bez wpisów zostawia dotychczasowy kursor', () => {

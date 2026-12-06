@@ -98,6 +98,13 @@ describe('describeReturnMatch', () => {
 				packages: [buildPackage({ packageNumber: '1234567' })],
 			}).packageMatch,
 		).toEqual({ kind: 'none' });
+		expect(
+			describeReturnMatch({
+				matchedBy: 'auto',
+				scannedLabel: '521000012351126087471799',
+				packages: [longPackage],
+			}).packageMatch,
+		).toEqual({ kind: 'none' });
 	});
 
 	it('nie dopasowuje obcego numeru ani brakującego numeru', () => {

@@ -24,11 +24,25 @@ describe('readJpegSize', () => {
 		expect(
 			readJpegSize(new TextEncoder().encode('not a jpeg image')),
 		).toBeNull();
+		expect(
+			readJpegSize(
+				Uint8Array.from([0x00, 0x01, ...appSegment, ...frameHeader, 0, 0]),
+			),
+		).toBeNull();
 	});
 
 	it('zwraca null dla uciętego nagłówka', () => {
 		expect(
 			readJpegSize(Uint8Array.from([...startOfImage, ...appSegment])),
+		).toBeNull();
+		expect(
+			readJpegSize(
+				Uint8Array.from([
+					...startOfImage,
+					...appSegment,
+					...frameHeader.slice(0, 6),
+				]),
+			),
 		).toBeNull();
 	});
 });

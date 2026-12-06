@@ -13,10 +13,11 @@ function word(text: string, x: number, confidence = 90): OcrWord {
 }
 
 describe('isReadableOrientation', () => {
-	it('uznaje odczyt z długim numerem i wysoką pewnością', () => {
+	it('uznaje odczyt z długim numerem albo słowem „Paczki” i wysoką pewnością', () => {
 		expect(
 			isReadableOrientation([word('62099966', 40), word('8641', 150)]),
 		).toBe(true);
+		expect(isReadableOrientation([word('Paczki:', 40)])).toBe(true);
 	});
 
 	it('odrzuca cyfry z niską pewnością (tekst do góry nogami)', () => {
@@ -45,7 +46,7 @@ describe('findDigitRegions', () => {
 	});
 
 	it('pomija ciągi z gwiazdkami (zamaskowany telefon)', () => {
-		expect(findDigitRegions([word('7320***83', 40)], frame)).toEqual([]);
+		expect(findDigitRegions([word('73201234567*', 40)], frame)).toEqual([]);
 	});
 });
 
