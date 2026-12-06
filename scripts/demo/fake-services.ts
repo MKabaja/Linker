@@ -5,6 +5,7 @@ import {
 } from 'node:http';
 import { z } from 'zod';
 import { createDemoStore, type DemoStore } from './demo-store';
+import { STORE_SEED } from './demo-store-seed';
 import { answerBaseLinkerCall } from './fake-baselinker';
 
 type DemoRequest = {
@@ -23,7 +24,6 @@ type RouteHandler = (request: DemoRequest, store: DemoStore) => DemoResponse;
 
 type HandlerByRoute = Record<string, RouteHandler>;
 
-const STORE_SEED = 20_260_101;
 const HOST = '127.0.0.1';
 const MAX_BODY_BYTES = 1_000_000;
 const JSON_CONTENT_TYPE = 'application/json; charset=utf-8';
