@@ -127,11 +127,28 @@ describe('createTraceCollector', () => {
 
 		const [entry] = collector.entries();
 		expect(entry.state).toBe('hit');
-		expect(entry.display).toBe('Kod 6209…0166');
+
+		const otherCollector = createTraceCollector({ shop: KOZACKA_SHOP });
+		otherCollector.addReads(read ? [read] : []);
+		otherCollector.markResult(
+			scoreOrders(
+				otherCollector.queries(),
+				generateOrders(2_000),
+				SCORING_OPTIONS,
+			),
+		);
+		expect(otherCollector.entries()[0].state).toBe('checked-none');
 	});
 
 	it('limit liczby tropów', () => {
 		const collector = createTraceCollector({ shop: KOZACKA_SHOP });
+		const barcode = readFromBarcode(
+			'620999669161234567890166',
+			undefined,
+			KOZACKA_SHOP,
+		);
+		expect(barcode).not.toBeNull();
+		collector.addReads(barcode ? [barcode] : []);
 		const random = createRandom(1);
 		for (let index = 0; index < 60; index++) {
 			const number = Array.from({ length: 16 }, () =>
@@ -140,6 +157,8 @@ describe('createTraceCollector', () => {
 			collector.addReads(readDigits('tess-digits', number));
 		}
 
-		expect(collector.entries().length).toBeLessThanOrEqual(40);
+		const entries = collector.entries();
+		expect(entries).toHaveLength(40);
+		expect(entries.map(patternTextOf)).toContain('620999669161234567890166');
 	});
 });

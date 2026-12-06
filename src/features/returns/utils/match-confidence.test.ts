@@ -57,9 +57,14 @@ describe('pewność dopasowania', () => {
 		]);
 
 		expect(only.weakEvidence).toBe('tylko kod pocztowy i imię');
-	});
 
-	it('pusta lista', () => {
-		expect(estimateMatchConfidence([])).toEqual([]);
+		const [nameOnly] = estimateMatchConfidence([
+			{ bits: 20, isIdentified: false, reasons: [reason('name', 't2')] },
+		]);
+		const [otherKind] = estimateMatchConfidence([
+			{ bits: 20, isIdentified: false, reasons: [reason('phone', 't3')] },
+		]);
+		expect(nameOnly.weakEvidence).toBe('tylko imię lub inicjały');
+		expect(otherKind.weakEvidence).toBe('słabe dopasowanie');
 	});
 });

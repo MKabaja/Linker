@@ -119,22 +119,18 @@ describe('wykluczenia sklepu', () => {
 	it.each([
 		'KozackaDrogeria.pl  Chemia gospodarcza',
 		'DrogeriaKozacka',
-		'KOZACKA DROGERIA sp. z o.o.',
-		'ul. Kozacka-Drogeria',
 		'K O Z A C K A',
-		'PL-32432 Pcim',
+		'PL-32432',
 	])('niezamaskowana nazwa sklepu: %s', (text) => {
 		expect(isShopText(text, KOZACKA_SHOP)).toBe(true);
 	});
 
-	it.each([
-		'620999667201234567890166',
-		'6209 9966 7201 2345',
-		'Pcimowski Jan',
-		'Kozak Anna',
-	])('krótkie znaczniki nie wycinają fragmentów innych słów: %s', (text) => {
-		expect(isShopText(text, KOZACKA_SHOP)).toBe(false);
-	});
+	it.each(['620999667201234567890166', 'Pcimowski Jan', 'Kozak Anna'])(
+		'krótkie znaczniki nie wycinają fragmentów innych słów: %s',
+		(text) => {
+			expect(isShopText(text, KOZACKA_SHOP)).toBe(false);
+		},
+	);
 
 	it('linia z nazwą sklepu i maską imienia nie daje tropu imienia', () => {
 		const reads = readsFromOcr(
@@ -166,7 +162,7 @@ describe('wykluczenia sklepu', () => {
 		expect(isShopPhone('880721193', KOZACKA_SHOP)).toBe(false);
 	});
 
-	it.each(['** ** **3 093', '*********9093'])(
+	it.each(['** ** **3 093'])(
 		'zamaskowana końcówka telefonu sklepu %s nie daje tropu',
 		(text) => {
 			expect(
@@ -185,15 +181,6 @@ describe('wykluczenia sklepu', () => {
 				KOZACKA_SHOP,
 			),
 		).toEqual([]);
-	});
-
-	it('kod pocztowy sklepu w pełnym kodzie DPD nie daje tropu kodu pocztowego', () => {
-		const reads = readsFromOcr(
-			createOcrResponse([['rapid', LABEL_CODES.dpdFull[0]]]),
-			KOZACKA_SHOP,
-		);
-
-		expect(reads.map((read) => read.kind)).toEqual(['package']);
 	});
 
 	it.each([

@@ -18,11 +18,17 @@ describe('groupLinesByDay', () => {
 					at: new Date('2026-11-25T21:30:00Z'),
 					event: { type: 'auth.logout' },
 				},
+				{
+					at: new Date('2026-11-26T08:00:00Z'),
+					event: { type: 'auth.logout' },
+				},
 			],
 			options,
 		);
 
 		expect([...lines.keys()].sort()).toEqual(['2026-11-25', '2026-11-26']);
+		expect(lines.get('2026-11-25')?.trimEnd().split(/\n/)).toHaveLength(1);
+		expect(lines.get('2026-11-26')?.trimEnd().split(/\n/)).toHaveLength(2);
 	});
 
 	it('zapisuje wersję formatu, czas i wersję aplikacji w jednej linii JSON', () => {
@@ -61,13 +67,28 @@ describe('groupLinesByDay', () => {
 						text: 'Jan Kowalski 6209',
 					},
 				},
+				{
+					at: new Date('2026-11-26T10:01:00Z'),
+					event: {
+						type: 'scan.trace-rejected',
+						reason: 'shop',
+						kind: 'phone',
+						source: 'rapid',
+						pattern: '8807____3',
+						text: 'Nowak 880712093',
+					},
+				},
 			],
 			{ appVersion: null, isOcrTextLogged: false },
 		);
 
 		const [text] = [...lines.values()];
 		expect(text).not.toContain('Kowalski');
-		expect(JSON.parse(text ?? '')).toMatchObject({ pattern: '6209__' });
+		expect(text).not.toContain('Nowak');
+		expect(text).not.toContain('880712093');
+		expect(JSON.parse(text?.split(/\n/)[0] ?? '')).toMatchObject({
+			pattern: '6209__',
+		});
 	});
 });
 

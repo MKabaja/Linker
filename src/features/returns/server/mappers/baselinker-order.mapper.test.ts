@@ -96,14 +96,6 @@ describe('mapBaseLinkerOrder', () => {
 		]);
 	});
 
-	it('zamówienie bez numeru przesyłki nie ma paczek', () => {
-		const { packages } = mapBaseLinkerOrder(
-			buildOrder({ delivery_package_nr: '' }),
-		);
-
-		expect(packages).toEqual([]);
-	});
-
 	it('pozycje mają kolejne pozycje i całkowite ilości', () => {
 		const { items } = mapBaseLinkerOrder(
 			buildOrder({

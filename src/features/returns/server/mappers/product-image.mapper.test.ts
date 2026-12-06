@@ -49,6 +49,8 @@ describe('matchReturnItemProductIds', () => {
 				{ id: 2, orderProductId: null, ean: 'B', sku: '' },
 				{ id: 3, orderProductId: null, ean: '', sku: 'c' },
 				{ id: 4, orderProductId: null, ean: '', sku: '' },
+				{ id: 5, orderProductId: 11, ean: 'B', sku: 'c' },
+				{ id: 6, orderProductId: null, ean: 'B', sku: 'c' },
 			],
 			indexedItems,
 		);
@@ -57,6 +59,8 @@ describe('matchReturnItemProductIds', () => {
 			[1, 1],
 			[2, 2],
 			[3, 3],
+			[5, 1],
+			[6, 2],
 		]);
 	});
 
