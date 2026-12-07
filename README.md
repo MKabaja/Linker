@@ -125,16 +125,10 @@ CREATE DATABASE linker OWNER linker;
 **3. Configure the environment**
 
 ```powershell
-copy .env.example .env.local
+npm run env:setup
 ```
 
-Fill in `.env.local` (variables are described [below](#environment-variables)). Minimum:
-
-```env
-DATABASE_URL=postgresql://linker:strong-password@127.0.0.1:5432/linker
-BASELINKER_TOKEN=...
-RETURNS_SYNC_ENABLED=true
-```
+The script asks for the tokens and database connection details and writes `.env.local` (with a generated `SYNC_SECRET`). Variables are described [below](#environment-variables); `.env.example` is the reference template.
 
 **4. Create the tables and the first account**
 
@@ -187,7 +181,7 @@ The server prints its addresses, e.g. `https://localhost:3443` and `https://192.
 
 Order sync with BaseLinker starts with the server (every 2 minutes) when `RETURNS_SYNC_ENABLED=true`.
 
-> `scripts/start-linker.cmd` runs all of these steps in one click (`start-linker.cmd build` also rebuilds the app), but it currently also starts the database in Docker. On a machine with native PostgreSQL, run the steps manually or remove the Docker part from a copy of the script.
+> `scripts/start-linker.cmd` runs all of these steps in one click (it does not use Docker and expects PostgreSQL running as a Windows service). `start-linker.cmd build` also runs database migrations and rebuilds the app.
 
 To start the server and OCR automatically after a reboot, register them as Windows services, e.g. with [NSSM](https://nssm.cc), or as Task Scheduler tasks.
 
@@ -229,6 +223,7 @@ All variables go in `.env.local` (never committed). Template: `.env.example`.
 | --- | --- |
 | `npm run dev` / `npm run dev:lan` | Development server (local / HTTPS on the network) |
 | `npm run build` | Production build |
+| `npm run env:setup` | Create `.env.local` for production (interactive) |
 | `npm run db:migrate` | Run database migrations |
 | `npm run db:generate` | Generate a migration from schema changes |
 | `npm run user:create` | Create an account (interactive) |

@@ -19,6 +19,7 @@
     "db:down": "docker compose --env-file .env.local down",
     "db:generate": "drizzle-kit generate --config src/database/config/drizzle.config.ts",
     "db:migrate": "drizzle-kit migrate --config src/database/config/drizzle.config.ts",
+    "env:setup": "tsx scripts/setup-env.ts",
     "user:create": "tsx --conditions=react-server scripts/create-user.ts",
     "returns:sync": "tsx --conditions=react-server scripts/sync-orders.ts",
     "demo:services": "tsx --conditions=react-server scripts/demo/fake-services.ts",
