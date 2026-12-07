@@ -14,8 +14,8 @@ import {
 	findProductImages,
 	saveProductImages,
 } from '@/features/returns/server/repositories/product-images.repository';
-import { fetchBaseLinkerProductImages } from '@/features/returns/server/sources/baselinker.client';
-import { getBaseLinkerConfig } from '@/features/returns/server/sources/baselinker.config';
+import { fetchBaseLinkerProductImages } from '@/features/returns/server/sources/baselinker/baselinker.client';
+import { getBaseLinkerConfig } from '@/features/returns/server/sources/baselinker/baselinker.config';
 import { selectStaleProductIds } from '@/features/returns/utils/returns/product-image-freshness';
 import { selectReturnedItems } from '@/features/returns/utils/returns/returned-items';
 

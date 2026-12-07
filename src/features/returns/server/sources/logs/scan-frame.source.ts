@@ -6,7 +6,7 @@ import {
 	EVENT_LOG_DIRECTORY,
 	EVENT_LOG_RETENTION_DAYS,
 	IS_EVENT_LOG_ENABLED,
-} from '@/features/returns/server/sources/event-log.config';
+} from '@/features/returns/server/sources/logs/event-log.config';
 import {
 	selectExpiredFrameFiles,
 	toFrameFileName,

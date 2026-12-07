@@ -14,7 +14,7 @@ import {
 	readSessionToken,
 	writeSessionCookie,
 } from '@/features/auth/server/sources/session-cookie.source';
-import { logReturnsEvent } from '@/features/returns/server/sources/event-log.source';
+import { logReturnsEvent } from '@/features/returns/server/sources/logs/event-log.source';
 
 async function logIn(
 	_previousState: LogInFormState,

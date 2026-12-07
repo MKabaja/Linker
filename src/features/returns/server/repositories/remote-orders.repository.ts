@@ -33,8 +33,8 @@ import {
 	type OrderReturnsQuery,
 	type OrdersQuery,
 	type StatusEventsByPackageId,
-} from '@/features/returns/server/sources/baselinker.client';
-import type { BaseLinkerJournalLog } from '@/features/returns/server/sources/baselinker.schemas';
+} from '@/features/returns/server/sources/baselinker/baselinker.client';
+import type { BaseLinkerJournalLog } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 
 const STATUS_NAMES_TTL_MILLISECONDS = 60 * 60_000;

@@ -20,7 +20,7 @@ import {
 	findSyncValue,
 	saveSyncValue,
 } from '@/features/returns/server/repositories/sync-state.repository';
-import { isBaseLinkerEnabled } from '@/features/returns/server/sources/baselinker.config';
+import { isBaseLinkerEnabled } from '@/features/returns/server/sources/baselinker/baselinker.config';
 import { getReturnsConfig } from '@/features/returns/server/sources/returns.config';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 

@@ -1,6 +1,6 @@
 import { getCurrentUser } from '@/features/auth/server/services/current-user.service';
 import { clientEventBatchSchema } from '@/features/returns/model/event-log.schemas';
-import { logReturnsEvent } from '@/features/returns/server/sources/event-log.source';
+import { logReturnsEvent } from '@/features/returns/server/sources/logs/event-log.source';
 import { parseJsonOrNull } from '@/shared/lib/parse-json';
 import { readLimitedBody } from '@/shared/lib/read-limited-body';
 

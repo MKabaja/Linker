@@ -92,7 +92,7 @@ function prepareSyncEnvironment() {
 
 async function isFakeServiceAnswering(): Promise<boolean> {
 	const { fetchBaseLinkerOrderStatuses } = await import(
-		'@/features/returns/server/sources/baselinker.client'
+		'@/features/returns/server/sources/baselinker/baselinker.client'
 	);
 	const result = await fetchBaseLinkerOrderStatuses();
 
