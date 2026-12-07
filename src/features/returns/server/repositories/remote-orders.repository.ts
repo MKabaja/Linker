@@ -13,13 +13,13 @@ import type { OrderReturnRecord } from '@/features/returns/model/order-returns.t
 import {
 	mapBaseLinkerOrder,
 	mapBaseLinkerPackages,
-} from '@/features/returns/server/mappers/baselinker-order.mapper';
-import { mapBaseLinkerOrderCustomer } from '@/features/returns/server/mappers/order-customer.mapper';
-import { mapBaseLinkerOrderReturn } from '@/features/returns/server/mappers/order-return.mapper';
+} from '@/features/returns/server/mappers/baselinker/baselinker-order.mapper';
+import { mapBaseLinkerOrderCustomer } from '@/features/returns/server/mappers/baselinker/order-customer.mapper';
+import { mapBaseLinkerOrderReturn } from '@/features/returns/server/mappers/baselinker/order-return.mapper';
 import {
 	mapBaseLinkerPickPackEvents,
 	mapBaseLinkerTrackingEvents,
-} from '@/features/returns/server/mappers/order-shipping.mapper';
+} from '@/features/returns/server/mappers/baselinker/order-shipping.mapper';
 import {
 	fetchBaseLinkerOrderCustomer,
 	fetchBaseLinkerOrderPackages,

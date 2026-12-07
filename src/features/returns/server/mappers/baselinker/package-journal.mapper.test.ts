@@ -5,7 +5,7 @@ import {
 	selectOrderIdsWithPackageChanges,
 	selectOrderIdsWithPackageDeletions,
 	shouldReplacePackages,
-} from '@/features/returns/server/mappers/package-journal.mapper';
+} from '@/features/returns/server/mappers/baselinker/package-journal.mapper';
 
 const logs = [
 	{ log_id: 101, log_type: 9, order_id: 357769987 },
