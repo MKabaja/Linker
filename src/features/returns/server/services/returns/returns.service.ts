@@ -1,4 +1,5 @@
 import 'server-only';
+import type { UserRole } from '@/features/auth/model/auth.schemas';
 import type { NewReturnItem } from '@/features/returns/model/returns/new-return.types';
 import type { ScannerMatchedBy } from '@/features/returns/model/returns/return-origin.constants';
 import type { UpdateReturn } from '@/features/returns/model/returns/returns.schemas';
@@ -8,12 +9,14 @@ import type {
 	DayReturns,
 	DeleteReturnResult,
 	OrderDetails,
+	RefundByReturnId,
 	RestoreReturnResult,
 	ReturnCorrection,
 	ReturnDetails,
 	ReturnNeighbors,
 	ReturnRecord,
 	SetReturnCorrectionResult,
+	SetReturnRefundResult,
 	UpdateReturnResult,
 } from '@/features/returns/model/returns/returns.types';
 import { defaultReturnsListFilters } from '@/features/returns/model/returns/returns-list.constants';
@@ -23,6 +26,7 @@ import type {
 } from '@/features/returns/model/returns/returns-list.types';
 import { toDuplicateReturnWarning } from '@/features/returns/server/mappers/returns/duplicate-return.mapper';
 import {
+	findRefundsByReturnIds,
 	findReturnById,
 	findReturnByOrderId,
 	findReturnEvents,
@@ -31,6 +35,7 @@ import {
 	insertReturnIfAbsent,
 	restoreReturnWithEvent,
 	setReturnCorrection,
+	setReturnRefund,
 	softDeleteReturnWithEvent,
 	updateReturnWithEvent,
 } from '@/features/returns/server/repositories/returns.repository';
@@ -50,6 +55,8 @@ type ReturnUpdateRequest = { update: UpdateReturn; userId: number; now: Date };
 type ReturnStateChangeRequest = { returnId: number; userId: number; now: Date };
 
 type ReturnCorrectionRequest = ReturnStateChangeRequest & { isIssued: boolean };
+
+type RefundsRequest = { returnIds: number[]; viewerRole: UserRole };
 
 type DayScope = ReturnsListScope & { date: string };
 
@@ -187,6 +194,34 @@ function changeReturnCorrection({
 }
 
 /**
+ * Zaznacza albo odznacza zwrot płatności; osoba i czas zapisują się tylko przy zaznaczeniu.
+ *
+ * @remarks Nie sprawdza roli: wywołujący (akcja) musi wymusić administratora. Usuniętego zwrotu nie da się zmienić: wynik `deleted`, bez zmian.
+ */
+function changeReturnRefund({
+	returnId,
+	userId,
+	now,
+	isIssued,
+}: ReturnCorrectionRequest): Promise<SetReturnRefundResult> {
+	return setReturnRefund({ returnId, userId, issuedAt: now, isIssued });
+}
+
+/**
+ * Zwraca znaczniki zwrotu płatności tylko administratorowi; dla innej roli wynik jest pusty i baza nie jest odpytywana.
+ */
+async function getReturnRefunds({
+	returnIds,
+	viewerRole,
+}: RefundsRequest): Promise<RefundByReturnId> {
+	if (viewerRole !== 'admin') {
+		return {};
+	}
+
+	return findRefundsByReturnIds(returnIds);
+}
+
+/**
  * Zwraca także usunięty zwrot (wtedy `deletion` mówi kto i kiedy).
  */
 async function getReturn(returnId: number): Promise<ReturnDetails | null> {
@@ -276,12 +311,14 @@ function toReturnItems(order: OrderDetails): NewReturnItem[] {
 
 export {
 	changeReturnCorrection,
+	changeReturnRefund,
 	createReturn,
 	deleteReturn,
 	exportReturnsOfDay,
 	getReturn,
 	getReturnNeighbors,
 	getReturnRecord,
+	getReturnRefunds,
 	getReturnsOfDay,
 	restoreReturn,
 	updateReturn,

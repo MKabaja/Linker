@@ -37,6 +37,10 @@ const returns = pgTable(
 		correctionIssuedBy: integer().references(() => users.id, {
 			onDelete: 'set null',
 		}),
+		refundIssuedAt: timestamp({ withTimezone: true }),
+		refundIssuedBy: integer().references(() => users.id, {
+			onDelete: 'set null',
+		}),
 		updatedAt: timestamp({ withTimezone: true })
 			.defaultNow()
 			.$onUpdate(() => new Date())

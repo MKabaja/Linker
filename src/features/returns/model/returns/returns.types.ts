@@ -30,6 +30,10 @@ type ReturnItem = ReturnedQuantities & {
 
 type ReturnCorrection = { at: Date; byName: string | null };
 
+type ReturnRefund = { at: Date; byName: string | null };
+
+type RefundByReturnId = Record<number, ReturnRefund>;
+
 type ReturnDeletion = { at: Date; byName: string };
 
 type ReturnRecord = {
@@ -102,6 +106,11 @@ type SetReturnCorrectionResult =
 	| { status: 'deleted' }
 	| { status: 'notFound' };
 
+type SetReturnRefundResult =
+	| { status: 'updated'; refund: ReturnRefund | null }
+	| { status: 'deleted' }
+	| { status: 'notFound' };
+
 type OrderDetailsItem = {
 	position: number;
 	orderProductId: number | null;
@@ -161,6 +170,7 @@ export type {
 	OrderDetailsItem,
 	OrderDetailsPackage,
 	OrderDetailsResult,
+	RefundByReturnId,
 	RestoreReturnResult,
 	ReturnCorrection,
 	ReturnDeletion,
@@ -174,8 +184,10 @@ export type {
 	ReturnMatchedBy,
 	ReturnNeighbors,
 	ReturnRecord,
+	ReturnRefund,
 	ReturnSnapshot,
 	SetReturnCorrectionResult,
+	SetReturnRefundResult,
 	ShopMatchingConfig,
 	UpdateReturnResult,
 };

@@ -3,11 +3,14 @@ import { BaseLinkerOrderLink } from '@/features/returns/components/baselinker-or
 import { CopyableOrderValue } from '@/features/returns/components/copyable-order-value';
 import { ReturnKindChip } from '@/features/returns/components/return-kind-chip';
 import { ReturnedProducts } from '@/features/returns/components/returns-list/returned-products';
+import { ReturnsRefundCheckbox } from '@/features/returns/components/returns-list/returns-refund-checkbox';
 import { Reveal } from '@/shared/components/reveal';
 import type { ImageUrlByItemId } from '@/features/returns/model/returns/product-images.types';
 import type {
+	RefundByReturnId,
 	ReturnCorrection,
 	ReturnRecord,
+	ReturnRefund,
 } from '@/features/returns/model/returns/returns.types';
 import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
@@ -24,6 +27,7 @@ type ReturnsDayTableProps = {
 	returns: ReturnRecord[];
 	listScope: ReturnsListScope;
 	imageUrlByItemIdPromise: Promise<ImageUrlByItemId>;
+	refundByReturnId: RefundByReturnId | null;
 };
 
 type CorrectionCellProps = { correction: ReturnCorrection | null };
@@ -41,10 +45,13 @@ const columnLabels = [
 	'Notatka',
 ];
 
+const refundColumnLabel = 'Płatność';
+
 export function ReturnsDayTable({
 	returns,
 	listScope,
 	imageUrlByItemIdPromise,
+	refundByReturnId,
 }: ReturnsDayTableProps) {
 	const {
 		wrapper,
@@ -61,6 +68,7 @@ export function ReturnsDayTable({
 		productsCell,
 		quantityCell,
 		correctionCell,
+		refundCell,
 		noteCell,
 		importMark,
 		empty,
@@ -87,6 +95,11 @@ export function ReturnsDayTable({
 								{label}
 							</th>
 						))}
+						{refundByReturnId && (
+							<th scope="col" className={`${headerCell} ${refundCell}`}>
+								{refundColumnLabel}
+							</th>
+						)}
 					</tr>
 				</thead>
 				<tbody>
@@ -148,6 +161,20 @@ export function ReturnsDayTable({
 								</span>
 							</td>
 							<td className={bodyCell}>{returnRecord.source}</td>
+							{refundByReturnId && (
+								<td className={`${bodyCell} ${refundCell}`}>
+									<span className={interactive}>
+										<ReturnsRefundCheckbox
+											returnId={returnRecord.id}
+											orderId={returnRecord.orderId}
+											isIssued={returnRecord.id in refundByReturnId}
+											title={formatRefundTitle(
+												refundByReturnId[returnRecord.id],
+											)}
+										/>
+									</span>
+								</td>
+							)}
 							<td
 								className={`${bodyCell} ${noteCell}`}
 								title={returnRecord.note || undefined}
@@ -196,6 +223,18 @@ function formatCorrectionTitle({ at, byName }: ReturnCorrection): string {
 	const title = `Korekta wystawiona ${formatWarsawDateTime(at)}`;
 
 	return byName ? `${title}, ${byName}` : title;
+}
+
+function formatRefundTitle(
+	refund: ReturnRefund | undefined,
+): string | undefined {
+	if (!refund) {
+		return undefined;
+	}
+
+	const title = `Płatność zwrócona ${formatWarsawDateTime(refund.at)}`;
+
+	return refund.byName ? `${title}, ${refund.byName}` : title;
 }
 
 function formatQuantities({ items }: ReturnRecord): string {
