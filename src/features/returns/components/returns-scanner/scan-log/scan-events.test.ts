@@ -3,11 +3,11 @@ import type {
 	RawRead,
 	TraceEntry,
 } from '@/features/returns/model/traces.types';
-import { KOZACKA_SHOP } from '@/features/returns/utils/fixtures.test-helper';
+import { KOZACKA_SHOP } from '@/features/returns/utils/matching/fixtures.test-helper';
 import {
 	parseNumberRead,
 	parsePhoneMask,
-} from '@/features/returns/utils/pattern-parser';
+} from '@/features/returns/utils/matching/pattern-parser';
 import { buildReadEvents, buildTraceStateEvents } from './scan-events';
 
 function makePackageRead(text: string): RawRead {

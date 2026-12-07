@@ -39,7 +39,7 @@ import type {
 	ReturnsListScope,
 	ReturnsSort,
 } from '@/features/returns/model/returns-list.types';
-import { getReturnKind } from '@/features/returns/utils/return-kind';
+import { getReturnKind } from '@/features/returns/utils/returns/return-kind';
 import { WARSAW_TIME_ZONE } from '@/shared/lib/warsaw-time';
 
 type ReturnChange = { update: UpdateReturn; userId: number; updatedAt: Date };

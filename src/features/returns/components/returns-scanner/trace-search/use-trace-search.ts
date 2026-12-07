@@ -11,7 +11,7 @@ import type {
 	RawRead,
 	TraceEntry,
 } from '@/features/returns/model/traces.types';
-import { createTraceCollector } from '@/features/returns/utils/trace-collector';
+import { createTraceCollector } from '@/features/returns/utils/traces/trace-collector';
 import { recordScanEvent } from '../scan-log/scan-event-recorder';
 import {
 	buildReadEvents,

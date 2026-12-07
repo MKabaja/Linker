@@ -6,7 +6,7 @@ import { ProductThumbnail } from '@/features/products/components/product-thumbna
 import { Skeleton } from '@/shared/components/skeleton';
 import type { ImageUrlByItemId } from '@/features/returns/model/product-images.types';
 import type { ReturnItem } from '@/features/returns/model/returns.types';
-import { selectReturnedItems } from '@/features/returns/utils/returned-items';
+import { selectReturnedItems } from '@/features/returns/utils/returns/returned-items';
 import { returnedProductsStyles } from './returned-products.styles';
 
 type ReturnedProductsProps = {

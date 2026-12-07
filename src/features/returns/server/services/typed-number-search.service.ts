@@ -9,7 +9,7 @@ import {
 	findActiveReturnOrderIds,
 	findExistingReturnsByOrderIds,
 } from '@/features/returns/server/repositories/returns.repository';
-import { findOrdersByPackageSuffix } from '@/features/returns/utils/package-suffix-search';
+import { findOrdersByPackageSuffix } from '@/features/returns/utils/matching/package-suffix-search';
 
 type TypedNumberSearch = TypedNumberRequest & { now: Date };
 

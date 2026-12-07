@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import type { ReturnNeighbors } from '@/features/returns/model/returns.types';
-import type { ReturnsListSearch } from '@/features/returns/utils/returns-list-query';
+import type { ReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 
 type ReturnNavigationKeysProps = ReturnNeighbors & {
 	listSearch: ReturnsListSearch;

@@ -1,9 +1,9 @@
 import { matchedByLabelByMatchedBy } from '@/features/returns/model/returns.constants';
-import { carrierLabelByCarrier } from '@/features/returns/utils/carrier';
+import { carrierLabelByCarrier } from '@/features/returns/utils/reading/carrier';
 import type {
 	PackageMatch,
 	ReturnMatch as ReturnMatchView,
-} from '@/features/returns/utils/return-match';
+} from '@/features/returns/utils/returns/return-match';
 import {
 	returnMatchBadgeVariants,
 	returnMatchStyles,

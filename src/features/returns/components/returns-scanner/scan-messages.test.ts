@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { TraceEntry } from '@/features/returns/model/traces.types';
-import { parseNumberRead } from '@/features/returns/utils/pattern-parser';
+import { parseNumberRead } from '@/features/returns/utils/matching/pattern-parser';
 import type { Phase } from './returns-scanner.types';
 import {
 	describeNotice,

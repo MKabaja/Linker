@@ -8,7 +8,7 @@ import {
 	type QueuedEvent,
 	selectExpiredLogFiles,
 	toLogFileName,
-} from '@/features/returns/utils/event-log-files';
+} from '@/features/returns/utils/logs/event-log-files';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 import {
 	EVENT_LOG_DIRECTORY,

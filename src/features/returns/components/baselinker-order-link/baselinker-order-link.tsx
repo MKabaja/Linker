@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { getBaseLinkerOrderUrl } from '@/features/returns/utils/baselinker-order-url';
+import { getBaseLinkerOrderUrl } from '@/features/returns/utils/returns/baselinker-order-url';
 import { baselinkerOrderLinkStyles } from './baselinker-order-link.styles';
 
 type BaseLinkerOrderLinkProps = { orderId: number };

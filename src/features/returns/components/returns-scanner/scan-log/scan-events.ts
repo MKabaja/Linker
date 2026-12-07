@@ -5,8 +5,8 @@ import type {
 	RawRead,
 	TraceEntry,
 } from '@/features/returns/model/traces.types';
-import { isShopTrace } from '@/features/returns/utils/shop-exclusions';
-import { toTracePatternLabel } from '@/features/returns/utils/trace-pattern-label';
+import { isShopTrace } from '@/features/returns/utils/reading/shop-exclusions';
+import { toTracePatternLabel } from '@/features/returns/utils/traces/trace-pattern-label';
 import { markReadAsNew } from './scan-event-buffer';
 
 const MAX_PATTERN_LENGTH = 80;
