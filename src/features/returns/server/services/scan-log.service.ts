@@ -1,16 +1,16 @@
 import 'server-only';
-import type { ScanLog } from '@/features/returns/model/scan-log.schemas';
-import type { ScanStats } from '@/features/returns/model/scan-log.types';
+import type { ScanLog } from '@/features/returns/model/logs/scan-log.schemas';
+import type { ScanStats } from '@/features/returns/model/logs/scan-log.types';
 import {
 	findRecentScanSummaries,
 	insertScanLog,
 } from '@/features/returns/server/repositories/scan-logs.repository';
-import { logReturnsEvent } from '@/features/returns/server/sources/event-log.source';
+import { logReturnsEvent } from '@/features/returns/server/sources/logs/event-log.source';
 import {
 	discardScanFrame,
 	saveScanFrame,
-} from '@/features/returns/server/sources/scan-frame.source';
-import { summarizeScans } from '@/features/returns/utils/scan-stats';
+} from '@/features/returns/server/sources/logs/scan-frame.source';
+import { summarizeScans } from '@/features/returns/utils/logs/scan-stats';
 
 const STATS_SCAN_LIMIT = 5000;
 

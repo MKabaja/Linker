@@ -7,7 +7,7 @@ import {
 	useRef,
 	useState,
 } from 'react';
-import type { Point } from '@/features/returns/utils/scanner-geometry';
+import type { Point } from '@/features/returns/utils/scanner/scanner-geometry';
 import { type CameraView, selectCamera } from './camera-selection';
 import {
 	applyZoom,

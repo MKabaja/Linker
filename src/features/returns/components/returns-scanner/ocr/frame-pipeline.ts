@@ -1,5 +1,5 @@
-import type { Rect } from '@/features/returns/model/traces.types';
-import type { FrameCrop } from '@/features/returns/utils/scanner-geometry';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
+import type { FrameCrop } from '@/features/returns/utils/scanner/scanner-geometry';
 import { createWorkerClient } from '@/shared/lib/worker-client';
 import type { GateResult } from './frame-gate';
 
@@ -38,8 +38,8 @@ type VideoSize = { videoWidth: number; videoHeight: number };
 type EncodeAreaInput = { area: Rect; scale: number };
 
 /**
- * Obróbka klatek poza głównym wątkiem (`frame.worker.ts`): bramka ostrości i ruchu oraz kodowanie JPEG.
- * Strona robi tylko asynchroniczny `createImageBitmap` już zmniejszony do docelowego rozmiaru.
+ * Strona robi tylko asynchroniczny `createImageBitmap` już zmniejszony do docelowego rozmiaru;
+ * resztę (bramka ostrości i ruchu, JPEG) liczy worker.
  */
 function createFramePipeline(): FramePipeline {
 	const client = createWorkerClient(

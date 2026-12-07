@@ -1,5 +1,5 @@
-import { returnKindLabelByKind } from '@/features/returns/model/returns.constants';
-import type { ReturnKind } from '@/features/returns/model/returns.types';
+import { returnKindLabelByKind } from '@/features/returns/model/returns/returns.constants';
+import type { ReturnKind } from '@/features/returns/model/returns/returns.types';
 import {
 	returnKindChipVariants,
 	returnKindDotVariants,

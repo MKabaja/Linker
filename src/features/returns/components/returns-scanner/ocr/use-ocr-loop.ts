@@ -1,32 +1,29 @@
 'use client';
 
-import {
-	type RefObject,
-	useEffect,
-	useEffectEvent,
-	useRef,
-	useState,
-} from 'react';
+import { type RefObject, useEffect, useEffectEvent, useRef } from 'react';
 import type { TapTarget } from '../camera/use-tap-target';
-import { ocrResponseSchema } from '@/features/returns/model/ocr.schemas';
-import type { OcrResponse } from '@/features/returns/model/ocr.types';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
-import type { RawRead, Rect } from '@/features/returns/model/traces.types';
-import { readsFromOcr } from '@/features/returns/utils/read-classifier';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import { ocrResponseSchema } from '@/features/returns/model/scanning/ocr.schemas';
+import type { OcrResponse } from '@/features/returns/model/scanning/ocr.types';
+import type {
+	RawRead,
+	Rect,
+} from '@/features/returns/model/scanning/traces.types';
+import { readsFromOcr } from '@/features/returns/utils/reading/read-classifier';
 import {
 	type OcrPlan,
 	pickOcrPlan,
 	pickTargetFrame,
 	shouldSendFrame,
 	type TargetFrame,
-} from '@/features/returns/utils/scan-plan';
+} from '@/features/returns/utils/scanner/scan-plan';
 import {
 	type FrameCrop,
 	frameRectToVideo,
 	isSquareLike,
 	regionAroundPoint,
 	stripRegionBelowDataMatrix,
-} from '@/features/returns/utils/scanner-geometry';
+} from '@/features/returns/utils/scanner/scanner-geometry';
 import type { ScanDiagnostics } from '../scan-log/scan-diagnostics';
 import {
 	type CapturedFrame,
@@ -84,7 +81,6 @@ type UseOcrLoopOptions = {
 type UseOcrLoopResult = {
 	noteReturnLabel: (bbox: Rect | undefined) => void;
 	aimAt: (target: TapTarget) => void;
-	hasReturnLabel: boolean;
 };
 
 /**
@@ -102,7 +98,6 @@ function useOcrLoop({
 	onReads,
 	onUnauthorized,
 }: UseOcrLoopOptions): UseOcrLoopResult {
-	const [hasReturnLabel, setHasReturnLabel] = useState(false);
 	const pipelineRef = useRef<FramePipeline | null>(null);
 	const runtimeRef = useRef<ScheduleRuntime>(createRuntime(0));
 	const handleReads = useEffectEvent(onReads);
@@ -247,7 +242,6 @@ function useOcrLoop({
 	}, [isEnabled, isPaused, videoRef, scanSession, diagnostics]);
 
 	function noteReturnLabel(bbox: Rect | undefined) {
-		setHasReturnLabel(true);
 		if (bbox && isSquareLike(bbox)) {
 			runtimeRef.current.returnLabel = { bbox, seenAtMs: Date.now() };
 		}
@@ -257,7 +251,7 @@ function useOcrLoop({
 		runtimeRef.current.target = target;
 	}
 
-	return { noteReturnLabel, aimAt, hasReturnLabel };
+	return { noteReturnLabel, aimAt };
 }
 
 type SendFrameInput = {

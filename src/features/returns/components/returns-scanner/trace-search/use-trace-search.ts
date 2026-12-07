@@ -1,17 +1,17 @@
 'use client';
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { searchResponseSchema } from '@/features/returns/model/order-search.schemas';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import { searchResponseSchema } from '@/features/returns/model/scanning/order-search.schemas';
 import type {
 	SearchCandidate,
 	SearchResponse,
-} from '@/features/returns/model/order-search.types';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/scanning/order-search.types';
 import type {
 	RawRead,
 	TraceEntry,
-} from '@/features/returns/model/traces.types';
-import { createTraceCollector } from '@/features/returns/utils/trace-collector';
+} from '@/features/returns/model/scanning/traces.types';
+import { createTraceCollector } from '@/features/returns/utils/traces/trace-collector';
 import { recordScanEvent } from '../scan-log/scan-event-recorder';
 import {
 	buildReadEvents,

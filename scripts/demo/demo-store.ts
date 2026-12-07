@@ -1,4 +1,4 @@
-import { shopMatchingConfigByProfile } from '@/features/returns/model/shop-profiles.constants';
+import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
 import type {
 	BaseLinkerJournalLog,
 	BaseLinkerOrder,
@@ -10,7 +10,7 @@ import type {
 	BaseLinkerProductImages,
 	BaseLinkerShipment,
 	BaseLinkerStatusEvent,
-} from '@/features/returns/server/sources/baselinker.schemas';
+} from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 import {
 	createExternalOrderId,
 	type PackageFactory,

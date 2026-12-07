@@ -1,4 +1,4 @@
-import type { CreateReturnResult } from '@/features/returns/model/returns.types';
+import type { CreateReturnResult } from '@/features/returns/model/returns/returns.types';
 
 type Phase =
 	| { kind: 'scanning' }

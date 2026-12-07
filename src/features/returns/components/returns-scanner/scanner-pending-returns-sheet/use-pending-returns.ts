@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { listPendingReturnsAction } from '@/features/returns/actions';
-import type { PendingReturnView } from '@/features/returns/model/typed-number.types';
+import type { PendingReturnView } from '@/features/returns/model/scanning/typed-number.types';
 
 type PendingReturnsState =
 	| { status: 'loading' }

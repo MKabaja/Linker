@@ -1,8 +1,8 @@
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
+import type { SearchCandidate } from '@/features/returns/model/scanning/order-search.types';
 import type {
 	PendingReturnView,
 	TypedNumberCandidate,
-} from '@/features/returns/model/typed-number.types';
+} from '@/features/returns/model/scanning/typed-number.types';
 import type { TypedSearch } from '../manual-entry/manual-entry-steps';
 import type { Panel } from '../returns-scanner.types';
 import { ScannerCandidatesSheet } from '../scanner-candidates-sheet/scanner-candidates-sheet';

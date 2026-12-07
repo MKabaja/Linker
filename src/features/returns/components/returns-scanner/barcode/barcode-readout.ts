@@ -1,12 +1,15 @@
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
-import type { RawRead, Rect } from '@/features/returns/model/traces.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import type {
+	RawRead,
+	Rect,
+} from '@/features/returns/model/scanning/traces.types';
+import { normalizeCode } from '@/features/returns/utils/normalize-text';
 import {
 	type Carrier,
 	detectCarrier,
 	isInpostReturnNumber,
-} from '@/features/returns/utils/carrier';
-import { normalizeCode } from '@/features/returns/utils/normalize-text';
-import { readFromBarcode } from '@/features/returns/utils/read-classifier';
+} from '@/features/returns/utils/reading/carrier';
+import { readFromBarcode } from '@/features/returns/utils/reading/read-classifier';
 import type { DetectedCode } from './barcode-reader';
 
 type BarcodeReadout = {

@@ -1,11 +1,11 @@
-import type { SearchResponse } from '@/features/returns/model/order-search.types';
-import type { RawRead } from '@/features/returns/model/traces.types';
+import type { SearchResponse } from '@/features/returns/model/scanning/order-search.types';
+import type { RawRead } from '@/features/returns/model/scanning/traces.types';
 import type {
 	TypedNumberCandidate,
 	TypedNumberSearchResult,
-} from '@/features/returns/model/typed-number.types';
+} from '@/features/returns/model/scanning/typed-number.types';
+import { MIN_SUFFIX_LENGTH } from '@/features/returns/utils/matching/package-suffix-search';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
-import { MIN_SUFFIX_LENGTH } from '@/features/returns/utils/package-suffix-search';
 
 const SEARCH_FAILED_MESSAGE = 'Nie udało się wyszukać. Spróbuj ponownie.';
 

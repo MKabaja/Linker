@@ -11,9 +11,9 @@ import { useManualEntry } from './manual-entry/use-manual-entry';
 import { useOcrLoop } from './ocr/use-ocr-loop';
 import { useScanSession } from './scan-session/use-scan-session';
 import { useTraceSearch } from './trace-search/use-trace-search';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
-import { decideCameraStart } from '@/features/returns/utils/camera-start';
-import type { Carrier } from '@/features/returns/utils/carrier';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import type { Carrier } from '@/features/returns/utils/reading/carrier';
+import { decideCameraStart } from '@/features/returns/utils/scanner/camera-start';
 import type { DetectedCode } from './barcode/barcode-reader';
 import { toBarcodeReadout } from './barcode/barcode-readout';
 import { returnsScannerStyles } from './returns-scanner.styles';
@@ -32,8 +32,7 @@ import { ScannerTraceList } from './scanner-trace-list/scanner-trace-list';
 type ReturnsScannerProps = { shop: ShopMatchingConfig };
 
 /**
- * Ekran skanera zwrotów: podgląd aparatu na cały ekran, odczyt kodów i OCR, szukanie zamówienia
- * i zapis zwrotu. W całym przepływie nie ma pełnego przeładowania strony, tylko `router.push`.
+ * W całym przepływie nie ma pełnego przeładowania strony, tylko `router.push`.
  */
 export function ReturnsScanner({ shop }: ReturnsScannerProps) {
 	const videoRef = useRef<HTMLVideoElement>(null);

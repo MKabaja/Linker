@@ -85,7 +85,11 @@
   },
   "overrides": [
     {
-      "includes": ["src/**/components/*/index.ts", "src/shared/lib/utils.ts"],
+      "includes": [
+        "src/**/components/*/index.ts",
+        "src/**/components/*/*/index.ts",
+        "src/shared/lib/utils.ts"
+      ],
       "linter": {
         "rules": {
           "performance": {

@@ -1,23 +1,23 @@
 import { notFound } from 'next/navigation';
 import { type ReactNode, Suspense } from 'react';
-import { DeletedReturnBanner } from '@/features/returns/components/deleted-return-banner';
-import { DuplicateReturnAlert } from '@/features/returns/components/duplicate-return-alert';
-import { ReturnCorrection } from '@/features/returns/components/return-correction';
-import { ReturnCustomer } from '@/features/returns/components/return-customer';
+import { DeletedReturnBanner } from '@/features/returns/components/return-details/deleted-return-banner';
+import { DuplicateReturnAlert } from '@/features/returns/components/return-details/duplicate-return-alert';
+import { ReturnCorrection } from '@/features/returns/components/return-details/return-correction';
+import { ReturnCustomer } from '@/features/returns/components/return-details/return-customer';
 import {
 	ReturnDeleteButton,
 	ReturnEditor,
 	ReturnNoteForm,
-} from '@/features/returns/components/return-editor';
-import { ReturnHeader } from '@/features/returns/components/return-header';
-import { ReturnHistory } from '@/features/returns/components/return-history';
-import { ReturnInfoSection } from '@/features/returns/components/return-info-section';
-import { ReturnMatch } from '@/features/returns/components/return-match';
-import { ReturnNavigation } from '@/features/returns/components/return-navigation';
-import { ReturnPackages } from '@/features/returns/components/return-packages';
-import { ReturnShipping } from '@/features/returns/components/return-shipping';
-import { ReturnWapro } from '@/features/returns/components/return-wapro';
-import { ScanNextLink } from '@/features/returns/components/scan-next-link';
+} from '@/features/returns/components/return-details/return-editor';
+import { ReturnHeader } from '@/features/returns/components/return-details/return-header';
+import { ReturnHistory } from '@/features/returns/components/return-details/return-history';
+import { ReturnInfoSection } from '@/features/returns/components/return-details/return-info-section';
+import { ReturnMatch } from '@/features/returns/components/return-details/return-match';
+import { ReturnNavigation } from '@/features/returns/components/return-details/return-navigation';
+import { ReturnPackages } from '@/features/returns/components/return-details/return-packages';
+import { ReturnShipping } from '@/features/returns/components/return-details/return-shipping';
+import { ReturnWapro } from '@/features/returns/components/return-details/return-wapro';
+import { ScanNextLink } from '@/features/returns/components/return-details/scan-next-link';
 import { KeepScreenAwake } from '@/shared/components/keep-screen-awake';
 import { PageContent } from '@/shared/components/page-content';
 import { Reveal } from '@/shared/components/reveal';
@@ -26,21 +26,21 @@ import { requireUser } from '@/features/auth/server/services/current-user.servic
 import type {
 	OrderDetailsResult,
 	ReturnCorrection as ReturnCorrectionRecord,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import {
 	returnPageParamsSchema,
 	returnPageSearchParamsSchema,
-} from '@/features/returns/model/returns-page.schemas';
-import { getOrderDetails } from '@/features/returns/server/services/order-details.service';
-import { getOrderLiveDetails } from '@/features/returns/server/services/order-live-details.service';
-import { getReturnItemImageUrls } from '@/features/returns/server/services/return-item-images.service';
+} from '@/features/returns/model/returns/returns-page.schemas';
+import { getOrderDetails } from '@/features/returns/server/services/orders/order-details.service';
+import { getOrderLiveDetails } from '@/features/returns/server/services/orders/order-live-details.service';
+import { getReturnItemImageUrls } from '@/features/returns/server/services/returns/return-item-images.service';
 import {
 	getReturn,
 	getReturnNeighbors,
-} from '@/features/returns/server/services/returns.service';
-import { carrierLabelByCarrier } from '@/features/returns/utils/carrier';
-import { describeReturnMatch } from '@/features/returns/utils/return-match';
-import { toReturnsListSearch } from '@/features/returns/utils/returns-list-query';
+} from '@/features/returns/server/services/returns/returns.service';
+import { carrierLabelByCarrier } from '@/features/returns/utils/reading/carrier';
+import { describeReturnMatch } from '@/features/returns/utils/returns/return-match';
+import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import { returnPageStyles } from './return-page.styles';
 

@@ -6,7 +6,7 @@ Plik na dysku do debugowania skanera i analizy dopasowania (co znaleziono, po cz
 
 - Plik dzienny `logs/returns/RRRR-MM-DD.jsonl` (doba w strefie Europe/Warsaw), jedna linia JSON na zdarzenie. Katalog jest w `.gitignore`.
 - Wspólne pola: `v` (wersja formatu, teraz `1`; rośnie przy zmianie niezgodnej wstecz), `at` (ISO, zegar serwera), `type`, `appVersion` (krótki hash gita albo `null`), opcjonalnie `scanId`, `userId`, `userName`. Zdarzenia z przeglądarki mają też `clientAt` (zegar telefonu).
-- Typy i schemat Zod: `src/features/returns/model/event-log.types.ts`, `event-log.schemas.ts`.
+- Typy i schemat Zod: `src/features/returns/model/logs/event-log.types.ts`, `event-log.schemas.ts`.
 - Retencja: przy pierwszym zapisie danego dnia usuwane są pliki starsze niż 30 dni.
 
 ## Typy zdarzeń
@@ -24,6 +24,6 @@ Plik na dysku do debugowania skanera i analizy dopasowania (co znaleziono, po cz
 
 ## Zasady działania
 
-- Serwer dopisuje zdarzenie do kolejki w pamięci (`logReturnsEvent`) i zapisuje porcjami w tle co 0,5 s; żądanie nigdy nie czeka na dysk. Błąd zapisu jest liczony (`getEventLogHealth`), a pierwszy trafia do `console.warn`. Kolejka ma limit 5000 zdarzeń. Przy zatrzymaniu procesu ostatnie ok. 0,5 s zdarzeń może przepaść.
+- Serwer dopisuje zdarzenie do kolejki w pamięci (`logReturnsEvent`) i zapisuje porcjami w tle co 0,5 s; żądanie nigdy nie czeka na dysk. Pierwszy błąd zapisu trafia do `console.warn`, kolejne są pomijane. Kolejka ma limit 5000 zdarzeń. Przy zatrzymaniu procesu ostatnie ok. 0,5 s zdarzeń może przepaść.
 - Skaner zbiera zdarzenia w buforze (maks. 500) i nic nie wysyła w trakcie skanu. Wysyłka na `POST /api/returns/events`: po zakończeniu skanu, po 5 s bezczynności (`requestIdleCallback`) oraz przy `pagehide` i ukryciu karty (`sendBeacon`).
 - Prywatność: dziennik nie zawiera haseł, tokenów ani ciasteczek i nie jest wysyłany poza serwer.

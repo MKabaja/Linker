@@ -1,10 +1,10 @@
 import { ChevronDown, TriangleAlert } from 'lucide-react';
 import type { CandidateProductsState } from './use-candidate-products';
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
+import type { SearchCandidate } from '@/features/returns/model/scanning/order-search.types';
 import type {
 	ConfidenceLevel,
 	MatchConfidence,
-} from '@/features/returns/utils/match-confidence';
+} from '@/features/returns/utils/matching/match-confidence';
 import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';
 import { scannerSheetStyles } from '../scanner-sheet.styles';
 import { ScannerCandidateProducts } from './scanner-candidates-sheet.candidate-products';
@@ -32,8 +32,7 @@ type ScannerCandidateCardProps = {
 };
 
 /**
- * Karta kandydata: numer zamówienia, szansa w procentach, ostrzeżenie przy słabym dopasowaniu,
- * powody i rozwijana lista produktów. Wybór zapisuje zwrot dopiero po „Wybierz”.
+ * Wybór zapisuje zwrot dopiero po „Wybierz”.
  */
 export function ScannerCandidateCard({
 	candidate,

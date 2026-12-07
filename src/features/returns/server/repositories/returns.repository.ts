@@ -18,11 +18,10 @@ import { returnEvents } from '@/database/schema/return-events.schema';
 import { returnItems } from '@/database/schema/return-items.schema';
 import { returns } from '@/database/schema/returns.schema';
 import { users } from '@/database/schema/users.schema';
-import type { NewReturn } from '@/features/returns/model/new-return.types';
-import type { ExistingReturn } from '@/features/returns/model/order-search.types';
-import { IMPORTED_RECEIVER_NAME } from '@/features/returns/model/return-origin.constants';
-import type { UpdateReturn } from '@/features/returns/model/returns.schemas';
-import { returnSnapshotSchema } from '@/features/returns/model/returns.schemas';
+import type { NewReturn } from '@/features/returns/model/returns/new-return.types';
+import { IMPORTED_RECEIVER_NAME } from '@/features/returns/model/returns/return-origin.constants';
+import type { UpdateReturn } from '@/features/returns/model/returns/returns.schemas';
+import { returnSnapshotSchema } from '@/features/returns/model/returns/returns.schemas';
 import type {
 	ReturnCorrection,
 	ReturnEvent,
@@ -33,13 +32,14 @@ import type {
 	ReturnRecord,
 	ReturnSnapshot,
 	SetReturnCorrectionResult,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import type {
 	ReturnsCorrectionFilter,
 	ReturnsListScope,
 	ReturnsSort,
-} from '@/features/returns/model/returns-list.types';
-import { getReturnKind } from '@/features/returns/utils/return-kind';
+} from '@/features/returns/model/returns/returns-list.types';
+import type { ExistingReturn } from '@/features/returns/model/scanning/order-search.types';
+import { getReturnKind } from '@/features/returns/utils/returns/return-kind';
 import { WARSAW_TIME_ZONE } from '@/shared/lib/warsaw-time';
 
 type ReturnChange = { update: UpdateReturn; userId: number; updatedAt: Date };

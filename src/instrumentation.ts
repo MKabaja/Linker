@@ -7,7 +7,7 @@ export async function register() {
 	}
 
 	const { startOrderIndexScheduler } = await import(
-		'@/features/returns/server/services/order-index-scheduler.service'
+		'@/features/returns/server/services/order-index/order-index-scheduler.service'
 	);
 	startOrderIndexScheduler();
 }
