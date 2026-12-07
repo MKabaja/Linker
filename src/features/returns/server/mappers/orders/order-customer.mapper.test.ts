@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapBaseLinkerOrderCustomer } from '@/features/returns/server/mappers/baselinker/order-customer.mapper';
+import { mapBaseLinkerOrderCustomer } from '@/features/returns/server/mappers/orders/order-customer.mapper';
 import type { BaseLinkerOrderCustomer } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 
 function buildCustomer(

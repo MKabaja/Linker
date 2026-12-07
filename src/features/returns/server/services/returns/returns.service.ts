@@ -21,7 +21,7 @@ import type {
 	ReturnsCorrectionFilter,
 	ReturnsListScope,
 } from '@/features/returns/model/returns-list.types';
-import { toDuplicateReturnWarning } from '@/features/returns/server/mappers/views/duplicate-return.mapper';
+import { toDuplicateReturnWarning } from '@/features/returns/server/mappers/returns/duplicate-return.mapper';
 import {
 	findReturnById,
 	findReturnByOrderId,

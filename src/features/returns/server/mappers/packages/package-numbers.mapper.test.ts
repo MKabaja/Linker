@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectPackageNumbersByOrderId } from '@/features/returns/server/mappers/package-numbers.mapper';
+import { collectPackageNumbersByOrderId } from '@/features/returns/server/mappers/packages/package-numbers.mapper';
 
 describe('collectPackageNumbersByOrderId', () => {
 	it('łączy numery paczek ze zwrotami bez duplikatów i pustych wartości', () => {
