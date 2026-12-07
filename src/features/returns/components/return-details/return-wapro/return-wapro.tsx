@@ -1,5 +1,5 @@
 import { CopyableOrderValue } from '@/features/returns/components/copyable-order-value';
-import { ReturnInfoField } from '@/features/returns/components/return-info-section';
+import { ReturnInfoField } from '@/features/returns/components/return-details/return-info-section';
 import { returnWaproStyles } from './return-wapro.styles';
 
 type ReturnWaproProps = { wmsCode: string; waproOrderNumber: string };

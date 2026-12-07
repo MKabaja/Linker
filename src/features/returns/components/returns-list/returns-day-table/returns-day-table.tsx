@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BaseLinkerOrderLink } from '@/features/returns/components/baselinker-order-link';
 import { CopyableOrderValue } from '@/features/returns/components/copyable-order-value';
 import { ReturnKindChip } from '@/features/returns/components/return-kind-chip';
-import { ReturnedProducts } from '@/features/returns/components/returned-products';
+import { ReturnedProducts } from '@/features/returns/components/returns-list/returned-products';
 import { Reveal } from '@/shared/components/reveal';
 import type { ImageUrlByItemId } from '@/features/returns/model/returns/product-images.types';
 import type {

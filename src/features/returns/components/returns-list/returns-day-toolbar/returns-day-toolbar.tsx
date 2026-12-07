@@ -1,9 +1,9 @@
 import { ChartColumn, Download, ScanLine } from 'lucide-react';
 import Link from 'next/link';
-import { CopyOrderIdsButton } from '@/features/returns/components/copy-order-ids-button';
-import { ReturnsCorrectionFilterNav } from '@/features/returns/components/returns-correction-filter';
-import { ReturnsDatePicker } from '@/features/returns/components/returns-date-picker';
-import { ReturnsSortSelect } from '@/features/returns/components/returns-sort-select';
+import { CopyOrderIdsButton } from '@/features/returns/components/returns-list/copy-order-ids-button';
+import { ReturnsCorrectionFilterNav } from '@/features/returns/components/returns-list/returns-correction-filter';
+import { ReturnsDatePicker } from '@/features/returns/components/returns-list/returns-date-picker';
+import { ReturnsSortSelect } from '@/features/returns/components/returns-list/returns-sort-select';
 import { buttonVariants } from '@/shared/components/button';
 import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 import { returnsDayToolbarStyles } from './returns-day-toolbar.styles';
