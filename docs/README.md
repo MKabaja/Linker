@@ -10,6 +10,8 @@ Dokumenty wewnętrzne: zawierają informacje o infrastrukturze firmy, nie publik
 | `kontekstProjektu.md` | Fakty o procesie, Primaverze, BaseLinkerze i WAPRO z rozpoznania |
 | `planProjektu.md` | Plan faz projektu (produkty, zamówienia, listy zakupowe) |
 | `planZwrotow.md` | Plan brancha `feat/returns`: moduł zwrotów |
+| `zwroty.md` | Moduł zwrotów: indeks zamówień, tropy, punktacja, skaner, OCR, reguły z błędów |
+| `dziennik-zdarzen.md` | Dziennik zdarzeń zwrotów na dysku: format, typy zdarzeń, przełączniki |
 | `decyzje.md` | Rejestr decyzji i świadomych pominięć |
 | `design.md` | Wygląd UI: tokeny, typografia, komponenty, login (zrzuty wzoru w `referencje/wyglad/`) |
 | `PR_TEMPLATE.md` | Szablon opisu pull requesta |
