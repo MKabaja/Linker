@@ -1,15 +1,6 @@
 # Linker — wygląd
 
-Źródło prawdy dla wyglądu UI. Inspiracja: zrzuty innej aplikacji w `docs/referencje/wyglad/`. Bierzemy klimat, kolory, proporcje i detale, **nie** treść, nazwy ani ikony tamtej aplikacji.
-
-| Zrzut | Na co patrzeć |
-|---|---|
-| `01-rama-aplikacji.png` | Rama aplikacji, sidebar + panel, kafelki statystyk w pasku, tabela, plakietki statusu |
-| `02-poswiata-rog.png`, `03-poswiata-gora.png` | Neonowa poświata na krawędzi ramy, idzie za kursorem |
-| `04-karta-dwudzielna.png` | Karta z dwiema kolumnami (login), numerowana lista `01/02/03` w mono, pomarańczowy przycisk główny |
-| `05-kolumny-i-gradient.png` | Etykiety sekcji, wiersze z ikoną, gradient niebieski → pomarańczowy, przełącznik segmentowy |
-| `06-pole-z-przyciskiem.png` | Pole tekstowe z doklejonym przyciskiem |
-| `07-sidebar.png` | Sidebar: grupy, aktywny link, licznik, stopka z użytkownikiem |
+Źródło prawdy dla wyglądu UI. Inspiracja: inna aplikacja. Bierzemy klimat, kolory, proporcje i detale, **nie** treść, nazwy ani ikony tamtej aplikacji.
 
 ## 1. Charakter
 
@@ -104,7 +95,7 @@ tło app (#08090b)
 
 ## 6. Neonowa poświata
 
-Rama ma na krawędzi jasną, niebieską linię, która jest najjaśniejsza najbliżej kursora i zanika wzdłuż krawędzi (`02`, `03`).
+Rama ma na krawędzi jasną, niebieską linię, która jest najjaśniejsza najbliżej kursora i zanika wzdłuż krawędzi.
 
 - Komponent `GlowFrame` w `src/shared/components/glow-frame/` (klient). Owija ramę w layoucie aplikacji i kartę logowania.
 - Pozycja kursora w zmiennych CSS `--glow-x`, `--glow-y` (px względem ramy), ustawiana w `pointermove` na `window`, raz na klatkę (`requestAnimationFrame`). Bez stanu Reacta, bez re-renderów. `useEffect` z cleanup (listener + `cancelAnimationFrame`).
@@ -116,7 +107,7 @@ Rama ma na krawędzi jasną, niebieską linię, która jest najjaśniejsza najbl
 
 ## 7. Komponenty
 
-**Sidebar** (`07`, `src/features/app-sidebar/`, `src/shared/components/sidebar/`)
+**Sidebar** (`src/features/app-sidebar/`, `src/shared/components/sidebar/`)
 - Nagłówek: logo jako kwadrat 24 px (`rounded-md bg-active`, litera „L” w `text-main`) + „Linker” `font-semibold`.
 - Linki: `h-9 rounded-control px-2.5 text-sm text-off`, ikona `size-4 text-dim`. Hover `bg-hover text-main`. Aktywny `bg-active text-main`, ikona `text-main`.
 - Grupy z etykietą (`text-sm text-dim`, `mt-4 mb-1 px-2.5`): **Sprzedaż** (Zamówienia, Zwroty), **Magazyn** (Produkty z Primavery). „Lista zakupów” wraca do nawigacji, gdy moduł będzie gotowy.
@@ -130,23 +121,23 @@ Rama ma na krawędzi jasną, niebieską linię, która jest najjaśniejsza najbl
 - `outline`, `ghost`, `destructive`, `link` zostają, z nowymi promieniami. `link` w kolorze `brand`.
 - Skrót klawiszowy w przycisku: `kbd` `rounded bg-white/10 px-1 font-mono text-[0.6875rem] text-off`.
 
-**Pola** (`input.styles.ts`) — `h-9 rounded-control border-line-strong bg-field`, fokus: `border-brand ring-3 ring-brand/20`. Pole z doklejonym przyciskiem (`06`): wspólna ramka, przycisk wewnątrz po prawej `bg-active`, ten sam promień.
+**Pola** (`input.styles.ts`) — `h-9 rounded-control border-line-strong bg-field`, fokus: `border-brand ring-3 ring-brand/20`. Pole z doklejonym przyciskiem: wspólna ramka, przycisk wewnątrz po prawej `bg-active`, ten sam promień.
 
 **Kafelki statystyk** (`stat-tile`, `returns-day-summary`, `scan-stats-view`) — zamiast osobnych kart jeden pasek: `grid` w karcie, komórki rozdzielone `divide-x divide-line`, `p-6`. Etykieta `text-sm text-dim` (bez uppercase), wartość `text-3xl font-semibold`, podpis `text-sm text-dim`. Wartość ostrzegawcza w `text-brand-orange`.
 
 **Tabele** (`products-table`, `returns-day-table`, `scan-stats-view`)
-- Karta `rounded-card` z `overflow-hidden` (albo tabela wprost w panelu bez karty, jak w `01`).
+- Karta `rounded-card` z `overflow-hidden` (albo tabela wprost w panelu bez karty).
 - Nagłówek: `text-sm font-normal text-dim`, bez uppercase, `py-3`.
 - Wiersze: `border-t border-line`, `py-3.5`, hover `bg-hover`. Kolumna główna `text-main font-medium`, reszta `text-off`, liczby do prawej z `tabular-nums`.
 - Wartość z dopiskiem (jak „Nov 12 likely”): wartość `text-brand`, dopisek `text-sm text-dim` albo `text-brand-orange` przy ryzyku.
 
 **Plakietki** (`return-kind-chip`, `importMark`) — `inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium` + kropka `size-1.5 rounded-full`. Warianty jako tło 15% + tekst w kolorze: neutralny (`bg-white/5 text-off`, kropka `dim`), `info` (brand), `success`, `warning`, `danger`, `accent` (brand-orange). Bez ramek.
 
-**Przełącznik segmentowy** (`05`, jeśli pojawi się filtr) — kontener `rounded-control border-line-strong bg-field p-0.5`, segment `rounded-md px-3 h-8 text-sm text-dim`, aktywny `bg-active text-main`.
+**Przełącznik segmentowy** (jeśli pojawi się filtr) — kontener `rounded-control border-line-strong bg-field p-0.5`, segment `rounded-md px-3 h-8 text-sm text-dim`, aktywny `bg-active text-main`.
 
 **Alerty** (`duplicate-return-alert`, `deleted-return-banner`) — zostają mocne (to ważne komunikaty na magazynie), ale: `rounded-card`, ramka 1 px w kolorze 40%, tło 10%, tytuł w kolorze.
 
-**Karty i listy** (`return-header`, `return-packages`, `return-history`, `return-editor`) — `card` (`rounded-card border-line bg-card`), wiersze z `border-t border-line`, etykiety przez `section-label`. Wiersz z ikoną jak w `05`: ikona `size-4 text-dim`, tekst `text-main`, dopisek pod spodem `text-sm text-brand-orange` lub `text-dim`.
+**Karty i listy** (`return-header`, `return-packages`, `return-history`, `return-editor`) — `card` (`rounded-card border-line bg-card`), wiersze z `border-t border-line`, etykiety przez `section-label`. Wiersz z ikoną: ikona `size-4 text-dim`, tekst `text-main`, dopisek pod spodem `text-sm text-brand-orange` lub `text-dim`.
 
 **Szczegóły zwrotu** (`/returns/[returnId]`) — kolejno: nawigacja „Poprzedni / Następny” (chronologicznie, bez usuniętych; na końcu przycisk nieaktywny, na desktopie dodatkowo klawisze ← →), nagłówek, „Skanuj następną” (tylko `pointer-fine:hidden`, czyli na urządzeniach dotykowych), karty **WAPRO** (WMS w `font-mono`, ZO; kliknięcie kopiuje), przesyłki, **Klient** i **Wysyłka** (dane na żywo z BaseLinkera, pamiętane 10 minut; ładują się w `Suspense`, a przy braku tokenu lub błędzie karta pokazuje komunikat), edytor, historia. Karty informacyjne to `ReturnInfoSection` (etykieta `section-label` + `card p-4` z siatką `dl`). Lista zwrotów ma kolumny WMS i ZO z tym samym kopiowaniem.
 
@@ -154,7 +145,7 @@ Rama ma na krawędzi jasną, niebieską linię, która jest najjaśniejsza najbl
 
 ## 8. Ekran logowania (`src/app/login/page.tsx`, `src/features/auth/components/login-form/`)
 
-Wzór: karta dwudzielna z `04`.
+Karta dwudzielna.
 
 ```
 md+                                              telefon
@@ -169,7 +160,7 @@ md+                                              telefon
 ```
 
 - Strona: `min-h-svh grid place-items-center p-4`, tło `app`.
-- Desktop: `grid md:grid-cols-[1.1fr_1fr]`, lewa kolumna `p-10` z delikatnym gradientem indygo u góry, prawa `p-10 border-l border-line` z delikatnym ciepłym gradientem (jak prawa część `04`).
+- Desktop: `grid md:grid-cols-[1.1fr_1fr]`, lewa kolumna `p-10` z delikatnym gradientem indygo u góry, prawa `p-10 border-l border-line` z delikatnym ciepłym gradientem.
 - Lewa kolumna: logo i dekoracyjna ilustracja SVG (`login-illustration.tsx`, `aria-hidden`, kolory z tokenów). Bez opisu modułów, dopóki nie są gotowe.
 - Formularz: etykiety `text-sm text-dim`, pola z §7, przycisk wariantu `accent` na całą szerokość, błąd `text-sm text-danger` z `role="alert"` (jak teraz).
 - Telefon: jedna kolumna, z lewej części zostaje samo logo, ilustracja ukryta. Bez poświaty, karta `rounded-card`.
@@ -181,17 +172,3 @@ md+                                              telefon
 - Kolor nie jest jedynym nośnikiem informacji: plakietki mają tekst, kropka to dodatek.
 - `text-faint` tylko dla dekoracji. Tekst czytany min. `text-dim`.
 - Animacje i poświata respektują `prefers-reduced-motion`.
-
-## 10. Zlecenie dla agenta implementującego
-
-Przeczytaj ten plik, obejrzyj zrzuty z `docs/referencje/wyglad/`, potem `AGENTS.md` i `docs/ARCHITECTURE.md`. Kolejność, każdy krok osobno weryfikowalny (`npm run lint:fix`, `npm run typecheck`):
-
-1. Tokeny: `theme.css` (kolory, promienie, nowe tokeny), `shadcn.css` (`--radius`), utility `section-label` w `helpers.css`.
-2. Prymitywy w `src/shared/components/`: `button` (wariant `accent`, `default` neutralny), `input`, `tooltip`, `toaster`, `sheet`, `stat-tile`, `sidebar` (promienie, kolory linków).
-3. Nowe: `glow-frame`, `page-header`.
-4. Layout aplikacji `src/app/(app)/layout.tsx` + `features/app-sidebar` (rama, panel, grupy, logo, stopka).
-5. Strony: `PageHeader` zamiast własnych `h1`, tabele, kafelki, plakietki, karty zwrotów.
-6. Login (§8).
-7. Na końcu `npm run build` i przegląd w przeglądarce: desktop 1440 px i telefon 390 px, oba z klawiaturą.
-
-Granice: bez nowych zależności, bez zmian logiki, danych i akcji serwera, bez zmian w `next.config.ts` i `biome.json`. Klasy tylko w `*.styles.ts`. Skaner zwrotów tylko promienie.
