@@ -23,6 +23,7 @@ import { IMPORTED_RECEIVER_NAME } from '@/features/returns/model/returns/return-
 import type { UpdateReturn } from '@/features/returns/model/returns/returns.schemas';
 import { returnSnapshotSchema } from '@/features/returns/model/returns/returns.schemas';
 import type {
+	RefundByReturnId,
 	ReturnCorrection,
 	ReturnEvent,
 	ReturnEventKind,
@@ -30,8 +31,10 @@ import type {
 	ReturnMatchedBy,
 	ReturnNeighbors,
 	ReturnRecord,
+	ReturnRefund,
 	ReturnSnapshot,
 	SetReturnCorrectionResult,
+	SetReturnRefundResult,
 } from '@/features/returns/model/returns/returns.types';
 import type {
 	ReturnsCorrectionFilter,
@@ -62,6 +65,8 @@ type CorrectionChange = {
 	isIssued: boolean;
 };
 
+type RefundChange = CorrectionChange;
+
 type UpdateOutcome = 'updated' | 'deleted' | 'notFound';
 
 type OrderBySort = Record<ReturnsSort, SQL[]>;
@@ -77,6 +82,7 @@ type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 const deleter = alias(users, 'deleter');
 const corrector = alias(users, 'corrector');
+const refunder = alias(users, 'refunder');
 
 const orderBySort: OrderBySort = {
 	'scanned-desc': [desc(returns.createdAt), desc(returns.id)],
@@ -368,6 +374,96 @@ async function setReturnCorrection({
 	});
 }
 
+/**
+ * Ustawia albo zdejmuje znacznik zwrotu płatności. Zapis jest idempotentny: powtórne ustawienie nie zmienia osoby ani czasu.
+ *
+ * @remarks Wiersz zwrotu jest blokowany do końca transakcji. Usunięty zwrot nie zmienia się (`deleted`).
+ */
+async function setReturnRefund({
+	returnId,
+	userId,
+	issuedAt,
+	isIssued,
+}: RefundChange): Promise<SetReturnRefundResult> {
+	return db.transaction(async (transaction) => {
+		const [locked] = await transaction
+			.select({
+				deletedAt: returns.deletedAt,
+				refundIssuedAt: returns.refundIssuedAt,
+			})
+			.from(returns)
+			.where(eq(returns.id, returnId))
+			.for('update');
+
+		if (!locked) {
+			return { status: 'notFound' };
+		}
+
+		if (locked.deletedAt) {
+			return { status: 'deleted' };
+		}
+
+		if (isIssued !== (locked.refundIssuedAt !== null)) {
+			await transaction
+				.update(returns)
+				.set(
+					isIssued
+						? { refundIssuedAt: issuedAt, refundIssuedBy: userId }
+						: { refundIssuedAt: null, refundIssuedBy: null },
+				)
+				.where(eq(returns.id, returnId));
+		}
+
+		const [current] = await transaction
+			.select({
+				at: returns.refundIssuedAt,
+				byName: refunder.name,
+			})
+			.from(returns)
+			.leftJoin(refunder, eq(refunder.id, returns.refundIssuedBy))
+			.where(eq(returns.id, returnId));
+
+		return {
+			status: 'updated',
+			refund: toReturnRefund(current?.at ?? null, current?.byName ?? null),
+		};
+	});
+}
+
+/**
+ * Zwraca znaczniki zwrotu płatności dla podanych zwrotów; zwroty bez znacznika nie mają wpisu w wyniku.
+ */
+async function findRefundsByReturnIds(
+	returnIds: number[],
+): Promise<RefundByReturnId> {
+	if (returnIds.length === 0) {
+		return {};
+	}
+
+	const rows = await db
+		.select({
+			returnId: returns.id,
+			at: returns.refundIssuedAt,
+			byName: refunder.name,
+		})
+		.from(returns)
+		.leftJoin(refunder, eq(refunder.id, returns.refundIssuedBy))
+		.where(
+			and(inArray(returns.id, returnIds), isNotNull(returns.refundIssuedAt)),
+		);
+	const refundByReturnId: RefundByReturnId = {};
+
+	for (const { returnId, at, byName } of rows) {
+		const refund = toReturnRefund(at, byName);
+
+		if (refund) {
+			refundByReturnId[returnId] = refund;
+		}
+	}
+
+	return refundByReturnId;
+}
+
 async function findReturnById(returnId: number): Promise<ReturnRecord | null> {
 	const [record] = await findReturnRecords(eq(returns.id, returnId));
 	return record ?? null;
@@ -585,6 +681,13 @@ function toReturnCorrection(
 	return issuedAt ? { at: issuedAt, byName } : null;
 }
 
+function toReturnRefund(
+	issuedAt: Date | null,
+	byName: string | null,
+): ReturnRefund | null {
+	return issuedAt ? { at: issuedAt, byName } : null;
+}
+
 function toReturnRecord(row: ReturnRow, items: ReturnItem[]): ReturnRecord {
 	return {
 		id: row.id,
@@ -619,6 +722,7 @@ function toReturnRecord(row: ReturnRow, items: ReturnItem[]): ReturnRecord {
 export {
 	findActiveReturnOrderIds,
 	findExistingReturnsByOrderIds,
+	findRefundsByReturnIds,
 	findReturnById,
 	findReturnByOrderId,
 	findReturnEvents,
@@ -627,6 +731,7 @@ export {
 	insertReturnIfAbsent,
 	restoreReturnWithEvent,
 	setReturnCorrection,
+	setReturnRefund,
 	softDeleteReturnWithEvent,
 	updateReturnWithEvent,
 };

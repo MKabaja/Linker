@@ -16,6 +16,7 @@ export const returnsDayTableStyles = {
 	codeCell: 'whitespace-nowrap',
 	productsCell: 'py-2',
 	correctionCell: 'whitespace-nowrap',
+	refundCell: 'hidden whitespace-nowrap md:table-cell',
 	quantityCell: 'whitespace-nowrap tabular-nums',
 	noteCell: 'w-full max-w-xs truncate text-dim',
 	importMark:

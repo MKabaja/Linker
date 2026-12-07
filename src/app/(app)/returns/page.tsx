@@ -7,15 +7,25 @@ import { Reveal } from '@/shared/components/reveal';
 import { requireUser } from '@/features/auth/server/services/current-user.service';
 import { returnsListSearchParamsSchema } from '@/features/returns/model/returns/returns-page.schemas';
 import { getReturnedItemImageUrls } from '@/features/returns/server/services/returns/return-item-images.service';
-import { getReturnsOfDay } from '@/features/returns/server/services/returns/returns.service';
+import {
+	getReturnRefunds,
+	getReturnsOfDay,
+} from '@/features/returns/server/services/returns/returns.service';
 import { toWarsawDateKey } from '@/shared/lib/warsaw-time';
 
 export default async function ReturnsPage(props: PageProps<'/returns'>) {
-	await requireUser();
+	const user = await requireUser();
 	const { date = toWarsawDateKey(new Date()), ...filters } =
 		returnsListSearchParamsSchema.parse(await props.searchParams);
 	const scope = { ...filters, date };
 	const dayReturns = await getReturnsOfDay(scope);
+	const refundByReturnId =
+		user.role === 'admin'
+			? await getReturnRefunds({
+					returnIds: dayReturns.returns.map(({ id }) => id),
+					viewerRole: user.role,
+				})
+			: null;
 	const imageUrlByItemIdPromise = getReturnedItemImageUrls(dayReturns.returns);
 
 	return (
@@ -31,6 +41,7 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 					returns={dayReturns.returns}
 					listScope={scope}
 					imageUrlByItemIdPromise={imageUrlByItemIdPromise}
+					refundByReturnId={refundByReturnId}
 				/>
 			</PageContent>
 		</Reveal>

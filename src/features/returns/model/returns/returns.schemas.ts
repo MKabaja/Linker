@@ -90,6 +90,11 @@ const returnCorrectionSchema = z.object({
 	isIssued: z.boolean(),
 });
 
+const returnRefundSchema = z.object({
+	returnId: idSchema,
+	isIssued: z.boolean(),
+});
+
 const orderIdSchema = z.object({ orderId: idSchema });
 
 const returnsDaySchema = z.object({ date: z.iso.date() });
@@ -117,6 +122,7 @@ type UpdateReturn = z.output<typeof updateReturnSchema>;
 type ReturnIdInput = z.input<typeof returnIdSchema>;
 type OrderIdInput = z.input<typeof orderIdSchema>;
 type ReturnCorrectionInput = z.input<typeof returnCorrectionSchema>;
+type ReturnRefundInput = z.input<typeof returnRefundSchema>;
 
 export {
 	type CreateReturnInput,
@@ -125,8 +131,10 @@ export {
 	orderIdSchema,
 	type ReturnCorrectionInput,
 	type ReturnIdInput,
+	type ReturnRefundInput,
 	returnCorrectionSchema,
 	returnIdSchema,
+	returnRefundSchema,
 	returnSnapshotSchema,
 	returnsDaySchema,
 	type SearchOrdersRequest,
