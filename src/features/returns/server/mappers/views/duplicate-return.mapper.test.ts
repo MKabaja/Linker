@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ReturnRecord } from '@/features/returns/model/returns.types';
-import { toDuplicateReturnWarning } from '@/features/returns/server/mappers/duplicate-return.mapper';
+import { toDuplicateReturnWarning } from '@/features/returns/server/mappers/views/duplicate-return.mapper';
 
 function buildReturnRecord(
 	overrides: Partial<ReturnRecord> = {},

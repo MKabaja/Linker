@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	mapBaseLinkerOrder,
 	mapBaseLinkerPackages,
-} from '@/features/returns/server/mappers/baselinker-order.mapper';
+} from '@/features/returns/server/mappers/baselinker/baselinker-order.mapper';
 import type { BaseLinkerOrder } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 
 function buildOrder(overrides: Partial<BaseLinkerOrder> = {}): BaseLinkerOrder {
