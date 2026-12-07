@@ -25,7 +25,7 @@ import type {
 	OrderIndexEntry,
 } from '@/features/returns/model/order-index.types';
 import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
-import { collectPackageNumbersByOrderId } from '@/features/returns/server/mappers/package-numbers.mapper';
+import { collectPackageNumbersByOrderId } from '@/features/returns/server/mappers/packages/package-numbers.mapper';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
 
 const WRITE_BATCH_SIZE = 200;

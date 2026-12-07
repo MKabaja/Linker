@@ -6,7 +6,7 @@ import {
 	selectOrderIdsWithPackageChanges,
 	selectOrderIdsWithPackageDeletions,
 	shouldReplacePackages,
-} from '@/features/returns/server/mappers/baselinker/package-journal.mapper';
+} from '@/features/returns/server/mappers/packages/package-journal.mapper';
 import { invalidateIndexedOrders } from '@/features/returns/server/repositories/indexed-orders.cache';
 import {
 	findIndexedOrderIds,

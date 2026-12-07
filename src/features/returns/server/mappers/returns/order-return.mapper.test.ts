@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapBaseLinkerOrderReturn } from '@/features/returns/server/mappers/baselinker/order-return.mapper';
+import { mapBaseLinkerOrderReturn } from '@/features/returns/server/mappers/returns/order-return.mapper';
 import type { BaseLinkerOrderReturn } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 
 function buildOrderReturn(

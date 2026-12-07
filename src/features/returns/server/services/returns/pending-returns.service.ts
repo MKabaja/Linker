@@ -1,6 +1,6 @@
 import 'server-only';
 import type { PendingReturnView } from '@/features/returns/model/typed-number.types';
-import { toPendingReturnView } from '@/features/returns/server/mappers/views/pending-return.mapper';
+import { toPendingReturnView } from '@/features/returns/server/mappers/returns/pending-return.mapper';
 import { findPendingReturns } from '@/features/returns/server/repositories/order-returns.repository';
 
 const PENDING_WINDOW_DAYS = 45;

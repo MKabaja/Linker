@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PendingOrderReturn } from '@/features/returns/model/order-returns.types';
-import { toPendingReturnView } from '@/features/returns/server/mappers/views/pending-return.mapper';
+import { toPendingReturnView } from '@/features/returns/server/mappers/returns/pending-return.mapper';
 
 function buildPendingReturn(
 	overrides: Partial<PendingOrderReturn> = {},

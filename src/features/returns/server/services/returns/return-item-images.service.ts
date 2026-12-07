@@ -8,7 +8,7 @@ import {
 	type MatchableReturnItem,
 	mapProductImageRecords,
 	matchReturnItemProductIds,
-} from '@/features/returns/server/mappers/baselinker/product-image.mapper';
+} from '@/features/returns/server/mappers/products/product-image.mapper';
 import { findIndexedOrderItems } from '@/features/returns/server/repositories/order-index.repository';
 import {
 	findProductImages,
