@@ -2,7 +2,7 @@ import 'server-only';
 import type { IndexedOrderItem } from '@/features/returns/model/order-index.types';
 import type { ProductImageRecord } from '@/features/returns/model/product-images.types';
 import type { ReturnItem } from '@/features/returns/model/returns.types';
-import type { ProductImagesById } from '@/features/returns/server/sources/baselinker.client';
+import type { ProductImagesById } from '@/features/returns/server/sources/baselinker/baselinker.client';
 
 const PRODUCT_ID_PATTERN = /^[1-9]\d*$/;
 const IMAGE_URL_PATTERN = /^https?:\/\//;

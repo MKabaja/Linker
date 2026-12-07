@@ -3,12 +3,12 @@ import type {
 	PickPackEvent,
 	TrackingEvent,
 } from '@/features/returns/model/order-live.types';
-import type { StatusEventsByPackageId } from '@/features/returns/server/sources/baselinker.client';
+import type { StatusEventsByPackageId } from '@/features/returns/server/sources/baselinker/baselinker.client';
 import type {
 	BaseLinkerPickPackEntry,
 	BaseLinkerShipment,
 	BaseLinkerStatusEvent,
-} from '@/features/returns/server/sources/baselinker.schemas';
+} from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 
 const MILLISECONDS_PER_SECOND = 1000;
 

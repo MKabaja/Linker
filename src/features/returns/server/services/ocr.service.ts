@@ -7,13 +7,13 @@ import { MAX_OCR_IMAGE_SIDE_PX } from '@/features/returns/model/ocr.constants';
 import type { OcrMode } from '@/features/returns/model/ocr.schemas';
 import type { OcrResponse } from '@/features/returns/model/ocr.types';
 import type { Rect } from '@/features/returns/model/traces.types';
-import { logReturnsEvent } from '@/features/returns/server/sources/event-log.source';
-import { fetchRapidOcr } from '@/features/returns/server/sources/rapid-ocr.source';
-import { rememberScanFrame } from '@/features/returns/server/sources/scan-frame.source';
+import { logReturnsEvent } from '@/features/returns/server/sources/logs/event-log.source';
+import { rememberScanFrame } from '@/features/returns/server/sources/logs/scan-frame.source';
+import { fetchRapidOcr } from '@/features/returns/server/sources/ocr/rapid-ocr.source';
 import {
 	fetchTesseractOcr,
 	type TesseractRead,
-} from '@/features/returns/server/sources/tesseract-ocr.source';
+} from '@/features/returns/server/sources/ocr/tesseract-ocr.source';
 import {
 	type ImageSize,
 	readJpegSize,

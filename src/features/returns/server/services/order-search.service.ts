@@ -4,7 +4,7 @@ import type { SearchResponse } from '@/features/returns/model/order-search.types
 import type { TraceQuery } from '@/features/returns/model/traces.types';
 import { findOrderIdsByReturnReference as findOrderIdsByReturnReferenceInDatabase } from '@/features/returns/server/repositories/order-returns.repository';
 import { findExistingReturnsByOrderIds } from '@/features/returns/server/repositories/returns.repository';
-import { logReturnsEvent } from '@/features/returns/server/sources/event-log.source';
+import { logReturnsEvent } from '@/features/returns/server/sources/logs/event-log.source';
 import { toTracePatternLabel } from '@/features/returns/utils/traces/trace-pattern-label';
 import {
 	type MatchDependencies,

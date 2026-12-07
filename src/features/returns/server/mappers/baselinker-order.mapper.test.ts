@@ -3,7 +3,7 @@ import {
 	mapBaseLinkerOrder,
 	mapBaseLinkerPackages,
 } from '@/features/returns/server/mappers/baselinker-order.mapper';
-import type { BaseLinkerOrder } from '@/features/returns/server/sources/baselinker.schemas';
+import type { BaseLinkerOrder } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 
 function buildOrder(overrides: Partial<BaseLinkerOrder> = {}): BaseLinkerOrder {
 	return {

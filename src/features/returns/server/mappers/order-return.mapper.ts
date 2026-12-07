@@ -1,6 +1,6 @@
 import 'server-only';
 import type { OrderReturnRecord } from '@/features/returns/model/order-returns.types';
-import type { BaseLinkerOrderReturn } from '@/features/returns/server/sources/baselinker.schemas';
+import type { BaseLinkerOrderReturn } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 import {
 	normalizeCode,
 	normalizePostcode,

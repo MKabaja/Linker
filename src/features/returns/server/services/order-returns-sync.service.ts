@@ -7,7 +7,7 @@ import {
 	findSyncValue,
 	saveSyncValue,
 } from '@/features/returns/server/repositories/sync-state.repository';
-import type { OrderReturnsQuery } from '@/features/returns/server/sources/baselinker.client';
+import type { OrderReturnsQuery } from '@/features/returns/server/sources/baselinker/baselinker.client';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 import { isSyncAvailable } from './order-index-sync.service';
 

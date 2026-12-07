@@ -4,11 +4,11 @@ import type {
 	IndexedPackage,
 	OrderIndexEntry,
 } from '@/features/returns/model/order-index.types';
-import { WMS_EXTRA_FIELD_ID } from '@/features/returns/server/sources/baselinker.config';
+import { WMS_EXTRA_FIELD_ID } from '@/features/returns/server/sources/baselinker/baselinker.config';
 import type {
 	BaseLinkerOrder,
 	BaseLinkerPackage,
-} from '@/features/returns/server/sources/baselinker.schemas';
+} from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 import {
 	normalizeCode,
 	normalizePhone,

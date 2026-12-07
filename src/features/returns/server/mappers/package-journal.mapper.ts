@@ -1,5 +1,5 @@
 import 'server-only';
-import type { BaseLinkerJournalLog } from '@/features/returns/server/sources/baselinker.schemas';
+import type { BaseLinkerJournalLog } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 
 const PACKAGE_CREATED_LOG_TYPE = 9;
 const PACKAGE_DELETED_LOG_TYPE = 10;

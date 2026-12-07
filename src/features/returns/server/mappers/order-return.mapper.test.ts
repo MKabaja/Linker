@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mapBaseLinkerOrderReturn } from '@/features/returns/server/mappers/order-return.mapper';
-import type { BaseLinkerOrderReturn } from '@/features/returns/server/sources/baselinker.schemas';
+import type { BaseLinkerOrderReturn } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 
 function buildOrderReturn(
 	overrides: Partial<BaseLinkerOrderReturn> = {},

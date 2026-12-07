@@ -50,7 +50,7 @@ import { searchTypedNumber } from '@/features/returns/server/services/typed-numb
 import {
 	isEventLogEnabled,
 	logReturnsEvent,
-} from '@/features/returns/server/sources/event-log.source';
+} from '@/features/returns/server/sources/logs/event-log.source';
 import { toReturnItemQuantities } from '@/features/returns/utils/logs/event-log-items';
 
 type InvalidInput = { status: 'invalid' };
