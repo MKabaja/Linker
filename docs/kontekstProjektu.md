@@ -1,4 +1,4 @@
-# Linker — kontekst projektu (stan na 2026-10-05)
+# Linker — kontekst projektu (stan na 2026-12-07)
 
 > Dokument wewnętrzny, zebrany podczas rozpoznania. Zawiera informacje o infrastrukturze firmy (nazwy baz, struktury danych) i warunkach handlowych hurtowni — **nie umieszczać w publicznym repo ani w README**.
 > Nie zawiera tokenów, haseł, adresów IP ani danych osobowych klientów.
@@ -11,6 +11,19 @@
 - **[HIPOTEZA]** — wniosek z danych lub nazw, wymaga potwierdzenia
 - **[ODRZUCONE]** — hipoteza obalona danymi
 - **[NIEZNANE]** — nie wiemy
+
+---
+
+## Aktualne moduły aplikacji
+
+- **Zwroty:** skaner na telefonie (kody, OCR), dopasowanie do indeksu zamówień z BaseLinkera, lista i edycja zwrotów, statystyki skanów. Opis: `zwroty.md`; dziennik zdarzeń na dysku: `dziennik-zdarzen.md`.
+- **Logowanie:** konta zakłada `npm run user:create`, role `employee` i `admin`, sesje w bazie (30 dni), blokada konta po 10 złych hasłach i limit 20 prób na IP / 15 min. Decyzje: `decyzje.md`.
+- **Tryb demo:** `DEMO_MODE=true` pokazuje konto demo na ekranie logowania. Atrapa BaseLinkera: `npm run demo:services`, dane testowe: `npm run seed` (tylko na bazie `*_demo`), etykiety do skanowania: `npm run demo:labels`. `SHOP_PROFILE` (`kozacka` albo `demo`) wybiera dane sklepu używane do dopasowania etykiet. Zmienne: `.env.example`.
+
+Zasady pracy:
+
+- Aplikacja nie zapisuje nic do systemów źródłowych (BaseLinker, Primavera, WAPRO): klient BaseLinkera przepuszcza tylko metody `get*`. Własne dane (zwroty, indeks zamówień, konta) trzyma we własnej bazie Postgres.
+- Produkty z różnych źródeł łączymy wyłącznie po EAN-ie, nigdy po nazwie.
 
 ---
 
@@ -40,7 +53,7 @@ Skala (zrzut z panelu, 2026-10-02): w BrakStanuTowaru 35 zamówień, w BladPowia
 - Dashboard z zamówieniami i dostępnością w Primaverze.
 - Pomysł dodatkowy: lista „nowych artykułów do założenia w ERP" dla BladPowiazaniaTowaru (nazwa/EAN/cena z CSV Primavery lub z pozycji zamówienia). Aplikacja **nie ma zapisywać do ERP**.
 
-### Wcześniejsza roadmapa użytkownika (plik `archiwum/ROADMAP_PVEX_NEXTJS_FAZA1_2.md`)
+### Wcześniejsza roadmapa użytkownika
 
 Faza 1: Next.js + pobranie CSV z Primavery + parsowanie. Faza 2: dashboard z tabelą (EAN, nazwa, cena, ilość), wyszukiwanie po EAN, filtry. Faza 3 (przyszłość): BaseLinker API, filtrowanie po statusie, docelowy przepływ: BaseLinker → BladPowiazaniaTowaru → EAN → Primavera → weryfikacja → lista zakupowa → CSV → wysłanie maila.
 
