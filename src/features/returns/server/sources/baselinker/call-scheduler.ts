@@ -1,3 +1,5 @@
+import 'server-only';
+
 const BACKGROUND_SLOT_INTERVAL = 4;
 
 type CallPriority = 'interactive' | 'background';
