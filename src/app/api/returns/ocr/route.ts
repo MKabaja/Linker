@@ -1,6 +1,6 @@
 import { getCurrentUser } from '@/features/auth/server/services/current-user.service';
-import { MAX_OCR_IMAGE_BYTES } from '@/features/returns/model/ocr.constants';
-import { ocrRequestHeadersSchema } from '@/features/returns/model/ocr.schemas';
+import { MAX_OCR_IMAGE_BYTES } from '@/features/returns/model/scanning/ocr.constants';
+import { ocrRequestHeadersSchema } from '@/features/returns/model/scanning/ocr.schemas';
 import { recognizeOcrFrame } from '@/features/returns/server/services/ocr/ocr.service';
 import { readLimitedBody } from '@/shared/lib/read-limited-body';
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type {
 	ReturnItem,
 	ReturnRecord,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import { buildReturnsCsv } from '@/features/returns/utils/returns/returns-csv';
 
 const BYTE_ORDER_MARK = String.fromCharCode(0xfeff);

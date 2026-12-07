@@ -2,7 +2,7 @@
 
 import Form from 'next/form';
 import { Input } from '@/shared/components/input';
-import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
+import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 import { toReturnsListSearchParams } from '@/features/returns/utils/returns/returns-list-query';
 import { returnsDatePickerStyles } from './returns-date-picker.styles';
 

@@ -2,7 +2,7 @@ import type {
 	ReturnItemCondition,
 	ReturnKind,
 	ReturnMatchedBy,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 
 const MAX_INTEGER_ID = 2_147_483_647;
 

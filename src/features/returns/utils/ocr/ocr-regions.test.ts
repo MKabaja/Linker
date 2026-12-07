@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { OcrWord } from '@/features/returns/model/ocr.types';
+import type { OcrWord } from '@/features/returns/model/scanning/ocr.types';
 import {
 	findDigitRegions,
 	isReadableOrientation,

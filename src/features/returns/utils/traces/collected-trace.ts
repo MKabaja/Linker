@@ -3,7 +3,7 @@ import type {
 	TraceEntry,
 	TraceQuery,
 	TraceSource,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import type { WeightedPattern } from '@/features/returns/utils/traces/trace-voting';
 
 const MIN_OCR_VOTES = 2;

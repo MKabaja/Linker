@@ -4,12 +4,12 @@ import { CopyableOrderValue } from '@/features/returns/components/copyable-order
 import { ReturnKindChip } from '@/features/returns/components/return-kind-chip';
 import { ReturnedProducts } from '@/features/returns/components/returned-products';
 import { Reveal } from '@/shared/components/reveal';
-import type { ImageUrlByItemId } from '@/features/returns/model/product-images.types';
+import type { ImageUrlByItemId } from '@/features/returns/model/returns/product-images.types';
 import type {
 	ReturnCorrection,
 	ReturnRecord,
-} from '@/features/returns/model/returns.types';
-import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
+} from '@/features/returns/model/returns/returns.types';
+import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import {
 	formatWarsawDateTime,

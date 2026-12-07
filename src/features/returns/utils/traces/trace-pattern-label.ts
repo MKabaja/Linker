@@ -1,4 +1,4 @@
-import type { TraceQuery } from '@/features/returns/model/traces.types';
+import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
 import { patternToString } from '@/features/returns/utils/matching/pattern-parser';
 import { formatPhoneMask } from '@/features/returns/utils/traces/trace-format';
 

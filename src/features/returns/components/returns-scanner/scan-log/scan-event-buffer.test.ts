@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ClientEvent } from '@/features/returns/model/event-log.schemas';
+import type { ClientEvent } from '@/features/returns/model/logs/event-log.schemas';
 import { appendEvent, markReadAsNew, takeBatch } from './scan-event-buffer';
 
 const SCAN_ID = '3f2b8c1e-7a4d-4e6f-9b0a-1c2d3e4f5a6b';

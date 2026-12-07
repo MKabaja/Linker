@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type {
 	RawRead,
 	TraceEntry,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import { KOZACKA_SHOP } from '@/features/returns/utils/matching/fixtures.test-helper';
 import {
 	parseNumberRead,

@@ -2,12 +2,12 @@ import 'server-only';
 import type {
 	OrderIndexEntry,
 	RemoteResult,
-} from '@/features/returns/model/order-index.types';
+} from '@/features/returns/model/orders/order-index.types';
 import type {
 	IndexedOrder,
 	ScoreResult,
-} from '@/features/returns/model/order-scoring.types';
-import type { TraceQuery } from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/order-scoring.types';
+import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
 import {
 	getIndexedOrders,
 	invalidateIndexedOrders,

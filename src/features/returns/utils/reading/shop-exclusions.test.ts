@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { shopMatchingConfigByProfile } from '@/features/returns/model/shop-profiles.constants';
-import type { TraceQuery } from '@/features/returns/model/traces.types';
+import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
+import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
 import {
 	KOZACKA_SHOP,
 	LABEL_CODES,

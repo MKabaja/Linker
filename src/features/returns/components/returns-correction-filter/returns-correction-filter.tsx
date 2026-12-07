@@ -2,8 +2,8 @@ import Link from 'next/link';
 import {
 	correctionFilterLabelByFilter,
 	RETURNS_CORRECTION_FILTERS,
-} from '@/features/returns/model/returns-list.constants';
-import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
+} from '@/features/returns/model/returns/returns-list.constants';
+import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import {
 	returnsCorrectionFilterOptionVariants,

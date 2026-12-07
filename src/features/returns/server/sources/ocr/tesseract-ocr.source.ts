@@ -10,8 +10,11 @@ import {
 	type Scheduler,
 	type WorkerParams,
 } from 'tesseract.js';
-import type { OcrLine, OcrWord } from '@/features/returns/model/ocr.types';
-import type { Rect } from '@/features/returns/model/traces.types';
+import type {
+	OcrLine,
+	OcrWord,
+} from '@/features/returns/model/scanning/ocr.types';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
 import {
 	TESSERACT_JOB_TIMEOUT_MS,
 	TESSERACT_LANG_PATH,

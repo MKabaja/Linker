@@ -1,4 +1,4 @@
-import type { Rect } from '@/features/returns/model/traces.types';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
 import { createWorkerClient } from '@/shared/lib/worker-client';
 
 const DETECT_TIMEOUT_MS = 3_000;

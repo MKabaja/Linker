@@ -2,7 +2,7 @@ import 'server-only';
 import { inArray, sql } from 'drizzle-orm';
 import { db } from '@/database/client';
 import { productImages } from '@/database/schema/product-images.schema';
-import type { ProductImageRecord } from '@/features/returns/model/product-images.types';
+import type { ProductImageRecord } from '@/features/returns/model/returns/product-images.types';
 
 async function findProductImages(
 	productIds: number[],

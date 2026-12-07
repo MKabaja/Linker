@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { OrderDetailsPackage } from '@/features/returns/model/returns.types';
+import type { OrderDetailsPackage } from '@/features/returns/model/returns/returns.types';
 import { describeReturnMatch } from '@/features/returns/utils/returns/return-match';
 
 function buildPackage(

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { OrderIndexEntry } from '@/features/returns/model/order-index.types';
-import type { TraceQuery } from '@/features/returns/model/traces.types';
+import type { OrderIndexEntry } from '@/features/returns/model/orders/order-index.types';
+import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
 import { generateOrders } from '@/features/returns/utils/matching/fixtures.test-helper';
 import { parseNumberRead } from '@/features/returns/utils/matching/pattern-parser';
 

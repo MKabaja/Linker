@@ -1,7 +1,7 @@
 import type {
 	ReturnItem,
 	ReturnMatchedBy,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 
 type NewReturnItem = Omit<ReturnItem, 'id'> & { position: number };
 

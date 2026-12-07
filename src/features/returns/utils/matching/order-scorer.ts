@@ -1,3 +1,4 @@
+import { BONUS_TRACE_ID } from '@/features/returns/model/returns/returns.constants';
 import type {
 	IndexedOrder,
 	ScoredCandidate,
@@ -5,12 +6,11 @@ import type {
 	ScoringOptions,
 	TraceContribution,
 	TraceScore,
-} from '@/features/returns/model/order-scoring.types';
-import { BONUS_TRACE_ID } from '@/features/returns/model/returns.constants';
+} from '@/features/returns/model/scanning/order-scoring.types';
 import type {
 	TraceKind,
 	TraceQuery,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import {
 	createOrderMatcher,
 	getOrderIndexView,

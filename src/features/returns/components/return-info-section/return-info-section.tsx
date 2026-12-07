@@ -1,5 +1,5 @@
 import { type ReactNode, useId } from 'react';
-import type { OrderLiveDetailsResult } from '@/features/returns/model/order-live.types';
+import type { OrderLiveDetailsResult } from '@/features/returns/model/orders/order-live.types';
 import { returnInfoSectionStyles } from './return-info-section.styles';
 
 type ReturnInfoSectionProps = { title: string; children: ReactNode };

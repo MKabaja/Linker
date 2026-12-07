@@ -1,4 +1,4 @@
-import type { ClientEvent } from '@/features/returns/model/event-log.schemas';
+import type { ClientEvent } from '@/features/returns/model/logs/event-log.schemas';
 
 const MAX_BUFFERED_EVENTS = 500;
 const MAX_BATCH_SIZE = 100;

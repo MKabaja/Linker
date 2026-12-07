@@ -26,11 +26,11 @@ import { requireUser } from '@/features/auth/server/services/current-user.servic
 import type {
 	OrderDetailsResult,
 	ReturnCorrection as ReturnCorrectionRecord,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import {
 	returnPageParamsSchema,
 	returnPageSearchParamsSchema,
-} from '@/features/returns/model/returns-page.schemas';
+} from '@/features/returns/model/returns/returns-page.schemas';
 import { getOrderDetails } from '@/features/returns/server/services/orders/order-details.service';
 import { getOrderLiveDetails } from '@/features/returns/server/services/orders/order-live-details.service';
 import { getReturnItemImageUrls } from '@/features/returns/server/services/returns/return-item-images.service';

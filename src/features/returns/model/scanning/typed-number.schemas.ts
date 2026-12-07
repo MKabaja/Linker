@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { searchOrdersRequestSchema } from '@/features/returns/model/returns.schemas';
+import { searchOrdersRequestSchema } from '@/features/returns/model/returns/returns.schemas';
 
 const MAX_TYPED_TEXT_LENGTH = 64;
 

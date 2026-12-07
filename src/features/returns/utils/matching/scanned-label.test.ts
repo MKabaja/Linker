@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { ScoredCandidate } from '@/features/returns/model/order-scoring.types';
+import type { ScoredCandidate } from '@/features/returns/model/scanning/order-scoring.types';
 import type {
 	TraceEntry,
 	TraceState,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import { pickScannedLabel } from '@/features/returns/utils/matching/scanned-label';
 
 function packageEntry(id: string, text: string, state: TraceState): TraceEntry {

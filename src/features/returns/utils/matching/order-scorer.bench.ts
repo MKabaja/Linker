@@ -1,5 +1,5 @@
 import { bench, describe } from 'vitest';
-import type { TraceQuery } from '@/features/returns/model/traces.types';
+import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
 import {
 	generateOrders,
 	INPOST_PREFIX,

@@ -1,5 +1,5 @@
 import 'server-only';
-import type { OrderCustomer } from '@/features/returns/model/order-live.types';
+import type { OrderCustomer } from '@/features/returns/model/orders/order-live.types';
 import type { BaseLinkerOrderCustomer } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 
 const DEFAULT_COUNTRY_CODE = 'PL';

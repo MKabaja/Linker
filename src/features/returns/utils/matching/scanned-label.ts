@@ -1,5 +1,5 @@
-import type { ScoredCandidate } from '@/features/returns/model/order-scoring.types';
-import type { TraceEntry } from '@/features/returns/model/traces.types';
+import type { ScoredCandidate } from '@/features/returns/model/scanning/order-scoring.types';
+import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
 
 type ScannedLabelInput = {

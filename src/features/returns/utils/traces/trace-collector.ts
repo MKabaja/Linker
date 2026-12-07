@@ -1,12 +1,12 @@
-import type { ScoreResult } from '@/features/returns/model/order-scoring.types';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import type { ScoreResult } from '@/features/returns/model/scanning/order-scoring.types';
 import type {
 	Pattern,
 	RawRead,
 	TraceEntry,
 	TraceQuery,
 	TraceSource,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import { isShopTrace } from '@/features/returns/utils/reading/shop-exclusions';
 import {
 	type CollectedTrace,

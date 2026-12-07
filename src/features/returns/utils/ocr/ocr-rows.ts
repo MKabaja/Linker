@@ -1,4 +1,4 @@
-import type { Rect } from '@/features/returns/model/traces.types';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
 
 const SAME_ROW_CENTER_RATIO = 0.5;
 const MAX_GAP_TO_HEIGHT_RATIO = 2;

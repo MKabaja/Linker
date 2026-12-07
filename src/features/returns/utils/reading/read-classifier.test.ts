@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { RawRead } from '@/features/returns/model/traces.types';
+import type { RawRead } from '@/features/returns/model/scanning/traces.types';
 import {
 	KOZACKA_SHOP,
 	LABEL_CODES,

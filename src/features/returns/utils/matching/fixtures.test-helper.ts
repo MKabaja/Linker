@@ -1,8 +1,8 @@
 import type {
 	IndexedOrder,
 	ScoringOptions,
-} from '@/features/returns/model/order-scoring.types';
-import { shopMatchingConfigByProfile } from '@/features/returns/model/shop-profiles.constants';
+} from '@/features/returns/model/scanning/order-scoring.types';
+import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
 
 const FIRST_NAMES = [
 	'anna',

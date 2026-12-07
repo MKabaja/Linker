@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { MAX_INTEGER_ID } from '@/features/returns/model/returns.constants';
+import { MAX_INTEGER_ID } from '@/features/returns/model/returns/returns.constants';
 import {
 	defaultReturnsListFilters,
 	RETURNS_CORRECTION_FILTERS,
 	RETURNS_SORTS,
-} from '@/features/returns/model/returns-list.constants';
+} from '@/features/returns/model/returns/returns-list.constants';
 
 const returnPageParamsSchema = z.object({
 	returnId: z.coerce.number().int().positive().max(MAX_INTEGER_ID),

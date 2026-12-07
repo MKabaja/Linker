@@ -1,7 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
-import type { OcrMode } from '@/features/returns/model/ocr.schemas';
-import type { OcrResponse } from '@/features/returns/model/ocr.types';
+import type { OcrMode } from '@/features/returns/model/scanning/ocr.schemas';
+import type { OcrResponse } from '@/features/returns/model/scanning/ocr.types';
 import {
 	RAPID_OCR_RETRY_AFTER_MS,
 	RAPID_OCR_SERVICE_URL,

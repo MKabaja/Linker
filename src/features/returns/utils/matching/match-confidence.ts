@@ -1,6 +1,6 @@
-import type { ScoredCandidate } from '@/features/returns/model/order-scoring.types';
-import { BONUS_TRACE_ID } from '@/features/returns/model/returns.constants';
-import type { TraceKind } from '@/features/returns/model/traces.types';
+import { BONUS_TRACE_ID } from '@/features/returns/model/returns/returns.constants';
+import type { ScoredCandidate } from '@/features/returns/model/scanning/order-scoring.types';
+import type { TraceKind } from '@/features/returns/model/scanning/traces.types';
 
 const HIGH_SHARE = 0.8;
 const MEDIUM_SHARE = 0.5;

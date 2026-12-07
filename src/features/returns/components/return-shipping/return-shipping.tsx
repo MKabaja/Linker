@@ -8,7 +8,7 @@ import type {
 	OrderLiveDetailsResult,
 	OrderPacking,
 	ShipmentDate,
-} from '@/features/returns/model/order-live.types';
+} from '@/features/returns/model/orders/order-live.types';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import { returnShippingStyles } from './return-shipping.styles';
 

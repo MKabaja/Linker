@@ -2,10 +2,13 @@
 
 import { type RefObject, useEffect, useEffectEvent, useRef } from 'react';
 import type { TapTarget } from '../camera/use-tap-target';
-import { ocrResponseSchema } from '@/features/returns/model/ocr.schemas';
-import type { OcrResponse } from '@/features/returns/model/ocr.types';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
-import type { RawRead, Rect } from '@/features/returns/model/traces.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import { ocrResponseSchema } from '@/features/returns/model/scanning/ocr.schemas';
+import type { OcrResponse } from '@/features/returns/model/scanning/ocr.types';
+import type {
+	RawRead,
+	Rect,
+} from '@/features/returns/model/scanning/traces.types';
 import { readsFromOcr } from '@/features/returns/utils/reading/read-classifier';
 import {
 	type OcrPlan,

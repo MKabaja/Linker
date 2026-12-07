@@ -1,6 +1,6 @@
 import 'server-only';
-import type { PendingOrderReturn } from '@/features/returns/model/order-returns.types';
-import type { PendingReturnView } from '@/features/returns/model/typed-number.types';
+import type { PendingOrderReturn } from '@/features/returns/model/orders/order-returns.types';
+import type { PendingReturnView } from '@/features/returns/model/scanning/typed-number.types';
 
 const POSTCODE_DIGITS = 5;
 const POSTCODE_DASH_INDEX = 2;

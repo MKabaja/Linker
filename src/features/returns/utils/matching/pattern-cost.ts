@@ -1,7 +1,7 @@
 import type {
 	Pattern,
 	PatternSlot,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 
 const COST_ALTERNATIVE = 0.1;
 const COST_CONFUSION = 0.3;

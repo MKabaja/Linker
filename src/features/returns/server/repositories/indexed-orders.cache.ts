@@ -1,5 +1,5 @@
 import 'server-only';
-import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 import { findAllIndexedOrders } from './order-index.repository';
 

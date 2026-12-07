@@ -2,11 +2,11 @@ import { z } from 'zod';
 import {
 	SCANNED_LABEL_MAX_LENGTH,
 	SCANNER_MATCHED_BY,
-} from '@/features/returns/model/return-origin.constants';
+} from '@/features/returns/model/returns/return-origin.constants';
 import {
 	MAX_INTEGER_ID,
 	RETURN_NOTE_MAX_LENGTH,
-} from '@/features/returns/model/returns.constants';
+} from '@/features/returns/model/returns/returns.constants';
 
 const MAX_TRACES = 60;
 const MAX_PATTERN_SLOTS = 64;

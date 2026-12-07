@@ -3,7 +3,7 @@ import type {
 	IndexedOrderItem,
 	IndexedPackage,
 	OrderIndexEntry,
-} from '@/features/returns/model/order-index.types';
+} from '@/features/returns/model/orders/order-index.types';
 import { WMS_EXTRA_FIELD_ID } from '@/features/returns/server/sources/baselinker/baselinker.config';
 import type {
 	BaseLinkerOrder,

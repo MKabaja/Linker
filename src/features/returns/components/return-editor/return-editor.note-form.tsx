@@ -2,7 +2,7 @@
 
 import { type SubmitEvent, useState, useTransition } from 'react';
 import { Button } from '@/shared/components/button';
-import { RETURN_NOTE_MAX_LENGTH } from '@/features/returns/model/returns.constants';
+import { RETURN_NOTE_MAX_LENGTH } from '@/features/returns/model/returns/returns.constants';
 import { saveReturnChanges } from './return-editor.save';
 import { returnNoteFormStyles } from './return-editor.styles';
 

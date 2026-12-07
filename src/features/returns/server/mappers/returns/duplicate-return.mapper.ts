@@ -1,9 +1,9 @@
 import 'server-only';
-import { returnKindLabelByKind } from '@/features/returns/model/returns.constants';
+import { returnKindLabelByKind } from '@/features/returns/model/returns/returns.constants';
 import type {
 	DuplicateReturnWarning,
 	ReturnRecord,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 
 export function toDuplicateReturnWarning(

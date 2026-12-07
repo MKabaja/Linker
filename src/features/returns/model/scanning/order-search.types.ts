@@ -1,7 +1,7 @@
 import type {
 	ScoredCandidate,
 	ScoreResult,
-} from '@/features/returns/model/order-scoring.types';
+} from '@/features/returns/model/scanning/order-scoring.types';
 
 type ExistingReturn = {
 	returnId: number;

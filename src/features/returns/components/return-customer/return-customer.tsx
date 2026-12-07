@@ -4,7 +4,7 @@ import {
 	ReturnInfoNotice,
 	ReturnInfoSection,
 } from '@/features/returns/components/return-info-section';
-import type { OrderLiveDetailsResult } from '@/features/returns/model/order-live.types';
+import type { OrderLiveDetailsResult } from '@/features/returns/model/orders/order-live.types';
 
 type ReturnCustomerProps = { result: OrderLiveDetailsResult };
 

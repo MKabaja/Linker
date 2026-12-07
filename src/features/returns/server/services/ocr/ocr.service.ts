@@ -2,11 +2,11 @@ import 'server-only';
 import type {
 	OcrOutcome,
 	ReturnsEventContext,
-} from '@/features/returns/model/event-log.types';
-import { MAX_OCR_IMAGE_SIDE_PX } from '@/features/returns/model/ocr.constants';
-import type { OcrMode } from '@/features/returns/model/ocr.schemas';
-import type { OcrResponse } from '@/features/returns/model/ocr.types';
-import type { Rect } from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/logs/event-log.types';
+import { MAX_OCR_IMAGE_SIDE_PX } from '@/features/returns/model/scanning/ocr.constants';
+import type { OcrMode } from '@/features/returns/model/scanning/ocr.schemas';
+import type { OcrResponse } from '@/features/returns/model/scanning/ocr.types';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
 import { logReturnsEvent } from '@/features/returns/server/sources/logs/event-log.source';
 import { rememberScanFrame } from '@/features/returns/server/sources/logs/scan-frame.source';
 import { fetchRapidOcr } from '@/features/returns/server/sources/ocr/rapid-ocr.source';

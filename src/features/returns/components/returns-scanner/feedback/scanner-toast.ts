@@ -1,7 +1,7 @@
 import { toast } from 'sonner';
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
-import type { DuplicateReturnWarning } from '@/features/returns/model/returns.types';
-import type { TraceEntry } from '@/features/returns/model/traces.types';
+import type { DuplicateReturnWarning } from '@/features/returns/model/returns/returns.types';
+import type { SearchCandidate } from '@/features/returns/model/scanning/order-search.types';
+import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import { pickScannedLabel } from '@/features/returns/utils/matching/scanned-label';
 import {
 	carrierLabelByCarrier,

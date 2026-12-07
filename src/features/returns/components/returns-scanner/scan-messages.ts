@@ -1,4 +1,4 @@
-import type { TraceEntry } from '@/features/returns/model/traces.types';
+import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import type { Phase, SaveResult } from './returns-scanner.types';
 
 type NoticeAction = 'retry' | 'login' | null;

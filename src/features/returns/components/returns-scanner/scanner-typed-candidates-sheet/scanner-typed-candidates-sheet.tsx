@@ -5,7 +5,7 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from '@/shared/components/sheet';
-import type { TypedNumberCandidate } from '@/features/returns/model/typed-number.types';
+import type { TypedNumberCandidate } from '@/features/returns/model/scanning/typed-number.types';
 import { splitPackageNumber } from '@/features/returns/utils/matching/package-suffix-highlight';
 import { detectCarrier } from '@/features/returns/utils/reading/carrier';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';

@@ -1,12 +1,12 @@
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
 import type {
 	IndexedOrder,
 	ScoreDecision,
-} from '@/features/returns/model/order-scoring.types';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/scanning/order-scoring.types';
 import type {
 	PhoneTraceQuery,
 	TraceQuery,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import { COST_CONFUSION } from '@/features/returns/utils/matching/pattern-cost';
 
 const DATE_BONUS_BITS = 0.5;

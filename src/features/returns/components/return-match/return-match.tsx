@@ -1,4 +1,4 @@
-import { matchedByLabelByMatchedBy } from '@/features/returns/model/returns.constants';
+import { matchedByLabelByMatchedBy } from '@/features/returns/model/returns/returns.constants';
 import { carrierLabelByCarrier } from '@/features/returns/utils/reading/carrier';
 import type {
 	PackageMatch,

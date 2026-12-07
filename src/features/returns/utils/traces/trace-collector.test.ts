@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TraceEntry } from '@/features/returns/model/traces.types';
+import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import {
 	createRandom,
 	generateOrders,

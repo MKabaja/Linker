@@ -1,7 +1,7 @@
 import 'server-only';
-import type { ReturnsEventContext } from '@/features/returns/model/event-log.types';
-import type { SearchResponse } from '@/features/returns/model/order-search.types';
-import type { TraceQuery } from '@/features/returns/model/traces.types';
+import type { ReturnsEventContext } from '@/features/returns/model/logs/event-log.types';
+import type { SearchResponse } from '@/features/returns/model/scanning/order-search.types';
+import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
 import { findOrderIdsByReturnReference as findOrderIdsByReturnReferenceInDatabase } from '@/features/returns/server/repositories/order-returns.repository';
 import { findExistingReturnsByOrderIds } from '@/features/returns/server/repositories/returns.repository';
 import { logReturnsEvent } from '@/features/returns/server/sources/logs/event-log.source';

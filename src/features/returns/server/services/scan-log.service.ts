@@ -1,6 +1,6 @@
 import 'server-only';
-import type { ScanLog } from '@/features/returns/model/scan-log.schemas';
-import type { ScanStats } from '@/features/returns/model/scan-log.types';
+import type { ScanLog } from '@/features/returns/model/logs/scan-log.schemas';
+import type { ScanStats } from '@/features/returns/model/logs/scan-log.types';
 import {
 	findRecentScanSummaries,
 	insertScanLog,

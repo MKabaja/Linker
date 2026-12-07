@@ -2,7 +2,7 @@ import 'server-only';
 import type {
 	PickPackEvent,
 	TrackingEvent,
-} from '@/features/returns/model/order-live.types';
+} from '@/features/returns/model/orders/order-live.types';
 import type { StatusEventsByPackageId } from '@/features/returns/server/sources/baselinker/baselinker.client';
 import type {
 	BaseLinkerPickPackEntry,

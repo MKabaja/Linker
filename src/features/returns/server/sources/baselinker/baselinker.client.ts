@@ -1,6 +1,6 @@
 import 'server-only';
 import type { ZodType } from 'zod';
-import type { RemoteResult } from '@/features/returns/model/order-index.types';
+import type { RemoteResult } from '@/features/returns/model/orders/order-index.types';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 import {
 	BASELINKER_TIMEOUT_MILLISECONDS,

@@ -1,7 +1,7 @@
 import 'server-only';
-import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
-import type { TypedNumberRequest } from '@/features/returns/model/typed-number.schemas';
-import type { TypedNumberCandidate } from '@/features/returns/model/typed-number.types';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
+import type { TypedNumberRequest } from '@/features/returns/model/scanning/typed-number.schemas';
+import type { TypedNumberCandidate } from '@/features/returns/model/scanning/typed-number.types';
 import { toTypedNumberCandidate } from '@/features/returns/server/mappers/orders/typed-number-candidate.mapper';
 import { getIndexedOrders } from '@/features/returns/server/repositories/indexed-orders.cache';
 import { findOrderIdsByReturnReference } from '@/features/returns/server/repositories/order-returns.repository';

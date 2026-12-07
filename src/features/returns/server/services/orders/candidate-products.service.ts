@@ -1,5 +1,5 @@
 import 'server-only';
-import type { CandidateProduct } from '@/features/returns/model/candidate-products.types';
+import type { CandidateProduct } from '@/features/returns/model/returns/candidate-products.types';
 import { findIndexedOrderEntry } from '@/features/returns/server/repositories/order-index.repository';
 import { getReturnItemImageUrls } from '../returns/return-item-images.service';
 

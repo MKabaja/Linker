@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { SearchResponse } from '@/features/returns/model/order-search.types';
-import type { TypedNumberCandidate } from '@/features/returns/model/typed-number.types';
+import type { SearchResponse } from '@/features/returns/model/scanning/order-search.types';
+import type { TypedNumberCandidate } from '@/features/returns/model/scanning/typed-number.types';
 import { KOZACKA_SHOP } from '@/features/returns/utils/matching/fixtures.test-helper';
 import { readsFromManual } from '@/features/returns/utils/reading/read-classifier';
 import {

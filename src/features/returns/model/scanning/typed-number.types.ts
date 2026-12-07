@@ -1,4 +1,4 @@
-import type { ExistingReturn } from '@/features/returns/model/order-search.types';
+import type { ExistingReturn } from '@/features/returns/model/scanning/order-search.types';
 
 type TypedNumberCandidate = {
 	orderId: number;

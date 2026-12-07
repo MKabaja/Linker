@@ -1,4 +1,4 @@
-import type { ExistingReturn } from '@/features/returns/model/order-search.types';
+import type { ExistingReturn } from '@/features/returns/model/scanning/order-search.types';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import { scannerExistingReturnNoteStyles } from './scanner-existing-return-note.styles';
 

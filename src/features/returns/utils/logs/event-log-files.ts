@@ -2,7 +2,7 @@ import {
 	EVENT_LOG_VERSION,
 	type ReturnsEvent,
 	type ReturnsEventInput,
-} from '@/features/returns/model/event-log.types';
+} from '@/features/returns/model/logs/event-log.types';
 import { toWarsawDateKey } from '@/shared/lib/warsaw-time';
 
 const LOG_FILE_NAME_PATTERN = /^(\d{4}-\d{2}-\d{2})\.jsonl$/;

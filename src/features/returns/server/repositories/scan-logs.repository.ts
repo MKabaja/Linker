@@ -3,8 +3,8 @@ import { desc } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/database/client';
 import { scanLogs } from '@/database/schema/scan-logs.schema';
-import type { ScanLog } from '@/features/returns/model/scan-log.schemas';
-import type { ScanSummaryEntry } from '@/features/returns/model/scan-log.types';
+import type { ScanLog } from '@/features/returns/model/logs/scan-log.schemas';
+import type { ScanSummaryEntry } from '@/features/returns/model/logs/scan-log.types';
 
 type NewScanLog = { scanLog: ScanLog; userId: number };
 

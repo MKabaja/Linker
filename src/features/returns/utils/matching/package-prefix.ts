@@ -1,5 +1,5 @@
-import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
-import type { Pattern } from '@/features/returns/model/traces.types';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
+import type { Pattern } from '@/features/returns/model/scanning/traces.types';
 
 const PREFIXED_NUMBER_LENGTH = 24;
 const PREFIX_LENGTH = 7;

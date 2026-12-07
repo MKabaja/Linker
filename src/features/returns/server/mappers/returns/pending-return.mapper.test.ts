@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PendingOrderReturn } from '@/features/returns/model/order-returns.types';
+import type { PendingOrderReturn } from '@/features/returns/model/orders/order-returns.types';
 import { toPendingReturnView } from '@/features/returns/server/mappers/returns/pending-return.mapper';
 
 function buildPendingReturn(

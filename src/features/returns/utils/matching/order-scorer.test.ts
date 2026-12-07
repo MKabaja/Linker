@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type {
 	NumberTraceQuery,
 	TraceQuery,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import {
 	ALLEGRO_ONE_ORDER_ID,
 	generateOrders,

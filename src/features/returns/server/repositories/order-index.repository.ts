@@ -23,8 +23,8 @@ import type {
 	IndexedOrderItem,
 	IndexedPackage,
 	OrderIndexEntry,
-} from '@/features/returns/model/order-index.types';
-import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
+} from '@/features/returns/model/orders/order-index.types';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
 import { collectPackageNumbersByOrderId } from '@/features/returns/server/mappers/packages/package-numbers.mapper';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
 

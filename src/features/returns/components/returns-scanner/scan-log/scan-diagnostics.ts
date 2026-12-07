@@ -1,10 +1,10 @@
-import type { OcrResponse } from '@/features/returns/model/ocr.types';
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
 import type {
 	ScanLogInput,
 	ScanOutcome,
-} from '@/features/returns/model/scan-log.schemas';
-import type { TraceEntry } from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/logs/scan-log.schemas';
+import type { OcrResponse } from '@/features/returns/model/scanning/ocr.types';
+import type { SearchCandidate } from '@/features/returns/model/scanning/order-search.types';
+import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 
 const ENGINE_TIMING_PREFIX = 'ocr:';
 const MAX_TOP_CANDIDATES = 10;
