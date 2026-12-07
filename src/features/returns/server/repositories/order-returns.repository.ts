@@ -17,7 +17,7 @@ import type {
 	OrderReturnRecord,
 	PendingOrderReturn,
 } from '@/features/returns/model/order-returns.types';
-import { indexOrderIdsByReturnReference } from '@/features/returns/utils/return-reference';
+import { indexOrderIdsByReturnReference } from '@/features/returns/utils/reading/return-reference';
 
 const WRITE_BATCH_SIZE = 200;
 

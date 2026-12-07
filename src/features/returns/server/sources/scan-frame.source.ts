@@ -10,7 +10,7 @@ import {
 import {
 	selectExpiredFrameFiles,
 	toFrameFileName,
-} from '@/features/returns/utils/scan-frame-files';
+} from '@/features/returns/utils/logs/scan-frame-files';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 import { toWarsawDateKey } from '@/shared/lib/warsaw-time';
 

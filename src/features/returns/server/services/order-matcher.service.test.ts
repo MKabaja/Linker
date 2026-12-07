@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { OrderIndexEntry } from '@/features/returns/model/order-index.types';
 import type { TraceQuery } from '@/features/returns/model/traces.types';
-import { generateOrders } from '@/features/returns/utils/fixtures.test-helper';
-import { parseNumberRead } from '@/features/returns/utils/pattern-parser';
+import { generateOrders } from '@/features/returns/utils/matching/fixtures.test-helper';
+import { parseNumberRead } from '@/features/returns/utils/matching/pattern-parser';
 
 const LIVE_ORDER_ID = 300_000_123;
 

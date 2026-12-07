@@ -8,8 +8,8 @@ import {
 } from '@/shared/components/sheet';
 import { usePendingReturns } from './use-pending-returns';
 import type { PendingReturnView } from '@/features/returns/model/typed-number.types';
-import { detectCarrier } from '@/features/returns/utils/carrier';
-import { shortenNumber } from '@/features/returns/utils/trace-format';
+import { detectCarrier } from '@/features/returns/utils/reading/carrier';
+import { shortenNumber } from '@/features/returns/utils/traces/trace-format';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import { CarrierBadge } from '../carrier-badge/carrier-badge';
 import { scannerSheetStyles } from '../scanner-sheet.styles';

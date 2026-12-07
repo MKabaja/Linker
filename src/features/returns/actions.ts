@@ -51,7 +51,7 @@ import {
 	isEventLogEnabled,
 	logReturnsEvent,
 } from '@/features/returns/server/sources/event-log.source';
-import { toReturnItemQuantities } from '@/features/returns/utils/event-log-items';
+import { toReturnItemQuantities } from '@/features/returns/utils/logs/event-log-items';
 
 type InvalidInput = { status: 'invalid' };
 

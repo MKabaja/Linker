@@ -38,9 +38,9 @@ import {
 	getReturn,
 	getReturnNeighbors,
 } from '@/features/returns/server/services/returns.service';
-import { carrierLabelByCarrier } from '@/features/returns/utils/carrier';
-import { describeReturnMatch } from '@/features/returns/utils/return-match';
-import { toReturnsListSearch } from '@/features/returns/utils/returns-list-query';
+import { carrierLabelByCarrier } from '@/features/returns/utils/reading/carrier';
+import { describeReturnMatch } from '@/features/returns/utils/returns/return-match';
+import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import { returnPageStyles } from './return-page.styles';
 

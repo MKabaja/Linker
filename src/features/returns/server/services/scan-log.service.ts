@@ -10,7 +10,7 @@ import {
 	discardScanFrame,
 	saveScanFrame,
 } from '@/features/returns/server/sources/scan-frame.source';
-import { summarizeScans } from '@/features/returns/utils/scan-stats';
+import { summarizeScans } from '@/features/returns/utils/logs/scan-stats';
 
 const STATS_SCAN_LIMIT = 5000;
 

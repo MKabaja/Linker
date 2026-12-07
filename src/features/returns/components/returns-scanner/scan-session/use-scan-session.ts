@@ -13,7 +13,7 @@ import type {
 	PendingReturnView,
 	TypedNumberCandidate,
 } from '@/features/returns/model/typed-number.types';
-import { pickScannedLabel } from '@/features/returns/utils/scanned-label';
+import { pickScannedLabel } from '@/features/returns/utils/matching/scanned-label';
 import { playHitFeedback, unlockAudio } from '../feedback/scanner-feedback';
 import { showDuplicateToast, showMatchToast } from '../feedback/scanner-toast';
 import type { Phase } from '../returns-scanner.types';

@@ -4,7 +4,7 @@ import {
 	RETURNS_CORRECTION_FILTERS,
 } from '@/features/returns/model/returns-list.constants';
 import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
-import { toReturnsListSearch } from '@/features/returns/utils/returns-list-query';
+import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import {
 	returnsCorrectionFilterOptionVariants,
 	returnsCorrectionFilterStyles,

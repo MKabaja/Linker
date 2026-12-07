@@ -6,8 +6,8 @@ import {
 	SheetTitle,
 } from '@/shared/components/sheet';
 import type { TypedNumberCandidate } from '@/features/returns/model/typed-number.types';
-import { detectCarrier } from '@/features/returns/utils/carrier';
-import { splitPackageNumber } from '@/features/returns/utils/package-suffix-highlight';
+import { splitPackageNumber } from '@/features/returns/utils/matching/package-suffix-highlight';
+import { detectCarrier } from '@/features/returns/utils/reading/carrier';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import { CarrierBadge } from '../carrier-badge/carrier-badge';
 import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';

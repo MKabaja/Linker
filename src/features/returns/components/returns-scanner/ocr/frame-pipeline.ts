@@ -1,5 +1,5 @@
 import type { Rect } from '@/features/returns/model/traces.types';
-import type { FrameCrop } from '@/features/returns/utils/scanner-geometry';
+import type { FrameCrop } from '@/features/returns/utils/scanner/scanner-geometry';
 import { createWorkerClient } from '@/shared/lib/worker-client';
 import type { GateResult } from './frame-gate';
 

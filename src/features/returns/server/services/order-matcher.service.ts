@@ -18,9 +18,9 @@ import {
 	findRemoteOrderById,
 } from '@/features/returns/server/repositories/remote-orders.repository';
 import { getShopMatchingConfig } from '@/features/returns/server/sources/shop.config';
+import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
-import { scoreOrders } from '@/features/returns/utils/order-scorer';
-import { collectReturnReferences } from '@/features/returns/utils/return-reference';
+import { collectReturnReferences } from '@/features/returns/utils/reading/return-reference';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 
 const MAX_LIVE_LOOKUPS = 2;

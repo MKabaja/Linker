@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	KOZACKA_SHOP,
 	LABEL_CODES,
-} from '@/features/returns/utils/fixtures.test-helper';
+} from '@/features/returns/utils/matching/fixtures.test-helper';
 import { toBarcodeReadout } from './barcode-readout';
 
 const INPOST_RETURN_LABEL = '620999669102333123456789';

@@ -1,4 +1,4 @@
-import { isInpostReturnNumber } from '@/features/returns/utils/carrier';
+import { isInpostReturnNumber } from '@/features/returns/utils/reading/carrier';
 import { digits, type Random } from './demo-random';
 
 type PackageFactory = {

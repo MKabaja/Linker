@@ -5,8 +5,8 @@ import type {
 	RawRead,
 	TraceEntry,
 } from '@/features/returns/model/traces.types';
-import type { Carrier } from '@/features/returns/utils/carrier';
-import { readsFromManual } from '@/features/returns/utils/read-classifier';
+import type { Carrier } from '@/features/returns/utils/reading/carrier';
+import { readsFromManual } from '@/features/returns/utils/reading/read-classifier';
 import { requestTypedNumber } from '../scanner-actions';
 import {
 	checkTypedSuffix,

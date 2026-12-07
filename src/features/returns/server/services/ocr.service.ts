@@ -17,13 +17,13 @@ import {
 import {
 	type ImageSize,
 	readJpegSize,
-} from '@/features/returns/utils/jpeg-size';
+} from '@/features/returns/utils/ocr/jpeg-size';
 import {
 	calculateMeanConfidence,
 	findDigitRegions,
 	isReadableOrientation,
 	rotateRectBy180,
-} from '@/features/returns/utils/ocr-regions';
+} from '@/features/returns/utils/ocr/ocr-regions';
 import { type QueueOutcome, runInOcrQueue } from './ocr-queue';
 
 type Orientation = OcrResponse['orientation'];

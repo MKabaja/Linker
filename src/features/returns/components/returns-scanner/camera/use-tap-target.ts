@@ -2,12 +2,12 @@
 
 import { type PointerEvent, useState } from 'react';
 import type { Rect } from '@/features/returns/model/traces.types';
-import { isTapTargetActive } from '@/features/returns/utils/scan-plan';
+import { isTapTargetActive } from '@/features/returns/utils/scanner/scan-plan';
 import {
 	mapPointFromCover,
 	type Point,
 	pickNearestToPoint,
-} from '@/features/returns/utils/scanner-geometry';
+} from '@/features/returns/utils/scanner/scanner-geometry';
 
 const PRIMARY_BUTTON = 0;
 

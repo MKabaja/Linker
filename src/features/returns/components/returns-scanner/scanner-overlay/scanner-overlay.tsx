@@ -8,11 +8,11 @@ import { useElementSize } from '@/shared/hooks/use-element-size';
 import type { TapTarget } from '../camera/use-tap-target';
 import { useNowMs } from './use-now-ms';
 import type { Rect, TraceEntry } from '@/features/returns/model/traces.types';
-import { isTapTargetActive } from '@/features/returns/utils/scan-plan';
+import { isTapTargetActive } from '@/features/returns/utils/scanner/scan-plan';
 import {
 	mapRectToCover,
 	type Size,
-} from '@/features/returns/utils/scanner-geometry';
+} from '@/features/returns/utils/scanner/scanner-geometry';
 import {
 	boxStyleByTraceState,
 	scannerOverlayStyles,

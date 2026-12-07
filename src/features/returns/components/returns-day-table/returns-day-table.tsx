@@ -10,7 +10,7 @@ import type {
 	ReturnRecord,
 } from '@/features/returns/model/returns.types';
 import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
-import { toReturnsListSearch } from '@/features/returns/utils/returns-list-query';
+import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import {
 	formatWarsawDateTime,
 	formatWarsawTime,

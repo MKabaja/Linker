@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { buttonVariants } from '@/shared/components/button';
 import type { ReturnNeighbors } from '@/features/returns/model/returns.types';
-import type { ReturnsListSearch } from '@/features/returns/utils/returns-list-query';
+import type { ReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import { ReturnNavigationKeys } from './return-navigation.keys';
 import { returnNavigationStyles } from './return-navigation.styles';
 

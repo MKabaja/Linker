@@ -7,7 +7,7 @@ import {
 } from '@/features/returns/model/returns-list.constants';
 import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
 import { returnsSortSchema } from '@/features/returns/model/returns-page.schemas';
-import { toReturnsListSearch } from '@/features/returns/utils/returns-list-query';
+import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import { returnsSortSelectStyles } from './returns-sort-select.styles';
 
 type ReturnsSortSelectProps = { scope: ReturnsListScope };

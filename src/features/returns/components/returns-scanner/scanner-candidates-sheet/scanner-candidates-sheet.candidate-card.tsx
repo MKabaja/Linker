@@ -4,7 +4,7 @@ import type { SearchCandidate } from '@/features/returns/model/order-search.type
 import type {
 	ConfidenceLevel,
 	MatchConfidence,
-} from '@/features/returns/utils/match-confidence';
+} from '@/features/returns/utils/matching/match-confidence';
 import { ScannerExistingReturnNote } from '../scanner-existing-return-note/scanner-existing-return-note';
 import { scannerSheetStyles } from '../scanner-sheet.styles';
 import { ScannerCandidateProducts } from './scanner-candidates-sheet.candidate-products';
