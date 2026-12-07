@@ -1,4 +1,4 @@
-import type { Point } from '@/features/returns/utils/scanner-geometry';
+import type { Point } from '@/features/returns/utils/scanner/scanner-geometry';
 import type { CameraView } from './camera-selection';
 
 const OPEN_TIMEOUT_MS = 10_000;

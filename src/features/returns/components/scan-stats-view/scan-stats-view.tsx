@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { StatTile } from '@/shared/components/stat-tile';
-import type { ScanOutcome } from '@/features/returns/model/scan-log.schemas';
-import type { ScanStats } from '@/features/returns/model/scan-log.types';
+import type { ScanOutcome } from '@/features/returns/model/logs/scan-log.schemas';
+import type { ScanStats } from '@/features/returns/model/logs/scan-log.types';
 import { scanStatsViewStyles } from './scan-stats-view.styles';
 
 type ScanStatsViewProps = { stats: ScanStats };

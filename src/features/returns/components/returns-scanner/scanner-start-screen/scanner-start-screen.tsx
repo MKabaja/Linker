@@ -10,7 +10,7 @@ type ScannerStartScreenProps = {
 };
 
 /**
- * Ekran startowy skanera na komputerze: aparat włącza się dopiero po kliknięciu,
+ * Na komputerze aparat włącza się dopiero po kliknięciu,
  * żeby przeglądarka nie prosiła o zgodę od razu po wejściu na stronę.
  */
 export function ScannerStartScreen({

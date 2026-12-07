@@ -92,7 +92,7 @@ function prepareSyncEnvironment() {
 
 async function isFakeServiceAnswering(): Promise<boolean> {
 	const { fetchBaseLinkerOrderStatuses } = await import(
-		'@/features/returns/server/sources/baselinker.client'
+		'@/features/returns/server/sources/baselinker/baselinker.client'
 	);
 	const result = await fetchBaseLinkerOrderStatuses();
 
@@ -160,7 +160,7 @@ async function createDemoUser({ email, password }: DemoAccount) {
 
 async function syncDemoOrders(): Promise<SyncOutcome> {
 	const { syncOrderIndex, syncPendingPackages } = await import(
-		'@/features/returns/server/services/order-index-sync.service'
+		'@/features/returns/server/services/order-index/order-index-sync.service'
 	);
 
 	const ordersSummary = await syncOrderIndex(new Date());

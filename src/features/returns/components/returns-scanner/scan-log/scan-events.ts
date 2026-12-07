@@ -1,12 +1,12 @@
-import type { ClientEventFields } from '@/features/returns/model/event-log.types';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
-import type { ScanLogInput } from '@/features/returns/model/scan-log.schemas';
+import type { ClientEventFields } from '@/features/returns/model/logs/event-log.types';
+import type { ScanLogInput } from '@/features/returns/model/logs/scan-log.schemas';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
 import type {
 	RawRead,
 	TraceEntry,
-} from '@/features/returns/model/traces.types';
-import { isShopTrace } from '@/features/returns/utils/shop-exclusions';
-import { toTracePatternLabel } from '@/features/returns/utils/trace-pattern-label';
+} from '@/features/returns/model/scanning/traces.types';
+import { isShopTrace } from '@/features/returns/utils/reading/shop-exclusions';
+import { toTracePatternLabel } from '@/features/returns/utils/traces/trace-pattern-label';
 import { markReadAsNew } from './scan-event-buffer';
 
 const MAX_PATTERN_LENGTH = 80;

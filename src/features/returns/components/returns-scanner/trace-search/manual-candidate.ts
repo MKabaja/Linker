@@ -1,7 +1,7 @@
 import type {
 	ExistingReturn,
 	SearchCandidate,
-} from '@/features/returns/model/order-search.types';
+} from '@/features/returns/model/scanning/order-search.types';
 
 type ManualCandidateInput = {
 	orderId: number;

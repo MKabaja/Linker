@@ -1,7 +1,7 @@
 import {
 	type Carrier,
 	carrierLabelByCarrier,
-} from '@/features/returns/utils/carrier';
+} from '@/features/returns/utils/reading/carrier';
 import { carrierBadgeVariants } from './carrier-badge.styles';
 
 type CarrierBadgeProps = {

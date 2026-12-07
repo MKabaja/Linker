@@ -12,8 +12,7 @@ type ScannerCandidateProductsProps = {
 };
 
 /**
- * Lista produktów kandydata: miniatura (dotknięcie powiększa), nazwa i ilość. Wysokość ograniczona,
- * dłuższa lista przewija się w miejscu, żeby panel nie zasłaniał aparatu.
+ * Dłuższa lista przewija się w miejscu, żeby panel nie zasłaniał aparatu.
  */
 export function ScannerCandidateProducts({
 	id,

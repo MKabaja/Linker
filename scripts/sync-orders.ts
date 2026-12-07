@@ -5,7 +5,7 @@ main();
 async function main() {
 	loadEnvConfig(process.cwd());
 	const { syncOrderIndex, syncPendingPackages } = await import(
-		'@/features/returns/server/services/order-index-sync.service'
+		'@/features/returns/server/services/order-index/order-index-sync.service'
 	);
 
 	const ordersSummary = await syncOrderIndex(new Date());

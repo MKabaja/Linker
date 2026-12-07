@@ -3,23 +3,23 @@ import type {
 	IndexedPackage,
 	OrderIndexEntry,
 	RemoteResult,
-} from '@/features/returns/model/order-index.types';
+} from '@/features/returns/model/orders/order-index.types';
 import type {
 	OrderCustomer,
 	PickPackEvent,
 	TrackingEvent,
-} from '@/features/returns/model/order-live.types';
-import type { OrderReturnRecord } from '@/features/returns/model/order-returns.types';
+} from '@/features/returns/model/orders/order-live.types';
+import type { OrderReturnRecord } from '@/features/returns/model/orders/order-returns.types';
 import {
 	mapBaseLinkerOrder,
 	mapBaseLinkerPackages,
-} from '@/features/returns/server/mappers/baselinker-order.mapper';
-import { mapBaseLinkerOrderCustomer } from '@/features/returns/server/mappers/order-customer.mapper';
-import { mapBaseLinkerOrderReturn } from '@/features/returns/server/mappers/order-return.mapper';
+} from '@/features/returns/server/mappers/orders/baselinker-order.mapper';
+import { mapBaseLinkerOrderCustomer } from '@/features/returns/server/mappers/orders/order-customer.mapper';
 import {
 	mapBaseLinkerPickPackEvents,
 	mapBaseLinkerTrackingEvents,
-} from '@/features/returns/server/mappers/order-shipping.mapper';
+} from '@/features/returns/server/mappers/orders/order-shipping.mapper';
+import { mapBaseLinkerOrderReturn } from '@/features/returns/server/mappers/returns/order-return.mapper';
 import {
 	fetchBaseLinkerOrderCustomer,
 	fetchBaseLinkerOrderPackages,
@@ -33,8 +33,8 @@ import {
 	type OrderReturnsQuery,
 	type OrdersQuery,
 	type StatusEventsByPackageId,
-} from '@/features/returns/server/sources/baselinker.client';
-import type { BaseLinkerJournalLog } from '@/features/returns/server/sources/baselinker.schemas';
+} from '@/features/returns/server/sources/baselinker/baselinker.client';
+import type { BaseLinkerJournalLog } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 import { getProcessSingleton } from '@/shared/lib/process-singleton';
 
 const STATUS_NAMES_TTL_MILLISECONDS = 60 * 60_000;

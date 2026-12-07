@@ -1,10 +1,10 @@
 import 'server-only';
 import { z } from 'zod';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
 import {
 	SHOP_PROFILES,
 	shopMatchingConfigByProfile,
-} from '@/features/returns/model/shop-profiles.constants';
+} from '@/features/returns/model/scanning/shop-profiles.constants';
 
 const DEFAULT_SHOP_PROFILE = 'kozacka';
 

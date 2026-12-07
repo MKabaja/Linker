@@ -6,14 +6,14 @@ import type {
 	UseTraceSearchResult,
 } from '../trace-search/use-trace-search';
 import { saveScanLogAction } from '@/features/returns/actions';
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
-import type { CreateReturnInput } from '@/features/returns/model/returns.schemas';
-import type { ScanLogInput } from '@/features/returns/model/scan-log.schemas';
+import type { ScanLogInput } from '@/features/returns/model/logs/scan-log.schemas';
+import type { CreateReturnInput } from '@/features/returns/model/returns/returns.schemas';
+import type { SearchCandidate } from '@/features/returns/model/scanning/order-search.types';
 import type {
 	PendingReturnView,
 	TypedNumberCandidate,
-} from '@/features/returns/model/typed-number.types';
-import { pickScannedLabel } from '@/features/returns/utils/scanned-label';
+} from '@/features/returns/model/scanning/typed-number.types';
+import { pickScannedLabel } from '@/features/returns/utils/matching/scanned-label';
 import { playHitFeedback, unlockAudio } from '../feedback/scanner-feedback';
 import { showDuplicateToast, showMatchToast } from '../feedback/scanner-toast';
 import type { Phase } from '../returns-scanner.types';

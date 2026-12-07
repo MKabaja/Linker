@@ -1,13 +1,13 @@
 import { toast } from 'sonner';
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
-import type { DuplicateReturnWarning } from '@/features/returns/model/returns.types';
-import type { TraceEntry } from '@/features/returns/model/traces.types';
+import type { DuplicateReturnWarning } from '@/features/returns/model/returns/returns.types';
+import type { SearchCandidate } from '@/features/returns/model/scanning/order-search.types';
+import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
+import { pickScannedLabel } from '@/features/returns/utils/matching/scanned-label';
 import {
 	carrierLabelByCarrier,
 	detectCarrier,
-} from '@/features/returns/utils/carrier';
-import { pickScannedLabel } from '@/features/returns/utils/scanned-label';
-import { shortenNumber } from '@/features/returns/utils/trace-format';
+} from '@/features/returns/utils/reading/carrier';
+import { shortenNumber } from '@/features/returns/utils/traces/trace-format';
 
 const TOAST_DURATION_MS = 8_000;
 const UNKNOWN_CARRIER_LABEL = 'Paczka';
@@ -81,4 +81,4 @@ function describeExistingReturn(
 		: received;
 }
 
-export { describeMatchedParcel, showDuplicateToast, showMatchToast };
+export { showDuplicateToast, showMatchToast };

@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import type { SearchResponse } from '@/features/returns/model/order-search.types';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import type { SearchResponse } from '@/features/returns/model/scanning/order-search.types';
 import type {
 	RawRead,
 	TraceEntry,
-} from '@/features/returns/model/traces.types';
-import type { Carrier } from '@/features/returns/utils/carrier';
-import { readsFromManual } from '@/features/returns/utils/read-classifier';
+} from '@/features/returns/model/scanning/traces.types';
+import type { Carrier } from '@/features/returns/utils/reading/carrier';
+import { readsFromManual } from '@/features/returns/utils/reading/read-classifier';
 import { requestTypedNumber } from '../scanner-actions';
 import {
 	checkTypedSuffix,

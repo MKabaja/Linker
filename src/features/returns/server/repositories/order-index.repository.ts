@@ -23,9 +23,9 @@ import type {
 	IndexedOrderItem,
 	IndexedPackage,
 	OrderIndexEntry,
-} from '@/features/returns/model/order-index.types';
-import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
-import { collectPackageNumbersByOrderId } from '@/features/returns/server/mappers/package-numbers.mapper';
+} from '@/features/returns/model/orders/order-index.types';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
+import { collectPackageNumbersByOrderId } from '@/features/returns/server/mappers/packages/package-numbers.mapper';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
 
 const WRITE_BATCH_SIZE = 200;
@@ -125,9 +125,6 @@ async function upsertBatch(entries: OrderIndexEntry[], syncedAt: Date) {
 	});
 }
 
-/**
- * Zastępuje wszystkie przesyłki zamówienia i oznacza je jako sprawdzone.
- */
 async function replaceOrderPackages({
 	orderId,
 	packages,
@@ -151,17 +148,6 @@ async function replaceOrderPackages({
 			.set({ packagesSyncedAt: checkedAt })
 			.where(eq(indexedOrders.orderId, orderId));
 	});
-}
-
-async function markPackagesChecked(orderIds: number[], checkedAt: Date) {
-	if (orderIds.length === 0) {
-		return;
-	}
-
-	await db
-		.update(indexedOrders)
-		.set({ packagesSyncedAt: checkedAt })
-		.where(inArray(indexedOrders.orderId, orderIds));
 }
 
 /**
@@ -229,15 +215,6 @@ async function deleteOrdersBefore(before: Date): Promise<number> {
 	const deleted = await db
 		.delete(indexedOrders)
 		.where(lt(orderDate, before.toISOString()))
-		.returning({ orderId: indexedOrders.orderId });
-
-	return deleted.length;
-}
-
-async function deleteOrdersBySource(source: string): Promise<number> {
-	const deleted = await db
-		.delete(indexedOrders)
-		.where(eq(indexedOrders.orderSource, source))
 		.returning({ orderId: indexedOrders.orderId });
 
 	return deleted.length;
@@ -400,13 +377,11 @@ function toUnixSeconds(date: Date): number {
 export {
 	countOrdersPendingPackages,
 	deleteOrdersBefore,
-	deleteOrdersBySource,
 	findAllIndexedOrders,
 	findIndexedOrderEntry,
 	findIndexedOrderIds,
 	findIndexedOrderItems,
 	findOrderIdsPendingPackages,
-	markPackagesChecked,
 	replaceOrderPackages,
 	upsertIndexedOrders,
 };

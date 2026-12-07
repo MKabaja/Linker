@@ -1,0 +1,47 @@
+import type {
+	ReturnItemCondition,
+	ReturnKind,
+	ReturnMatchedBy,
+} from '@/features/returns/model/returns/returns.types';
+
+const MAX_INTEGER_ID = 2_147_483_647;
+
+type ReturnKindLabelByKind = Record<ReturnKind, string>;
+
+type MatchedByLabelByMatchedBy = Record<ReturnMatchedBy, string>;
+
+type ConditionLabelByCondition = Record<ReturnItemCondition, string>;
+
+const BONUS_TRACE_ID = 'bonus';
+
+const BASELINKER_PANEL_ORDER_URL =
+	'https://panel-d.baselinker.com/orders.php#order:';
+
+const RETURN_NOTE_MAX_LENGTH = 2000;
+
+const returnKindLabelByKind: ReturnKindLabelByKind = {
+	full: 'Pełny',
+	partial: 'Częściowy',
+};
+
+const matchedByLabelByMatchedBy: MatchedByLabelByMatchedBy = {
+	auto: 'Dopasowano automatycznie',
+	'manual-pick': 'Wybrano ręcznie z listy',
+	'manual-entry': 'Wpisano numer',
+	imported: 'Import z demo',
+};
+
+const conditionLabelByCondition: ConditionLabelByCondition = {
+	accepted: 'przyjęte',
+	damaged: 'uszkodzone',
+};
+
+export {
+	BASELINKER_PANEL_ORDER_URL,
+	BONUS_TRACE_ID,
+	conditionLabelByCondition,
+	MAX_INTEGER_ID,
+	matchedByLabelByMatchedBy,
+	RETURN_NOTE_MAX_LENGTH,
+	returnKindLabelByKind,
+};

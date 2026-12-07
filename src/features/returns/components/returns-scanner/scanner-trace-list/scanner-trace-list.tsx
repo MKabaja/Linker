@@ -1,6 +1,6 @@
 import { cn } from 'cn';
-import type { SearchResponse } from '@/features/returns/model/order-search.types';
-import type { TraceEntry } from '@/features/returns/model/traces.types';
+import type { SearchResponse } from '@/features/returns/model/scanning/order-search.types';
+import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import { scannerTraceListStyles } from './scanner-trace-list.styles';
 
 const VISIBLE_TRACE_COUNT = 3;
@@ -10,9 +10,6 @@ type ScannerTraceListProps = {
 	result: SearchResponse | null;
 };
 
-/**
- * Trzy ostatnie tropy skanu ze stanem: czytam, nic nie znaleziono, kandydaci albo trafienie.
- */
 export function ScannerTraceList({ entries, result }: ScannerTraceListProps) {
 	const { glassPanel, traceList, traceItem, traceText } =
 		scannerTraceListStyles;

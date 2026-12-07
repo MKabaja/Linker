@@ -7,8 +7,8 @@ import {
 	SheetTitle,
 } from '@/shared/components/sheet';
 import { useCandidateProducts } from './use-candidate-products';
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
-import { estimateMatchConfidence } from '@/features/returns/utils/match-confidence';
+import type { SearchCandidate } from '@/features/returns/model/scanning/order-search.types';
+import { estimateMatchConfidence } from '@/features/returns/utils/matching/match-confidence';
 import { scannerSheetStyles } from '../scanner-sheet.styles';
 import { ScannerCandidateCard } from './scanner-candidates-sheet.candidate-card';
 import { scannerCandidatesSheetStyles } from './scanner-candidates-sheet.styles';

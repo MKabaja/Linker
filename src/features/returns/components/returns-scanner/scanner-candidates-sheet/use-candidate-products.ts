@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { getCandidateProductsAction } from '@/features/returns/actions';
-import type { CandidateProduct } from '@/features/returns/model/candidate-products.types';
+import type { CandidateProduct } from '@/features/returns/model/returns/candidate-products.types';
 
 type CandidateProductsState =
 	| { status: 'loading' }
