@@ -23,7 +23,7 @@ Integracja produktów Primavera z BaseLinkerem. Stack: Next.js 16.3 (App Router,
 
 Gotowe = `lint:fix`, `typecheck` i `npm test` bez błędów, przy większych zmianach także `build`. Podawaj rzeczywiste wyniki.
 
-Testy leżą obok pliku (`x.test.ts`) i sprawdzają tylko reguły biznesowe i bezpieczeństwa w czystych funkcjach; bez testów renderowania, konfiguracji i trywialnych mapowań.
+Testy leżą w `__tests__/` w folderze testowanego modułu (`<folder>/__tests__/x.test.ts`, importy przez `@/`), nigdy w globalnym folderze testów. Sprawdzają tylko reguły biznesowe i bezpieczeństwa w czystych funkcjach; bez testów renderowania, konfiguracji i trywialnych mapowań.
 
 ## Komunikacja i sposób pracy
 
