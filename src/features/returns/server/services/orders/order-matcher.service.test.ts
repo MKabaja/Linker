@@ -38,7 +38,7 @@ describe('matchOrdersByTraces', () => {
 
 	it('zwraca trafienie BaseLinkera na żywo jako kandydata, nie jako auto', async () => {
 		const { matchOrdersByTraces } = await import(
-			'@/features/returns/server/services/order-matcher.service'
+			'@/features/returns/server/services/orders/order-matcher.service'
 		);
 		const trace: TraceQuery = {
 			id: 't1@1',
@@ -60,7 +60,7 @@ describe('matchOrdersByTraces', () => {
 
 	it('kod zwrotu rozwiązuje przekazana funkcja wyszukująca, jednym wywołaniem', async () => {
 		const { matchOrdersByTraces } = await import(
-			'@/features/returns/server/services/order-matcher.service'
+			'@/features/returns/server/services/orders/order-matcher.service'
 		);
 		const targetOrderId = generateOrders(200)[5].orderId;
 		const findOrderIdsByReturnReference = vi.fn(

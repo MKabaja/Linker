@@ -31,13 +31,13 @@ import {
 	returnPageParamsSchema,
 	returnPageSearchParamsSchema,
 } from '@/features/returns/model/returns-page.schemas';
-import { getOrderDetails } from '@/features/returns/server/services/order-details.service';
-import { getOrderLiveDetails } from '@/features/returns/server/services/order-live-details.service';
-import { getReturnItemImageUrls } from '@/features/returns/server/services/return-item-images.service';
+import { getOrderDetails } from '@/features/returns/server/services/orders/order-details.service';
+import { getOrderLiveDetails } from '@/features/returns/server/services/orders/order-live-details.service';
+import { getReturnItemImageUrls } from '@/features/returns/server/services/returns/return-item-images.service';
 import {
 	getReturn,
 	getReturnNeighbors,
-} from '@/features/returns/server/services/returns.service';
+} from '@/features/returns/server/services/returns/returns.service';
 import { carrierLabelByCarrier } from '@/features/returns/utils/reading/carrier';
 import { describeReturnMatch } from '@/features/returns/utils/returns/return-match';
 import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';

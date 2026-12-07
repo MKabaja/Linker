@@ -35,8 +35,9 @@ import type {
 	PendingReturnView,
 	TypedNumberSearchResult,
 } from '@/features/returns/model/typed-number.types';
-import { getCandidateProducts } from '@/features/returns/server/services/candidate-products.service';
-import { getPendingReturns } from '@/features/returns/server/services/pending-returns.service';
+import { getCandidateProducts } from '@/features/returns/server/services/orders/candidate-products.service';
+import { searchTypedNumber } from '@/features/returns/server/services/orders/typed-number-search.service';
+import { getPendingReturns } from '@/features/returns/server/services/returns/pending-returns.service';
 import {
 	changeReturnCorrection,
 	createReturn,
@@ -44,9 +45,8 @@ import {
 	getReturnRecord,
 	restoreReturn,
 	updateReturn,
-} from '@/features/returns/server/services/returns.service';
+} from '@/features/returns/server/services/returns/returns.service';
 import { saveScanLog } from '@/features/returns/server/services/scan-log.service';
-import { searchTypedNumber } from '@/features/returns/server/services/typed-number-search.service';
 import {
 	isEventLogEnabled,
 	logReturnsEvent,

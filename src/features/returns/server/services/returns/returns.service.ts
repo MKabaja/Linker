@@ -35,7 +35,7 @@ import {
 	updateReturnWithEvent,
 } from '@/features/returns/server/repositories/returns.repository';
 import { buildReturnsCsv } from '@/features/returns/utils/returns/returns-csv';
-import { getOrderDetails } from './order-details.service';
+import { getOrderDetails } from '../orders/order-details.service';
 
 type NewReturnRequest = {
 	orderId: number;
