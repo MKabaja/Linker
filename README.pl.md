@@ -125,16 +125,10 @@ CREATE DATABASE linker OWNER linker;
 **3. Skonfiguruj środowisko**
 
 ```powershell
-copy .env.example .env.local
+npm run env:setup
 ```
 
-Uzupełnij `.env.local` (opis zmiennych [poniżej](#zmienne-środowiskowe)). Minimum:
-
-```env
-DATABASE_URL=postgresql://linker:silne-haslo@127.0.0.1:5432/linker
-BASELINKER_TOKEN=...
-RETURNS_SYNC_ENABLED=true
-```
+Skrypt pyta o tokeny i dane połączenia z bazą, po czym zapisuje `.env.local` (z wygenerowanym `SYNC_SECRET`). Opis zmiennych [poniżej](#zmienne-środowiskowe); `.env.example` to wzór poglądowy.
 
 **4. Utwórz tabele i pierwsze konto**
 
@@ -187,7 +181,7 @@ Serwer wypisze adresy, np. `https://localhost:3443` i `https://192.168.1.20:3443
 
 Synchronizacja zamówień z BaseLinkerem startuje razem z serwerem (co 2 minuty), gdy `RETURNS_SYNC_ENABLED=true`.
 
-> `scripts/start-linker.cmd` robi wszystkie te kroki jednym kliknięciem (`start-linker.cmd build` dodatkowo przebudowuje aplikację), ale obecnie uruchamia też bazę w Dockerze. Na komputerze z natywnym PostgreSQL uruchamiaj kroki ręcznie albo usuń z kopii skryptu część z Dockerem.
+> `scripts/start-linker.cmd` robi wszystkie te kroki jednym kliknięciem (nie używa Dockera i zakłada PostgreSQL uruchomiony jako usługa Windows). `start-linker.cmd build` wykonuje też migracje bazy i przebudowuje aplikację.
 
 Aby serwer i OCR startowały same po restarcie komputera, zarejestruj je jako usługi Windows, np. przez [NSSM](https://nssm.cc), albo jako zadania w Harmonogramie zadań.
 
@@ -229,6 +223,7 @@ Wszystkie w `.env.local` (plik nie trafia do repozytorium). Wzór: `.env.example
 | --- | --- |
 | `npm run dev` / `npm run dev:lan` | Serwer deweloperski (lokalnie / HTTPS w sieci) |
 | `npm run build` | Build produkcyjny |
+| `npm run env:setup` | `.env.local` dla produkcji (interaktywnie) |
 | `npm run db:migrate` | Migracje bazy |
 | `npm run db:generate` | Nowa migracja ze zmian w schematach |
 | `npm run user:create` | Nowe konto (interaktywnie) |
