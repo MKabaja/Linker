@@ -54,6 +54,8 @@ src/features/<feature>/
 
 Puste foldery nie są wymagane. Tworzymy tylko te warstwy, których feature faktycznie potrzebuje.
 
+W dużym feature pliki wewnątrz warstwy (`utils/`, `model/`, `server/sources|mappers|services/`) można grupować w podfoldery tematyczne (w `returns`: `utils/matching/`, `server/services/orders/`, `server/mappers/packages/`). Podfolder nazywamy od przedmiotu (czego dotyczy kod), nie od rodzaju kodu. Plik współdzielony przez kilka tematów zostaje w korzeniu warstwy (np. `utils/normalize-text.ts`). Reguły warstw (A4, globy Biome `**`) obowiązują także w podfolderach.
+
 Stałe trafiają do warstwy, która je zna: konfiguracja źródła (URL, timeouty, czas życia cache) do `server/sources/*.config.ts`, stałe domeny i widoku do `model/*.constants.ts`.
 
 `src/database/` – cała infrastruktura bazy w jednym miejscu (jak katalog `database/` w Laravelu). Baza jest jedna i wspólna, a tabele łączą się kluczami obcymi między feature'ami, więc nie rozrzucamy ich po `features/`:

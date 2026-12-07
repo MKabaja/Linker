@@ -86,7 +86,7 @@ Prototyp jest **całkowicie darmowy i bez AI**. AI do odczytu etykiet rozważamy
 
 ### Wykluczenia (dane sklepu na każdej etykiecie zwrotnej)
 
-Stała w `model/returns.constants.ts`: telefon sklepu (`…9093`), `Pcim 720`, `32-432`, `Pcim`, `KozackaDrogeria`, `Kozacka`, `Drogeria`. Bez tego każdy zwrot „pasowałby” do wszystkiego.
+Stała w `model/returns/returns.constants.ts`: telefon sklepu (`…9093`), `Pcim 720`, `32-432`, `Pcim`, `KozackaDrogeria`, `Kozacka`, `Drogeria`. Bez tego każdy zwrot „pasowałby” do wszystkiego.
 
 ### Punktacja poziomu 2 (`scoreCandidates`, czysta funkcja)
 
