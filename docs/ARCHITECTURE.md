@@ -54,7 +54,7 @@ src/features/<feature>/
 
 Puste foldery nie są wymagane. Tworzymy tylko te warstwy, których feature faktycznie potrzebuje.
 
-W dużym feature pliki wewnątrz warstwy (`utils/`, `model/`, `server/sources|mappers|services/`) można grupować w podfoldery tematyczne (w `returns`: `utils/matching/`, `server/services/orders/`, `server/mappers/packages/`). Podfolder nazywamy od przedmiotu (czego dotyczy kod), nie od rodzaju kodu. Plik współdzielony przez kilka tematów zostaje w korzeniu warstwy (np. `utils/normalize-text.ts`). Reguły warstw (A4, globy Biome `**`) obowiązują także w podfolderach.
+W dużym feature pliki wewnątrz warstwy (`utils/`, `model/`, `server/sources|mappers|services/`) można grupować w podfoldery tematyczne (w `returns`: `utils/matching/`, `server/services/orders/`, `server/mappers/packages/`). Dotyczy to także `components/`: foldery komponentów można grupować według ekranu (`components/return-details/`, `components/returns-list/`), a każdy komponent nadal leży we własnym folderze z `index.ts` (A7). Podfolder nazywamy od przedmiotu (czego dotyczy kod), nie od rodzaju kodu. Plik współdzielony przez kilka tematów zostaje w korzeniu warstwy (np. `utils/normalize-text.ts`). Reguły warstw (A4, globy Biome `**`) obowiązują także w podfolderach.
 
 Stałe trafiają do warstwy, która je zna: konfiguracja źródła (URL, timeouty, czas życia cache) do `server/sources/*.config.ts`, stałe domeny i widoku do `model/*.constants.ts`.
 
@@ -161,7 +161,7 @@ Powody:
 - łatwo o cykliczne importy,
 - bezpośrednia ścieżka mówi od razu, z której warstwy coś pochodzi, a to jest cel tej architektury.
 
-**Jedyny dozwolony wyjątek:** folder komponentu `components/<component>/index.ts` (także w `src/shared/components/`), który eksportuje **wyłącznie** publiczny komponent (i ewentualnie jego typ propsów albo warianty stylów). Ukrywa części wewnętrzne, a nie agreguje całego feature'a.
+**Jedyny dozwolony wyjątek:** folder komponentu `components/<component>/index.ts` albo, przy grupowaniu według ekranu, `components/<group>/<component>/index.ts` (także w `src/shared/components/`), który eksportuje **wyłącznie** publiczny komponent (i ewentualnie jego typ propsów albo warianty stylów). Ukrywa części wewnętrzne, a nie agreguje całego feature'a.
 
 ```ts
 // src/features/products/components/products-table/index.ts
