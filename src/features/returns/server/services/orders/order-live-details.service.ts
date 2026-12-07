@@ -2,7 +2,7 @@ import 'server-only';
 import type {
 	OrderLiveDetails,
 	OrderLiveDetailsResult,
-} from '@/features/returns/model/order-live.types';
+} from '@/features/returns/model/orders/order-live.types';
 import {
 	findRemoteOrderCustomer,
 	findRemotePickPackEvents,

@@ -1,4 +1,4 @@
-import type { Rect } from '@/features/returns/model/traces.types';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
 
 type Size = { width: number; height: number };
 

@@ -2,7 +2,7 @@ import type {
 	ReturnsCorrectionFilter,
 	ReturnsListFilters,
 	ReturnsSort,
-} from '@/features/returns/model/returns-list.types';
+} from '@/features/returns/model/returns/returns-list.types';
 
 type SortLabelBySort = Record<ReturnsSort, string>;
 

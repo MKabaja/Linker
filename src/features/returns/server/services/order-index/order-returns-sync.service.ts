@@ -1,5 +1,5 @@
 import 'server-only';
-import type { OrderReturnsSyncSummary } from '@/features/returns/model/order-returns.types';
+import type { OrderReturnsSyncSummary } from '@/features/returns/model/orders/order-returns.types';
 import { invalidateIndexedOrders } from '@/features/returns/server/repositories/indexed-orders.cache';
 import { upsertOrderReturns } from '@/features/returns/server/repositories/order-returns.repository';
 import { findRemoteOrderReturns } from '@/features/returns/server/repositories/remote-orders.repository';

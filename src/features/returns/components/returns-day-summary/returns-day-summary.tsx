@@ -1,6 +1,6 @@
 import { StatTile } from '@/shared/components/stat-tile';
-import type { DayReturns } from '@/features/returns/model/returns.types';
-import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
+import type { DayReturns } from '@/features/returns/model/returns/returns.types';
+import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import { returnsDaySummaryStyles } from './returns-day-summary.styles';
 

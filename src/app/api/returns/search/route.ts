@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { getCurrentUser } from '@/features/auth/server/services/current-user.service';
-import { searchOrdersRequestSchema } from '@/features/returns/model/returns.schemas';
+import { searchOrdersRequestSchema } from '@/features/returns/model/returns/returns.schemas';
 import { searchOrders } from '@/features/returns/server/services/orders/order-search.service';
 import { parseJsonOrNull } from '@/shared/lib/parse-json';
 import { readLimitedBody } from '@/shared/lib/read-limited-body';

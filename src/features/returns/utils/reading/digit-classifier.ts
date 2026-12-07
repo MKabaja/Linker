@@ -1,11 +1,11 @@
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
 import type {
 	NumberTraceKind,
 	Pattern,
 	RawRead,
 	Rect,
 	TraceSource,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import {
 	extractDpdParcelNumber,
 	isInpostReturnNumber,

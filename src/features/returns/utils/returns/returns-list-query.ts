@@ -1,5 +1,5 @@
-import { defaultReturnsListFilters } from '@/features/returns/model/returns-list.constants';
-import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
+import { defaultReturnsListFilters } from '@/features/returns/model/returns/returns-list.constants';
+import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 
 /**
  * Zamienia zakres listy na parametry adresu; wartości domyślne (sortowanie, filtr) i brak dnia są pomijane.

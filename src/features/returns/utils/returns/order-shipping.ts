@@ -3,7 +3,7 @@ import type {
 	PickPackEvent,
 	ShipmentDate,
 	TrackingEvent,
-} from '@/features/returns/model/order-live.types';
+} from '@/features/returns/model/orders/order-live.types';
 
 const PACKING_FINISHED_ACTION_TYPE = 11;
 const TRACKING_STATUS_SHIPPED = 2;

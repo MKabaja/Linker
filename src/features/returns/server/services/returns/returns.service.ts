@@ -1,7 +1,7 @@
 import 'server-only';
-import type { NewReturnItem } from '@/features/returns/model/new-return.types';
-import type { ScannerMatchedBy } from '@/features/returns/model/return-origin.constants';
-import type { UpdateReturn } from '@/features/returns/model/returns.schemas';
+import type { NewReturnItem } from '@/features/returns/model/returns/new-return.types';
+import type { ScannerMatchedBy } from '@/features/returns/model/returns/return-origin.constants';
+import type { UpdateReturn } from '@/features/returns/model/returns/returns.schemas';
 import type {
 	CreateReturnResult,
 	CsvFile,
@@ -15,12 +15,12 @@ import type {
 	ReturnRecord,
 	SetReturnCorrectionResult,
 	UpdateReturnResult,
-} from '@/features/returns/model/returns.types';
-import { defaultReturnsListFilters } from '@/features/returns/model/returns-list.constants';
+} from '@/features/returns/model/returns/returns.types';
+import { defaultReturnsListFilters } from '@/features/returns/model/returns/returns-list.constants';
 import type {
 	ReturnsCorrectionFilter,
 	ReturnsListScope,
-} from '@/features/returns/model/returns-list.types';
+} from '@/features/returns/model/returns/returns-list.types';
 import { toDuplicateReturnWarning } from '@/features/returns/server/mappers/returns/duplicate-return.mapper';
 import {
 	findReturnById,

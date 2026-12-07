@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { ScoredCandidate } from '@/features/returns/model/order-scoring.types';
-import { BONUS_TRACE_ID } from '@/features/returns/model/returns.constants';
+import { BONUS_TRACE_ID } from '@/features/returns/model/returns/returns.constants';
+import type { ScoredCandidate } from '@/features/returns/model/scanning/order-scoring.types';
 import { estimateMatchConfidence } from '@/features/returns/utils/matching/match-confidence';
 
 type Reason = ScoredCandidate['reasons'][number];

@@ -1,6 +1,6 @@
 import { cn } from 'cn';
-import type { SearchResponse } from '@/features/returns/model/order-search.types';
-import type { TraceEntry } from '@/features/returns/model/traces.types';
+import type { SearchResponse } from '@/features/returns/model/scanning/order-search.types';
+import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import { scannerTraceListStyles } from './scanner-trace-list.styles';
 
 const VISIBLE_TRACE_COUNT = 3;

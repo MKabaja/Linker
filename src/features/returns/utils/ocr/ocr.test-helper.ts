@@ -1,5 +1,5 @@
-import type { OcrResponse } from '@/features/returns/model/ocr.types';
-import type { Rect } from '@/features/returns/model/traces.types';
+import type { OcrResponse } from '@/features/returns/model/scanning/ocr.types';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
 
 type OcrTestLine = [engine: string, text: string, bbox?: Rect];
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
 import { toTypedNumberCandidate } from '@/features/returns/server/mappers/orders/typed-number-candidate.mapper';
 
 const order: IndexedOrder = {

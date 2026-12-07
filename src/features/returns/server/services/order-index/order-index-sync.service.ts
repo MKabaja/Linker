@@ -3,7 +3,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import type {
 	PackagesSyncSummary,
 	SyncSummary,
-} from '@/features/returns/model/order-index.types';
+} from '@/features/returns/model/orders/order-index.types';
 import { invalidateIndexedOrders } from '@/features/returns/server/repositories/indexed-orders.cache';
 import {
 	countOrdersPendingPackages,

@@ -1,4 +1,4 @@
-import { shopMatchingConfigByProfile } from '@/features/returns/model/shop-profiles.constants';
+import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
 import type {
 	BaseLinkerJournalLog,
 	BaseLinkerOrder,

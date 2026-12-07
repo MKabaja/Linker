@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { defaultReturnsListFilters } from '@/features/returns/model/returns-list.constants';
-import { returnsListSearchParamsSchema } from '@/features/returns/model/returns-page.schemas';
+import { defaultReturnsListFilters } from '@/features/returns/model/returns/returns-list.constants';
+import { returnsListSearchParamsSchema } from '@/features/returns/model/returns/returns-page.schemas';
 import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 
 describe('toReturnsListSearch', () => {

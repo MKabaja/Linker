@@ -2,11 +2,11 @@ import Papa from 'papaparse';
 import {
 	conditionLabelByCondition,
 	returnKindLabelByKind,
-} from '@/features/returns/model/returns.constants';
+} from '@/features/returns/model/returns/returns.constants';
 import type {
 	ReturnItem,
 	ReturnRecord,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import { formatWarsawTime } from '@/shared/lib/warsaw-time';
 
 const BYTE_ORDER_MARK = String.fromCharCode(0xfeff);

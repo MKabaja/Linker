@@ -1,8 +1,8 @@
 import { Suspense, use } from 'react';
 import { ProductThumbnail } from '@/features/products/components/product-thumbnail';
 import { Skeleton } from '@/shared/components/skeleton';
-import type { ImageUrlByItemId } from '@/features/returns/model/product-images.types';
-import type { ReturnItem } from '@/features/returns/model/returns.types';
+import type { ImageUrlByItemId } from '@/features/returns/model/returns/product-images.types';
+import type { ReturnItem } from '@/features/returns/model/returns/returns.types';
 
 type ReturnItemThumbnailProps = {
 	item: ReturnItem;

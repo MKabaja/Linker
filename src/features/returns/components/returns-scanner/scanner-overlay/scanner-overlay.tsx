@@ -7,7 +7,10 @@ import {
 import { useElementSize } from '@/shared/hooks/use-element-size';
 import type { TapTarget } from '../camera/use-tap-target';
 import { useNowMs } from './use-now-ms';
-import type { Rect, TraceEntry } from '@/features/returns/model/traces.types';
+import type {
+	Rect,
+	TraceEntry,
+} from '@/features/returns/model/scanning/traces.types';
 import { isTapTargetActive } from '@/features/returns/utils/scanner/scan-plan';
 import {
 	mapRectToCover,

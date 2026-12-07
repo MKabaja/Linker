@@ -2,7 +2,7 @@ import type {
 	Pattern,
 	PatternSlot,
 	PhoneTraceQuery,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import { foldPolishText } from '@/features/returns/utils/normalize-text';
 
 const PHONE_LENGTH = 9;

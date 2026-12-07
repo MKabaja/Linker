@@ -1,5 +1,5 @@
-import type { ClientEvent } from '@/features/returns/model/event-log.schemas';
-import type { ClientEventFields } from '@/features/returns/model/event-log.types';
+import type { ClientEvent } from '@/features/returns/model/logs/event-log.schemas';
+import type { ClientEventFields } from '@/features/returns/model/logs/event-log.types';
 import { appendEvent, takeBatch } from './scan-event-buffer';
 
 const EVENTS_URL = '/api/returns/events';

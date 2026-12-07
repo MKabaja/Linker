@@ -1,5 +1,5 @@
 import { updateReturnAction } from '@/features/returns/actions';
-import type { UpdateReturnInput } from '@/features/returns/model/returns.schemas';
+import type { UpdateReturnInput } from '@/features/returns/model/returns/returns.schemas';
 
 type FailedStatus = 'notFound' | 'deleted' | 'invalid';
 

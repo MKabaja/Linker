@@ -1,7 +1,7 @@
 import type {
 	ReturnEvent,
 	ReturnEventKind,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import { formatWarsawDateTime } from '@/shared/lib/warsaw-time';
 import { returnHistoryStyles } from './return-history.styles';
 

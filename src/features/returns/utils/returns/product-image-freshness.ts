@@ -1,4 +1,4 @@
-import type { ProductImageRecord } from '@/features/returns/model/product-images.types';
+import type { ProductImageRecord } from '@/features/returns/model/returns/product-images.types';
 
 const PRODUCT_IMAGE_TTL_MILLISECONDS = 30 * 24 * 60 * 60_000;
 

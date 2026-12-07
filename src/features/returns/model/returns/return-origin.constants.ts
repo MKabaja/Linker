@@ -1,4 +1,4 @@
-import type { ReturnMatchedBy } from '@/features/returns/model/returns.types';
+import type { ReturnMatchedBy } from '@/features/returns/model/returns/returns.types';
 
 type ScannerMatchedBy = Exclude<ReturnMatchedBy, 'imported'>;
 

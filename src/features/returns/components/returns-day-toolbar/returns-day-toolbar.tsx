@@ -5,7 +5,7 @@ import { ReturnsCorrectionFilterNav } from '@/features/returns/components/return
 import { ReturnsDatePicker } from '@/features/returns/components/returns-date-picker';
 import { ReturnsSortSelect } from '@/features/returns/components/returns-sort-select';
 import { buttonVariants } from '@/shared/components/button';
-import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
+import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 import { returnsDayToolbarStyles } from './returns-day-toolbar.styles';
 
 type ReturnsDayToolbarProps = {

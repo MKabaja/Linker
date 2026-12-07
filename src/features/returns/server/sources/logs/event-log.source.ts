@@ -2,7 +2,7 @@ import 'server-only';
 import { execFile } from 'node:child_process';
 import { appendFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
-import type { ReturnsEventInput } from '@/features/returns/model/event-log.types';
+import type { ReturnsEventInput } from '@/features/returns/model/logs/event-log.types';
 import {
 	groupLinesByDay,
 	type QueuedEvent,

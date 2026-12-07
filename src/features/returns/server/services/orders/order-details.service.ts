@@ -1,9 +1,9 @@
 import 'server-only';
-import type { OrderIndexEntry } from '@/features/returns/model/order-index.types';
+import type { OrderIndexEntry } from '@/features/returns/model/orders/order-index.types';
 import type {
 	OrderDetails,
 	OrderDetailsResult,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import { invalidateIndexedOrders } from '@/features/returns/server/repositories/indexed-orders.cache';
 import {
 	findIndexedOrderEntry,

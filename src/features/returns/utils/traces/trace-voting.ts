@@ -1,4 +1,4 @@
-import type { Pattern } from '@/features/returns/model/traces.types';
+import type { Pattern } from '@/features/returns/model/scanning/traces.types';
 import { slotCost } from '@/features/returns/utils/matching/pattern-cost';
 
 const MIN_MERGE_COST = 1.3;

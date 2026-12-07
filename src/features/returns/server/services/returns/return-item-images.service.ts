@@ -2,8 +2,8 @@ import 'server-only';
 import type {
 	ImageUrlByItemId,
 	ProductImageRecord,
-} from '@/features/returns/model/product-images.types';
-import type { ReturnRecord } from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/product-images.types';
+import type { ReturnRecord } from '@/features/returns/model/returns/returns.types';
 import {
 	type MatchableReturnItem,
 	mapProductImageRecords,

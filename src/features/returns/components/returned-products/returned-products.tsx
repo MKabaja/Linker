@@ -4,8 +4,8 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import { Suspense, use } from 'react';
 import { ProductThumbnail } from '@/features/products/components/product-thumbnail';
 import { Skeleton } from '@/shared/components/skeleton';
-import type { ImageUrlByItemId } from '@/features/returns/model/product-images.types';
-import type { ReturnItem } from '@/features/returns/model/returns.types';
+import type { ImageUrlByItemId } from '@/features/returns/model/returns/product-images.types';
+import type { ReturnItem } from '@/features/returns/model/returns/returns.types';
 import { selectReturnedItems } from '@/features/returns/utils/returns/returned-items';
 import { returnedProductsStyles } from './returned-products.styles';
 

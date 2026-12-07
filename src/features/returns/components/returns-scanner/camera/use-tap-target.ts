@@ -1,7 +1,7 @@
 'use client';
 
 import { type PointerEvent, useState } from 'react';
-import type { Rect } from '@/features/returns/model/traces.types';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
 import { isTapTargetActive } from '@/features/returns/utils/scanner/scan-plan';
 import {
 	mapPointFromCover,

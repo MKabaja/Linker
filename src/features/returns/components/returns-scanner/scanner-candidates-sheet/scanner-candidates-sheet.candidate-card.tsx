@@ -1,6 +1,6 @@
 import { ChevronDown, TriangleAlert } from 'lucide-react';
 import type { CandidateProductsState } from './use-candidate-products';
-import type { SearchCandidate } from '@/features/returns/model/order-search.types';
+import type { SearchCandidate } from '@/features/returns/model/scanning/order-search.types';
 import type {
 	ConfidenceLevel,
 	MatchConfidence,

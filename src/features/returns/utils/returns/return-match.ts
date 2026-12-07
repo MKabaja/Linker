@@ -1,7 +1,7 @@
 import type {
 	OrderDetailsPackage,
 	ReturnMatchedBy,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
 import {
 	type Carrier,

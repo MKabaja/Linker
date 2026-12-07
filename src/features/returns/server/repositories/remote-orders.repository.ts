@@ -3,13 +3,13 @@ import type {
 	IndexedPackage,
 	OrderIndexEntry,
 	RemoteResult,
-} from '@/features/returns/model/order-index.types';
+} from '@/features/returns/model/orders/order-index.types';
 import type {
 	OrderCustomer,
 	PickPackEvent,
 	TrackingEvent,
-} from '@/features/returns/model/order-live.types';
-import type { OrderReturnRecord } from '@/features/returns/model/order-returns.types';
+} from '@/features/returns/model/orders/order-live.types';
+import type { OrderReturnRecord } from '@/features/returns/model/orders/order-returns.types';
 import {
 	mapBaseLinkerOrder,
 	mapBaseLinkerPackages,

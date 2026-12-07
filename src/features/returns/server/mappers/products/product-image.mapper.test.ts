@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { IndexedOrderItem } from '@/features/returns/model/order-index.types';
+import type { IndexedOrderItem } from '@/features/returns/model/orders/order-index.types';
 import {
 	mapProductImageRecords,
 	matchReturnItemProductIds,

@@ -1,5 +1,5 @@
-import type { OcrWord } from '@/features/returns/model/ocr.types';
-import type { Rect } from '@/features/returns/model/traces.types';
+import type { OcrWord } from '@/features/returns/model/scanning/ocr.types';
+import type { Rect } from '@/features/returns/model/scanning/traces.types';
 import type { ImageSize } from '@/features/returns/utils/ocr/jpeg-size';
 
 const MIN_NUMBER_DIGITS = 8;

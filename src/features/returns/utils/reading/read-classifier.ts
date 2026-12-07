@@ -1,10 +1,13 @@
-import type { OcrLine, OcrResponse } from '@/features/returns/model/ocr.types';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import type {
+	OcrLine,
+	OcrResponse,
+} from '@/features/returns/model/scanning/ocr.types';
 import type {
 	RawRead,
 	Rect,
 	TraceSource,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import {
 	parseAllegroParcelRead,
 	parseNameMask,

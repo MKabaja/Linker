@@ -1,7 +1,7 @@
 import { Minus, Plus } from 'lucide-react';
 import { Button } from '@/shared/components/button';
-import type { ImageUrlByItemId } from '@/features/returns/model/product-images.types';
-import type { ReturnItem } from '@/features/returns/model/returns.types';
+import type { ImageUrlByItemId } from '@/features/returns/model/returns/product-images.types';
+import type { ReturnItem } from '@/features/returns/model/returns/returns.types';
 import { ReturnItemThumbnail } from './return-editor.item-thumbnail';
 import { returnItemRowStyles } from './return-editor.styles';
 

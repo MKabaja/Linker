@@ -2,7 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { requireUser } from '@/features/auth/server/services/current-user.service';
-import type { CandidateProductsResult } from '@/features/returns/model/candidate-products.types';
+import {
+	type ScanLogInput,
+	scanLogInputSchema,
+} from '@/features/returns/model/logs/scan-log.schemas';
+import type { SaveScanLogResult } from '@/features/returns/model/logs/scan-log.types';
+import type { CandidateProductsResult } from '@/features/returns/model/returns/candidate-products.types';
 import {
 	type CreateReturnInput,
 	createReturnSchema,
@@ -14,27 +19,22 @@ import {
 	returnIdSchema,
 	type UpdateReturnInput,
 	updateReturnSchema,
-} from '@/features/returns/model/returns.schemas';
+} from '@/features/returns/model/returns/returns.schemas';
 import type {
 	CreateReturnResult,
 	DeleteReturnResult,
 	RestoreReturnResult,
 	SetReturnCorrectionResult,
 	UpdateReturnResult,
-} from '@/features/returns/model/returns.types';
-import {
-	type ScanLogInput,
-	scanLogInputSchema,
-} from '@/features/returns/model/scan-log.schemas';
-import type { SaveScanLogResult } from '@/features/returns/model/scan-log.types';
+} from '@/features/returns/model/returns/returns.types';
 import {
 	type TypedNumberRequest,
 	typedNumberRequestSchema,
-} from '@/features/returns/model/typed-number.schemas';
+} from '@/features/returns/model/scanning/typed-number.schemas';
 import type {
 	PendingReturnView,
 	TypedNumberSearchResult,
-} from '@/features/returns/model/typed-number.types';
+} from '@/features/returns/model/scanning/typed-number.types';
 import { getCandidateProducts } from '@/features/returns/server/services/orders/candidate-products.service';
 import { searchTypedNumber } from '@/features/returns/server/services/orders/typed-number-search.service';
 import { getPendingReturns } from '@/features/returns/server/services/returns/pending-returns.service';

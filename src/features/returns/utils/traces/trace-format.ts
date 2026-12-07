@@ -2,7 +2,7 @@ import type {
 	NumberTraceKind,
 	TraceQuery,
 	TraceSource,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import {
 	type PhoneMask,
 	patternToString,

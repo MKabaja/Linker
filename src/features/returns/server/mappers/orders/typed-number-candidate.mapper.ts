@@ -1,7 +1,7 @@
 import 'server-only';
-import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
-import type { ExistingReturn } from '@/features/returns/model/order-search.types';
-import type { TypedNumberCandidate } from '@/features/returns/model/typed-number.types';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
+import type { ExistingReturn } from '@/features/returns/model/scanning/order-search.types';
+import type { TypedNumberCandidate } from '@/features/returns/model/scanning/typed-number.types';
 
 const MILLISECONDS_PER_SECOND = 1000;
 

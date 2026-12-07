@@ -1,7 +1,7 @@
 import type {
 	ReturnedQuantities,
 	ReturnKind,
-} from '@/features/returns/model/returns.types';
+} from '@/features/returns/model/returns/returns.types';
 
 /**
  * Zwraca `full`, gdy każda pozycja ma przyjęte co najmniej tyle sztuk, ile zamówiono, inaczej `partial`.

@@ -2,8 +2,8 @@
 
 import { useOptimistic, useState, useTransition } from 'react';
 import { ReturnKindChip } from '@/features/returns/components/return-kind-chip';
-import type { ImageUrlByItemId } from '@/features/returns/model/product-images.types';
-import type { ReturnItem } from '@/features/returns/model/returns.types';
+import type { ImageUrlByItemId } from '@/features/returns/model/returns/product-images.types';
+import type { ReturnItem } from '@/features/returns/model/returns/returns.types';
 import { getReturnKind } from '@/features/returns/utils/returns/return-kind';
 import { ReturnItemRow } from './return-editor.item-row';
 import { saveReturnChanges } from './return-editor.save';

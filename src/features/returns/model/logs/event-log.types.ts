@@ -1,9 +1,9 @@
-import type { ClientEvent } from '@/features/returns/model/event-log.schemas';
-import type { OcrMode } from '@/features/returns/model/ocr.schemas';
-import type { ScoreDecision } from '@/features/returns/model/order-scoring.types';
-import type { ScannerMatchedBy } from '@/features/returns/model/return-origin.constants';
-import type { ScanOutcome } from '@/features/returns/model/scan-log.schemas';
-import type { TraceKind } from '@/features/returns/model/traces.types';
+import type { ClientEvent } from '@/features/returns/model/logs/event-log.schemas';
+import type { ScanOutcome } from '@/features/returns/model/logs/scan-log.schemas';
+import type { ScannerMatchedBy } from '@/features/returns/model/returns/return-origin.constants';
+import type { OcrMode } from '@/features/returns/model/scanning/ocr.schemas';
+import type { ScoreDecision } from '@/features/returns/model/scanning/order-scoring.types';
+import type { TraceKind } from '@/features/returns/model/scanning/traces.types';
 
 const EVENT_LOG_VERSION = 1;
 

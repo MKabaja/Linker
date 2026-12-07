@@ -1,8 +1,8 @@
-import type { IndexedOrder } from '@/features/returns/model/order-scoring.types';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
 import type {
 	NumberTraceQuery,
 	TraceQuery,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import {
 	type CompiledPattern,
 	compilePattern,

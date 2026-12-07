@@ -1,5 +1,8 @@
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
-import type { RawRead, Rect } from '@/features/returns/model/traces.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
+import type {
+	RawRead,
+	Rect,
+} from '@/features/returns/model/scanning/traces.types';
 import { normalizeCode } from '@/features/returns/utils/normalize-text';
 import {
 	type Carrier,

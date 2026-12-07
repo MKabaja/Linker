@@ -1,11 +1,11 @@
-import type { ScanOutcome } from '@/features/returns/model/scan-log.schemas';
+import type { ScanOutcome } from '@/features/returns/model/logs/scan-log.schemas';
 import type {
 	DurationPercentiles,
 	FailureReasonCount,
 	ScanCountByOutcome,
 	ScanStats,
 	ScanSummaryEntry,
-} from '@/features/returns/model/scan-log.types';
+} from '@/features/returns/model/logs/scan-log.types';
 
 const AUTO_MARGIN_BITS = 3;
 const MEDIAN = 0.5;

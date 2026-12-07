@@ -11,7 +11,7 @@ import { useManualEntry } from './manual-entry/use-manual-entry';
 import { useOcrLoop } from './ocr/use-ocr-loop';
 import { useScanSession } from './scan-session/use-scan-session';
 import { useTraceSearch } from './trace-search/use-trace-search';
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
 import type { Carrier } from '@/features/returns/utils/reading/carrier';
 import { decideCameraStart } from '@/features/returns/utils/scanner/camera-start';
 import type { DetectedCode } from './barcode/barcode-reader';

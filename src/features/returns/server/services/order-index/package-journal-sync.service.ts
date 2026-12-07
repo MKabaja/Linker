@@ -1,5 +1,5 @@
 import 'server-only';
-import type { PackageJournalSyncSummary } from '@/features/returns/model/order-returns.types';
+import type { PackageJournalSyncSummary } from '@/features/returns/model/orders/order-returns.types';
 import {
 	getNextJournalCursor,
 	parseJournalCursor,

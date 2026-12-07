@@ -1,9 +1,9 @@
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
 import type {
 	Pattern,
 	PhoneTraceQuery,
 	TraceQuery,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import {
 	countDiffs,
 	matchCost,

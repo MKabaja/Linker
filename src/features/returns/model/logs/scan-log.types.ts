@@ -1,4 +1,4 @@
-import type { ScanOutcome } from '@/features/returns/model/scan-log.schemas';
+import type { ScanOutcome } from '@/features/returns/model/logs/scan-log.schemas';
 
 type ScanCandidate = { orderId: number; bits: number };
 

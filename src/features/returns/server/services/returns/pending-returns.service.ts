@@ -1,5 +1,5 @@
 import 'server-only';
-import type { PendingReturnView } from '@/features/returns/model/typed-number.types';
+import type { PendingReturnView } from '@/features/returns/model/scanning/typed-number.types';
 import { toPendingReturnView } from '@/features/returns/server/mappers/returns/pending-return.mapper';
 import { findPendingReturns } from '@/features/returns/server/repositories/order-returns.repository';
 

@@ -1,7 +1,7 @@
 import type {
 	NumberTraceKind,
 	TraceQuery,
-} from '@/features/returns/model/traces.types';
+} from '@/features/returns/model/scanning/traces.types';
 import { countDiffs } from '@/features/returns/utils/matching/pattern-cost';
 import { patternToString } from '@/features/returns/utils/matching/pattern-parser';
 import {

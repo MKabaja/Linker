@@ -1,4 +1,4 @@
-import type { TraceQuery } from '@/features/returns/model/traces.types';
+import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
 
 const RETURN_REFERENCE = /^([A-Z0-9]{4})\s?\/\s?(\d{4})$/;
 const RETURN_REFERENCE_IN_TEXT = /(?<![A-Z0-9])[A-Z0-9]{4}\s?\/\s?\d{4}(?!\d)/g;

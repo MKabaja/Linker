@@ -2,8 +2,8 @@ import {
 	createReturnAction,
 	searchTypedNumberAction,
 } from '@/features/returns/actions';
-import type { CreateReturnInput } from '@/features/returns/model/returns.schemas';
-import type { TypedNumberSearchResult } from '@/features/returns/model/typed-number.types';
+import type { CreateReturnInput } from '@/features/returns/model/returns/returns.schemas';
+import type { TypedNumberSearchResult } from '@/features/returns/model/scanning/typed-number.types';
 import type { SaveResult } from './returns-scanner.types';
 
 const SAVE_TIMEOUT_MS = 15_000;

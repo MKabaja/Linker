@@ -1,4 +1,4 @@
-import type { ShopMatchingConfig } from '@/features/returns/model/returns.types';
+import type { ShopMatchingConfig } from '@/features/returns/model/returns/returns.types';
 
 const SHOP_PROFILES = ['kozacka', 'demo'] as const;
 

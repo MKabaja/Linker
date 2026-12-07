@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TraceQuery } from '@/features/returns/model/traces.types';
+import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
 import {
 	LABEL_CODES,
 	makeOrder,

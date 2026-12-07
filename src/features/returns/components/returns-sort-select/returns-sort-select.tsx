@@ -4,9 +4,9 @@ import { useRouter } from 'next/navigation';
 import {
 	RETURNS_SORTS,
 	sortLabelBySort,
-} from '@/features/returns/model/returns-list.constants';
-import type { ReturnsListScope } from '@/features/returns/model/returns-list.types';
-import { returnsSortSchema } from '@/features/returns/model/returns-page.schemas';
+} from '@/features/returns/model/returns/returns-list.constants';
+import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
+import { returnsSortSchema } from '@/features/returns/model/returns/returns-page.schemas';
 import { toReturnsListSearch } from '@/features/returns/utils/returns/returns-list-query';
 import { returnsSortSelectStyles } from './returns-sort-select.styles';
 
