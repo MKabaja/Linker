@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Linker
 
-Integracja produktów Primavera z BaseLinkerem. Stack: Next.js 16.3 (App Router, `reactCompiler`, `typedRoutes`), React 19.2, TypeScript strict, Tailwind 4, Biome 2.4, base-ui + shadcn, TanStack Table, motion. Kontekst domeny: `docs/kontekstProjektu.md`, plan: `docs/planProjektu.md`.
+Integracja produktów Primavera z BaseLinkerem. Stack: Next.js 16.3 (App Router, `reactCompiler`, `typedRoutes`), React 19.2, TypeScript strict, Tailwind 4, Biome 2.4, base-ui + shadcn, TanStack Table, motion. Kontekst domeny: `docs/kontekstProjektu.md`, decyzje: `docs/decyzje.md`.
 
 ## Komendy
 

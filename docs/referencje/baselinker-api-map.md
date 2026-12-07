@@ -151,7 +151,7 @@ Nazwy statusów mogą mieć spacje/tabulatory na końcu — przycinaj (`trim`).
 ### getOrderSources — potwierdzone
 - personal (0, 40588 base.b2b), shop 3010600, blconnect 7715/7726/7727/7728 (KROLEX — wyjaśnia ID z mapowania VAT SellIntegro), allegro 39095 Drogeria_Kozacka i 39097 kozackadrogeria, inpsa 42979, empik 24397, erli_connector 34062, tiktokeu 46805 i inne.
 
-### Co da się wyczytać z etykiet zwrotów (próbki `docs/referencje/etykiety/`)
+### Co da się wyczytać z etykiet zwrotów (próbki lokalne)
 - InPost „zwrot do nadawcy”: kod kreskowy = nowy numer zwrotny (nie ma go w BL); oryginalny numer w tekście „Uwagi nadawcy: ZWROT DO NADAWCY DO Paczki: …” — 3/3 próbki znalezione jako `delivery_package_nr` zamówień TikTok.
 - DPD (Allegro): `Reference 1` = `order_id`.
 - Erli: w uwagach `order_id` i ID Erli (`external_order_id`).
