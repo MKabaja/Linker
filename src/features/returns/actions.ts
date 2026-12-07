@@ -1,7 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { requireUser } from '@/features/auth/server/services/current-user.service';
+import {
+	requireRole,
+	requireUser,
+} from '@/features/auth/server/services/current-user.service';
 import {
 	type ScanLogInput,
 	scanLogInputSchema,
@@ -15,8 +18,10 @@ import {
 	orderIdSchema,
 	type ReturnCorrectionInput,
 	type ReturnIdInput,
+	type ReturnRefundInput,
 	returnCorrectionSchema,
 	returnIdSchema,
+	returnRefundSchema,
 	type UpdateReturnInput,
 	updateReturnSchema,
 } from '@/features/returns/model/returns/returns.schemas';
@@ -25,6 +30,7 @@ import type {
 	DeleteReturnResult,
 	RestoreReturnResult,
 	SetReturnCorrectionResult,
+	SetReturnRefundResult,
 	UpdateReturnResult,
 } from '@/features/returns/model/returns/returns.types';
 import {
@@ -40,6 +46,7 @@ import { searchTypedNumber } from '@/features/returns/server/services/orders/typ
 import { getPendingReturns } from '@/features/returns/server/services/returns/pending-returns.service';
 import {
 	changeReturnCorrection,
+	changeReturnRefund,
 	createReturn,
 	deleteReturn,
 	getReturnRecord,
@@ -226,6 +233,42 @@ async function setReturnCorrectionAction(
 	return result;
 }
 
+/**
+ * Zaznacza albo odznacza zwrot płatności.
+ *
+ * @remarks Tylko administrator: dla innej roli kończy się `notFound()` (wyjątek, bez zmian w bazie).
+ */
+async function setReturnRefundAction(
+	input: ReturnRefundInput,
+): Promise<SetReturnRefundResult | InvalidInput> {
+	const user = await requireRole('admin');
+	const parsedInput = returnRefundSchema.safeParse(input);
+
+	if (!parsedInput.success) {
+		return { status: 'invalid' };
+	}
+
+	const { returnId, isIssued } = parsedInput.data;
+	const result = await changeReturnRefund({
+		returnId,
+		isIssued,
+		userId: user.id,
+		now: new Date(),
+	});
+
+	if (result.status === 'updated') {
+		logReturnsEvent({
+			...toUserLogContext(user),
+			type: 'return.refund',
+			returnId,
+			isIssued,
+		});
+		revalidatePath('/returns');
+	}
+
+	return result;
+}
+
 async function saveScanLogAction(
 	input: ScanLogInput,
 ): Promise<SaveScanLogResult> {
@@ -289,5 +332,6 @@ export {
 	saveScanLogAction,
 	searchTypedNumberAction,
 	setReturnCorrectionAction,
+	setReturnRefundAction,
 	updateReturnAction,
 };
