@@ -160,7 +160,7 @@ async function createDemoUser({ email, password }: DemoAccount) {
 
 async function syncDemoOrders(): Promise<SyncOutcome> {
 	const { syncOrderIndex, syncPendingPackages } = await import(
-		'@/features/returns/server/services/order-index-sync.service'
+		'@/features/returns/server/services/order-index/order-index-sync.service'
 	);
 
 	const ordersSummary = await syncOrderIndex(new Date());

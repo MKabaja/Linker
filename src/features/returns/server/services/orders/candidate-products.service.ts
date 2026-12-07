@@ -1,7 +1,7 @@
 import 'server-only';
 import type { CandidateProduct } from '@/features/returns/model/candidate-products.types';
 import { findIndexedOrderEntry } from '@/features/returns/server/repositories/order-index.repository';
-import { getReturnItemImageUrls } from './return-item-images.service';
+import { getReturnItemImageUrls } from '../returns/return-item-images.service';
 
 /**
  * Zwraca pozycje zamówienia z indeksu ze zdjęciami produktów (z cache, brakujące dociąga z BaseLinkera).

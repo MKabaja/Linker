@@ -3,7 +3,7 @@ import {
 	isAuthorizedSyncRequest,
 	syncOrderIndex,
 	syncPendingPackages,
-} from '@/features/returns/server/services/order-index-sync.service';
+} from '@/features/returns/server/services/order-index/order-index-sync.service';
 
 export async function POST(request: Request) {
 	if (!isAuthorizedSyncRequest(request.headers.get('authorization'))) {
