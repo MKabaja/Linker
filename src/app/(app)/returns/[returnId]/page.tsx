@@ -1,23 +1,23 @@
 import { notFound } from 'next/navigation';
 import { type ReactNode, Suspense } from 'react';
-import { DeletedReturnBanner } from '@/features/returns/components/deleted-return-banner';
-import { DuplicateReturnAlert } from '@/features/returns/components/duplicate-return-alert';
-import { ReturnCorrection } from '@/features/returns/components/return-correction';
-import { ReturnCustomer } from '@/features/returns/components/return-customer';
+import { DeletedReturnBanner } from '@/features/returns/components/return-details/deleted-return-banner';
+import { DuplicateReturnAlert } from '@/features/returns/components/return-details/duplicate-return-alert';
+import { ReturnCorrection } from '@/features/returns/components/return-details/return-correction';
+import { ReturnCustomer } from '@/features/returns/components/return-details/return-customer';
 import {
 	ReturnDeleteButton,
 	ReturnEditor,
 	ReturnNoteForm,
-} from '@/features/returns/components/return-editor';
-import { ReturnHeader } from '@/features/returns/components/return-header';
-import { ReturnHistory } from '@/features/returns/components/return-history';
-import { ReturnInfoSection } from '@/features/returns/components/return-info-section';
-import { ReturnMatch } from '@/features/returns/components/return-match';
-import { ReturnNavigation } from '@/features/returns/components/return-navigation';
-import { ReturnPackages } from '@/features/returns/components/return-packages';
-import { ReturnShipping } from '@/features/returns/components/return-shipping';
-import { ReturnWapro } from '@/features/returns/components/return-wapro';
-import { ScanNextLink } from '@/features/returns/components/scan-next-link';
+} from '@/features/returns/components/return-details/return-editor';
+import { ReturnHeader } from '@/features/returns/components/return-details/return-header';
+import { ReturnHistory } from '@/features/returns/components/return-details/return-history';
+import { ReturnInfoSection } from '@/features/returns/components/return-details/return-info-section';
+import { ReturnMatch } from '@/features/returns/components/return-details/return-match';
+import { ReturnNavigation } from '@/features/returns/components/return-details/return-navigation';
+import { ReturnPackages } from '@/features/returns/components/return-details/return-packages';
+import { ReturnShipping } from '@/features/returns/components/return-details/return-shipping';
+import { ReturnWapro } from '@/features/returns/components/return-details/return-wapro';
+import { ScanNextLink } from '@/features/returns/components/return-details/scan-next-link';
 import { KeepScreenAwake } from '@/shared/components/keep-screen-awake';
 import { PageContent } from '@/shared/components/page-content';
 import { Reveal } from '@/shared/components/reveal';

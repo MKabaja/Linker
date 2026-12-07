@@ -3,7 +3,7 @@ import {
 	ReturnInfoFields,
 	ReturnInfoNotice,
 	ReturnInfoSection,
-} from '@/features/returns/components/return-info-section';
+} from '@/features/returns/components/return-details/return-info-section';
 import type {
 	OrderLiveDetailsResult,
 	OrderPacking,
