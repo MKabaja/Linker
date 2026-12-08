@@ -1,9 +1,14 @@
-import { ProductsPagination } from '@/features/products/components/products-pagination';
+import type { Route } from 'next';
 import { ProductsTable } from '@/features/products/components/products-table';
+import { Pagination } from '@/shared/components/pagination';
 import { requireUser } from '@/features/auth/server/services/current-user.service';
-import { primaveraErrorMessageByCode } from '@/features/products/model/products.constants';
+import {
+	primaveraErrorMessageByCode,
+	productNounByPluralRule,
+} from '@/features/products/model/products.constants';
 import { productsSearchParamsSchema } from '@/features/products/model/products.schemas';
 import { getProductsPage } from '@/features/products/server/services/products.service';
+import { formatCount } from '@/shared/lib/format-count';
 
 export default async function ProductsPage(props: PageProps<'/products'>) {
 	await requireUser();
@@ -27,12 +32,26 @@ export default async function ProductsPage(props: PageProps<'/products'>) {
 	return (
 		<>
 			<ProductsTable status="ready" products={productsPage.products} />
-			<ProductsPagination
-				query={q}
+			<Pagination
+				label="Stronicowanie produktów"
 				page={productsPage.page}
 				pageCount={productsPage.pageCount}
-				totalCount={productsPage.totalCount}
+				countLabel={formatCount(
+					productsPage.totalCount,
+					productNounByPluralRule,
+				)}
+				hrefForPage={(targetPage) => buildPageHref(q, targetPage)}
 			/>
 		</>
 	);
+}
+
+function buildPageHref(query: string, page: number): Route {
+	const params = new URLSearchParams({ page: String(page) });
+
+	if (query !== '') {
+		params.set('q', query);
+	}
+
+	return `/products?${params}`;
 }
