@@ -1,0 +1,97 @@
+.driver-popover.demo-tour {
+	font-family: var(--font-sans);
+	color: var(--color-off);
+	background-color: var(--color-card);
+	border: 1px solid var(--color-line-strong);
+	border-radius: var(--radius-card);
+	box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+	padding: 1rem;
+	max-width: 22rem;
+}
+
+.demo-tour .driver-popover-title {
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--color-main);
+}
+
+.demo-tour .driver-popover-description {
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--color-off);
+}
+
+.demo-tour .driver-popover-progress-text {
+	font-size: 0.75rem;
+	color: var(--color-dim);
+	font-variant-numeric: tabular-nums;
+}
+
+.demo-tour .driver-popover-close-btn {
+	color: var(--color-dim);
+}
+
+.demo-tour .driver-popover-close-btn:hover,
+.demo-tour .driver-popover-close-btn:focus-visible {
+	color: var(--color-main);
+}
+
+.demo-tour .driver-popover-footer-btn {
+	height: 2rem;
+	padding: 0 0.75rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 2rem;
+	color: var(--color-main);
+	text-shadow: none;
+	background-color: var(--color-active);
+	border: 1px solid var(--color-line-strong);
+	border-radius: var(--radius-control);
+}
+
+.demo-tour .driver-popover-footer-btn:hover {
+	background-color: var(--color-hover);
+}
+
+.demo-tour .driver-popover-footer-btn:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 2px;
+}
+
+.demo-tour .driver-popover-next-btn {
+	color: #fff;
+	background-color: var(--color-accent);
+	border-color: transparent;
+}
+
+.demo-tour .driver-popover-next-btn:hover {
+	background-color: var(--color-accent-hover);
+}
+
+.demo-tour .driver-popover-arrow {
+	border-color: var(--color-card);
+}
+
+.demo-tour .driver-popover-arrow-side-left {
+	border-top-color: transparent;
+	border-bottom-color: transparent;
+	border-right-color: transparent;
+}
+
+.demo-tour .driver-popover-arrow-side-right {
+	border-top-color: transparent;
+	border-bottom-color: transparent;
+	border-left-color: transparent;
+}
+
+.demo-tour .driver-popover-arrow-side-top {
+	border-bottom-color: transparent;
+	border-left-color: transparent;
+	border-right-color: transparent;
+}
+
+.demo-tour .driver-popover-arrow-side-bottom {
+	border-top-color: transparent;
+	border-left-color: transparent;
+	border-right-color: transparent;
+}
