@@ -14,6 +14,7 @@ describe('toReturnsListSearch', () => {
 	it('zapisuje sortowanie, filtr i dzień', () => {
 		expect(
 			toReturnsListSearch({
+				...defaultReturnsListFilters,
 				date: '2026-11-27',
 				sort: 'order-asc',
 				correction: 'without',
@@ -26,6 +27,8 @@ describe('toReturnsListSearch', () => {
 			date: '2026-11-26',
 			sort: 'scanned-asc',
 			correction: 'with',
+			range: 'day',
+			searchText: '',
 		} as const;
 		const params = Object.fromEntries(
 			new URLSearchParams(toReturnsListSearch(scope)),

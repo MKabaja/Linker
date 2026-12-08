@@ -33,7 +33,6 @@ type ReturnsDayTableProps = {
 type CorrectionCellProps = { correction: ReturnCorrection | null };
 
 const columnLabels = [
-	'Godzina',
 	'Zamówienie',
 	'Produkty',
 	'Rodzaj',
@@ -75,22 +74,23 @@ export function ReturnsDayTable({
 	} = returnsDayTableStyles;
 
 	if (returns.length === 0) {
-		return (
-			<p className={empty}>
-				{listScope.correction === 'all'
-					? 'Brak zwrotów przyjętych tego dnia.'
-					: 'Brak zwrotów tego dnia dla wybranego filtra korekty.'}
-			</p>
-		);
+		return <p className={empty}>{describeEmptyList(listScope)}</p>;
 	}
+
+	const isDayRange = listScope.range === 'day';
+	const formatReceivedAt = isDayRange ? formatWarsawTime : formatWarsawDateTime;
 
 	return (
 		<div className={wrapper}>
 			<table className={tableElement}>
-				<caption className={caption}>Zwroty przyjęte w wybranym dniu</caption>
+				<caption className={caption}>
+					{isDayRange
+						? 'Zwroty przyjęte w wybranym dniu'
+						: 'Zwroty przyjęte w wybranym zakresie'}
+				</caption>
 				<thead className={head}>
 					<tr>
-						{columnLabels.map((label) => (
+						{[isDayRange ? 'Godzina' : 'Data', ...columnLabels].map((label) => (
 							<th key={label} scope="col" className={headerCell}>
 								{label}
 							</th>
@@ -115,7 +115,7 @@ export function ReturnsDayTable({
 									href={`/returns/${returnRecord.id}${toReturnsListSearch(listScope)}`}
 									className={rowLink}
 								>
-									{formatWarsawTime(returnRecord.createdAt)}
+									{formatReceivedAt(returnRecord.createdAt)}
 									<span className="sr-only">
 										, szczegóły zwrotu zamówienia {returnRecord.orderId}
 									</span>
@@ -235,6 +235,22 @@ function formatRefundTitle(
 	const title = `Płatność zwrócona ${formatWarsawDateTime(refund.at)}`;
 
 	return refund.byName ? `${title}, ${refund.byName}` : title;
+}
+
+function describeEmptyList({
+	range,
+	correction,
+	searchText,
+}: ReturnsListScope): string {
+	if (searchText !== '') {
+		return `Brak zwrotów dla wyszukiwania „${searchText}”.`;
+	}
+
+	const period = range === 'day' ? 'tego dnia' : 'w wybranym zakresie';
+
+	return correction === 'all'
+		? `Brak zwrotów przyjętych ${period}.`
+		: `Brak zwrotów ${period} dla wybranego filtra korekty.`;
 }
 
 function formatQuantities({ items }: ReturnRecord): string {

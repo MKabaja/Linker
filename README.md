@@ -230,6 +230,7 @@ All variables go in `.env.local` (never committed). Template: `.env.example`.
 | `npm run db:generate` | Generate a migration from schema changes |
 | `npm run user:create` | Create an account (interactive) |
 | `npm run returns:sync` | One-off order sync with BaseLinker |
+| `npm run returns:backfill` | Fill the customer name, ZO number and WMS code stored in returns that do not have them yet (e.g. after importing older returns or after the migration that added these columns). Reads the order index first, then BaseLinker for orders outside it, one call per order. Safe to run again |
 | `npm run cert:lan` | Force a new LAN HTTPS certificate |
 | `npm run demo:services` | Demo only: fake BaseLinker API on `127.0.0.1:4010` |
 | `npm run seed` | Demo only: reset the `*_demo` database, create the demo account, index orders from the fake API and add sample returns |
