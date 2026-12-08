@@ -1,3 +1,4 @@
+import { DemoTour } from '@/features/demo/components/demo-tour';
 import { GlowFrame } from '@/shared/components/glow-frame';
 import { MotionProvider } from '@/shared/components/motion-provider';
 import { SidebarInset, SidebarProvider } from '@/shared/components/sidebar';
@@ -20,6 +21,7 @@ export default async function AppLayout({ children }: LayoutProps<'/'>) {
 						<SidebarInset>
 							<AppMobileHeader />
 							{children}
+							{isDemo && <DemoTour />}
 						</SidebarInset>
 					</SidebarProvider>
 				</GlowFrame>
