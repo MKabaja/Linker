@@ -4,6 +4,7 @@ import {
 	defaultReturnsListFilters,
 	RETURNS_CORRECTION_FILTERS,
 	RETURNS_RANGES,
+	RETURNS_REFUND_FILTERS,
 	RETURNS_SEARCH_MAX_LENGTH,
 	RETURNS_SORTS,
 } from '@/features/returns/model/returns/returns-list.constants';
@@ -24,6 +25,9 @@ const returnsListParamsSchema = z.object({
 	correction: z
 		.enum(RETURNS_CORRECTION_FILTERS)
 		.catch(defaultReturnsListFilters.correction),
+	refund: z
+		.enum(RETURNS_REFUND_FILTERS)
+		.catch(defaultReturnsListFilters.refund),
 	range: z.enum(RETURNS_RANGES).catch(defaultReturnsListFilters.range),
 	q: z
 		.string()

@@ -28,9 +28,11 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 	const searchParams = await props.searchParams;
 	const now = new Date();
 	const listScope = returnsListSearchParamsSchema.parse(searchParams);
+	const isAdmin = user.role === 'admin';
 	const isDayRange = listScope.range === 'day';
 	const scope: ReturnsListScope = {
 		...listScope,
+		refund: isAdmin ? listScope.refund : 'all',
 		date: isDayRange ? (listScope.date ?? toWarsawDateKey(now)) : undefined,
 	};
 	const dayReturns =
@@ -45,13 +47,12 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 				now,
 			});
 	const returns = dayReturns?.returns ?? returnsPage?.items ?? [];
-	const refundByReturnId =
-		user.role === 'admin'
-			? await getReturnRefunds({
-					returnIds: returns.map(({ id }) => id),
-					viewerRole: user.role,
-				})
-			: null;
+	const refundByReturnId = isAdmin
+		? await getReturnRefunds({
+				returnIds: returns.map(({ id }) => id),
+				viewerRole: user.role,
+			})
+		: null;
 	const imageUrlByItemIdPromise = getReturnedItemImageUrls(returns);
 
 	return (
@@ -60,6 +61,7 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 			<ReturnsDayToolbar
 				scope={scope}
 				orderIds={returns.map(({ orderId }) => orderId)}
+				canFilterRefunds={isAdmin}
 			/>
 			{dayReturns && (
 				<div data-tour="returns-summary">

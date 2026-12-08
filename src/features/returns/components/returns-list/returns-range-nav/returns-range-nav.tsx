@@ -11,7 +11,7 @@ type ReturnsRangeNavProps = { scope: ReturnsListScope };
 export function ReturnsRangeNav({ scope }: ReturnsRangeNavProps) {
 	return (
 		<ReturnsSegmentNav
-			label="Zakres dni"
+			label="Zakres"
 			options={RETURNS_RANGES.map((range) => ({
 				key: range,
 				label: rangeLabelByRange[range],

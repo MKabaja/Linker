@@ -78,7 +78,10 @@ export default async function ReturnPage(
 	const [orderDetails, neighbors, refundByReturnId] = await Promise.all([
 		getOrderDetails(returnDetails.orderId, new Date()),
 		getReturnNeighbors(returnDetails.id, {
-			scope: listScope,
+			scope: {
+				...listScope,
+				refund: user.role === 'admin' ? listScope.refund : 'all',
+			},
 			now: new Date(),
 		}),
 		getReturnRefunds({

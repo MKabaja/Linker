@@ -27,6 +27,7 @@ describe('toReturnsListSearch', () => {
 			date: '2026-11-26',
 			sort: 'scanned-asc',
 			correction: 'with',
+			refund: 'all',
 			range: 'day',
 			searchText: '',
 		} as const;

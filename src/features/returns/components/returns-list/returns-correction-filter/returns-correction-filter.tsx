@@ -13,7 +13,7 @@ export function ReturnsCorrectionFilterNav({
 }: ReturnsCorrectionFilterNavProps) {
 	return (
 		<ReturnsSegmentNav
-			label="Filtr korekty"
+			label="Korekta"
 			options={RETURNS_CORRECTION_FILTERS.map((correction) => ({
 				key: correction,
 				label: correctionFilterLabelByFilter[correction],
