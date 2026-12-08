@@ -35,8 +35,10 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 				scope={scope}
 				orderIds={dayReturns.returns.map(({ orderId }) => orderId)}
 			/>
-			<ReturnsDaySummary summary={dayReturns.summary} scope={scope} />
-			<PageContent>
+			<div data-tour="returns-summary">
+				<ReturnsDaySummary summary={dayReturns.summary} scope={scope} />
+			</div>
+			<PageContent data-tour="returns-table">
 				<ReturnsDayTable
 					returns={dayReturns.returns}
 					listScope={scope}

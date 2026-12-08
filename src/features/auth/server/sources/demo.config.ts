@@ -18,7 +18,7 @@ const demoAccountSchema = z.object({
  * Wynik jest serializowalny, więc trafia propsami do Client Components.
  */
 function getDemoAccount(): DemoAccount | null {
-	if (process.env.DEMO_MODE?.trim() !== 'true') {
+	if (!isDemoMode()) {
 		return null;
 	}
 
@@ -30,4 +30,12 @@ function getDemoAccount(): DemoAccount | null {
 	return parsedAccount.success ? parsedAccount.data : null;
 }
 
-export { getDemoAccount };
+/**
+ * Sprawdza, czy aplikacja działa jako publiczne demo: `DEMO_MODE` po przycięciu białych znaków równe `true`.
+ * Każda inna wartość (także brak) oznacza produkcję.
+ */
+function isDemoMode(): boolean {
+	return process.env.DEMO_MODE?.trim() === 'true';
+}
+
+export { getDemoAccount, isDemoMode };

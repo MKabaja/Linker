@@ -4,7 +4,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { useRef } from 'react';
 import { Button } from '@/shared/components/button';
 import type { DemoAccount } from '@/features/auth/model/auth.types';
-import { DEMO_LABELS_PATH } from './demo-account-dialog.constants';
+import { DEMO_LABELS_PATH } from '@/features/demo/model/demo.constants';
 import { demoAccountDialogStyles } from './demo-account-dialog.styles';
 
 type DemoAccountDialogProps = {
@@ -29,6 +29,9 @@ export function DemoAccountDialog({
 		credentials,
 		credentialLabel,
 		credentialValue,
+		guide,
+		guideTitle,
+		steps,
 		hint,
 		link,
 		actions,
@@ -43,8 +46,8 @@ export function DemoAccountDialog({
 						Wersja demonstracyjna
 					</DialogPrimitive.Title>
 					<DialogPrimitive.Description className={description}>
-						Dane w aplikacji są fikcyjne, a baza jest resetowana codziennie.
-						Zaloguj się kontem testowym.
+						Dane w aplikacji są fikcyjne, a baza jest resetowana co noc. Zaloguj
+						się kontem testowym.
 					</DialogPrimitive.Description>
 					<dl className={credentials}>
 						<dt className={credentialLabel}>E-mail</dt>
@@ -52,17 +55,34 @@ export function DemoAccountDialog({
 						<dt className={credentialLabel}>Hasło</dt>
 						<dd className={credentialValue}>{account.password}</dd>
 					</dl>
-					<p className={hint}>
-						Bez telefonu? W skanerze użyj „Wpisz” i wpisz numer z etykiety.{' '}
-						<a
-							href={DEMO_LABELS_PATH}
-							target="_blank"
-							rel="noopener noreferrer"
-							className={link}
-						>
-							Etykiety do skanowania
-						</a>
-					</p>
+					<section className={guide} aria-labelledby="demo-guide-title">
+						<h3 id="demo-guide-title" className={guideTitle}>
+							Jak przetestować skaner
+						</h3>
+						<ol className={steps}>
+							<li>
+								Na komputerze otwórz{' '}
+								<a
+									href={DEMO_LABELS_PATH}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={link}
+								>
+									etykiety testowe
+								</a>{' '}
+								albo je wydrukuj.
+							</li>
+							<li>
+								Na telefonie zaloguj się tym samym kontem i na liście zwrotów
+								naciśnij „Skanuj”.
+							</li>
+							<li>Skieruj aparat na etykietę.</li>
+						</ol>
+						<p className={hint}>
+							Najlepiej użyć dwóch urządzeń. Bez telefonu w skanerze wybierz
+							„Wpisz” i przepisz numer z etykiety.
+						</p>
+					</section>
 					<div className={actions}>
 						<DialogPrimitive.Close render={<Button variant="outline" />}>
 							Zamknij

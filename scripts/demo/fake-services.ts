@@ -4,8 +4,11 @@ import {
 	type ServerResponse,
 } from 'node:http';
 import { z } from 'zod';
-import { createDemoStore, type DemoStore } from './demo-store';
-import { STORE_SEED } from './demo-store-seed';
+import {
+	createDemoStore,
+	type DemoStore,
+} from '@/features/demo/server/sources/demo-store';
+import { STORE_SEED } from '@/features/demo/server/sources/demo-store-seed';
 import { answerBaseLinkerCall } from './fake-baselinker';
 
 type DemoRequest = {

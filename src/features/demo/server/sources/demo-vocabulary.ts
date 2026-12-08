@@ -1,3 +1,5 @@
+import 'server-only';
+
 const FIRST_NAMES = [
 	'Anna',
 	'Maria',

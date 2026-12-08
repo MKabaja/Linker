@@ -1,3 +1,4 @@
+import 'server-only';
 import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
 import type { BaseLinkerOrderReturn } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 import type { LabelLayout, LabelParty, LabelSpec } from './demo-label-template';

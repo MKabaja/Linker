@@ -36,6 +36,7 @@
     "barcode-detector": "^3.2.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",
+    "driver.js": "^1.14.0",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.72.0",
     "motion": "^14.13.0",
