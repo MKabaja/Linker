@@ -1,9 +1,13 @@
 import 'server-only';
 import {
+	type AnyColumn,
 	and,
 	asc,
+	count,
 	desc,
 	eq,
+	gt,
+	ilike,
 	inArray,
 	isNotNull,
 	isNull,
@@ -30,6 +34,7 @@ import type {
 	ReturnItem,
 	ReturnMatchedBy,
 	ReturnNeighbors,
+	ReturnOrderSnapshot,
 	ReturnRecord,
 	ReturnRefund,
 	ReturnSnapshot,
@@ -38,11 +43,13 @@ import type {
 } from '@/features/returns/model/returns/returns.types';
 import type {
 	ReturnsCorrectionFilter,
-	ReturnsListScope,
+	ReturnsListCriteria,
+	ReturnsSearch,
 	ReturnsSort,
 } from '@/features/returns/model/returns/returns-list.types';
 import type { ExistingReturn } from '@/features/returns/model/scanning/order-search.types';
 import { getReturnKind } from '@/features/returns/utils/returns/return-kind';
+import { type Page, resolvePageWindow } from '@/shared/lib/paginate';
 import { WARSAW_TIME_ZONE } from '@/shared/lib/warsaw-time';
 
 type ReturnChange = { update: UpdateReturn; userId: number; updatedAt: Date };
@@ -80,6 +87,25 @@ type ExistingReturnByOrderId = Map<number, ExistingReturn>;
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
+type PageRequest = { page: number; pageSize: number };
+
+type RecordsWindow = { limit: number; offset: number };
+
+type SnapshotCandidatesRequest = { afterReturnId: number; limit: number };
+
+type ReturnSnapshotChange = { returnId: number; snapshot: ReturnOrderSnapshot };
+
+const waproOrderNumberExpression = preferReturnSnapshot(
+	returns.waproOrderNumber,
+	indexedOrders.waproOrderNumber,
+);
+const wmsCodeExpression = preferReturnSnapshot(
+	returns.wmsCode,
+	indexedOrders.wmsCode,
+);
+const customerNameExpression = sql<string>`coalesce(nullif(${returns.customerName}, ''), trim(${indexedOrders.firstNameNormalized} || ' ' || ${indexedOrders.lastNameNormalized}), '')`;
+const warsawDateExpression = sql`(${returns.createdAt} at time zone ${WARSAW_TIME_ZONE})::date`;
+
 const deleter = alias(users, 'deleter');
 const corrector = alias(users, 'corrector');
 const refunder = alias(users, 'refunder');
@@ -101,8 +127,8 @@ const returnColumns = {
 	id: returns.id,
 	orderId: returns.orderId,
 	source: returns.orderSource,
-	waproOrderNumber: indexedOrders.waproOrderNumber,
-	wmsCode: indexedOrders.wmsCode,
+	waproOrderNumber: waproOrderNumberExpression,
+	wmsCode: wmsCodeExpression,
 	note: returns.note,
 	matchedBy: returns.matchedBy,
 	scannedLabel: returns.scannedLabel,
@@ -161,6 +187,9 @@ async function insertReturnIfAbsent(
 			.values({
 				orderId: newReturn.orderId,
 				orderSource: newReturn.source,
+				customerName: newReturn.customerName,
+				waproOrderNumber: newReturn.waproOrderNumber,
+				wmsCode: newReturn.wmsCode,
 				note: newReturn.note,
 				receivedBy: newReturn.receivedBy,
 				matchedBy: newReturn.matchedBy,
@@ -531,10 +560,71 @@ async function findActiveReturnOrderIds(): Promise<Set<number>> {
 }
 
 /**
- * Zwraca nieusunięte zwroty z zakresu listy (dzień kalendarzowy w Polsce, filtr korekty) w wybranej kolejności.
+ * Zwraca nieusunięte zwroty spełniające kryteria listy (dni w Polsce, filtr korekty, wyszukiwanie) w wybranej kolejności.
  */
-function findReturnsInScope(scope: ReturnsListScope): Promise<ReturnRecord[]> {
-	return findReturnRecords(buildListCondition(scope), orderBySort[scope.sort]);
+function findReturnsInScope(
+	criteria: ReturnsListCriteria,
+): Promise<ReturnRecord[]> {
+	return findReturnRecords(
+		buildListCondition(criteria),
+		orderBySort[criteria.sort],
+	);
+}
+
+/**
+ * Zwraca jedną stronę zwrotów spełniających kryteria listy (te same warunki i kolejność co {@link findReturnsInScope}).
+ *
+ * @remarks Numer strony większy niż liczba stron jest przycinany do ostatniej strony.
+ */
+async function findReturnsPage(
+	criteria: ReturnsListCriteria,
+	request: PageRequest,
+): Promise<Page<ReturnRecord>> {
+	const condition = buildListCondition(criteria);
+	const [{ totalCount }] = await db
+		.select({ totalCount: count() })
+		.from(returns)
+		.leftJoin(indexedOrders, eq(indexedOrders.orderId, returns.orderId))
+		.where(condition);
+	const { page, pageCount, offset } = resolvePageWindow(totalCount, request);
+	const items = await findReturnRecords(condition, orderBySort[criteria.sort], {
+		limit: request.pageSize,
+		offset,
+	});
+
+	return { items, totalCount, page, pageCount };
+}
+
+/**
+ * Zwraca do `limit` zwrotów bez zapisanych danych zamówienia, rosnąco po `id`, z `id` większym niż `afterReturnId`.
+ */
+function findReturnsWithoutSnapshot({
+	afterReturnId,
+	limit,
+}: SnapshotCandidatesRequest): Promise<{ id: number; orderId: number }[]> {
+	return db
+		.select({ id: returns.id, orderId: returns.orderId })
+		.from(returns)
+		.where(
+			and(
+				gt(returns.id, afterReturnId),
+				eq(returns.customerName, ''),
+				eq(returns.waproOrderNumber, ''),
+				eq(returns.wmsCode, ''),
+			),
+		)
+		.orderBy(asc(returns.id))
+		.limit(limit);
+}
+
+async function updateReturnSnapshot({
+	returnId,
+	snapshot,
+}: ReturnSnapshotChange): Promise<void> {
+	await db
+		.update(returns)
+		.set({ ...snapshot, updatedAt: sql`${returns.updatedAt}` })
+		.where(eq(returns.id, returnId));
 }
 
 /**
@@ -546,9 +636,9 @@ function findReturnsInScope(scope: ReturnsListScope): Promise<ReturnRecord[]> {
  */
 async function findReturnNeighbors(
 	returnId: number,
-	scope: ReturnsListScope,
+	criteria: ReturnsListCriteria,
 ): Promise<ReturnNeighbors> {
-	const orderClause = sql.join(orderBySort[scope.sort], sql`, `);
+	const orderClause = sql.join(orderBySort[criteria.sort], sql`, `);
 	const sequence = db
 		.select({
 			id: returns.id,
@@ -564,7 +654,8 @@ async function findReturnNeighbors(
 			),
 		})
 		.from(returns)
-		.where(or(buildListCondition(scope), eq(returns.id, returnId)))
+		.leftJoin(indexedOrders, eq(indexedOrders.orderId, returns.orderId))
+		.where(or(buildListCondition(criteria), eq(returns.id, returnId)))
 		.as('return_sequence');
 	const [neighbors] = await db
 		.select({
@@ -598,25 +689,56 @@ async function findReturnEvents(returnId: number): Promise<ReturnEvent[]> {
 	}));
 }
 
-function buildListCondition({ date, correction }: ReturnsListScope): SQL {
-	const isOnDate = date
-		? sql`(${returns.createdAt} at time zone ${WARSAW_TIME_ZONE})::date = ${date}::date`
-		: undefined;
-
+function buildListCondition({
+	fromDate,
+	toDate,
+	correction,
+	search,
+}: ReturnsListCriteria): SQL {
 	return (
 		and(
 			isNull(returns.deletedAt),
-			isOnDate,
+			fromDate ? sql`${warsawDateExpression} >= ${fromDate}::date` : undefined,
+			toDate ? sql`${warsawDateExpression} <= ${toDate}::date` : undefined,
 			conditionByCorrectionFilter[correction],
+			search ? buildSearchCondition(search) : undefined,
 		) ?? sql`true`
 	);
+}
+
+function buildSearchCondition({
+	orderId,
+	codeFragment,
+	nameWords,
+}: ReturnsSearch): SQL | undefined {
+	const codePattern = `%${escapeLikePattern(codeFragment)}%`;
+	const nameCondition =
+		nameWords.length > 0
+			? and(
+					...nameWords.map((word) =>
+						ilike(customerNameExpression, `%${word}%`),
+					),
+				)
+			: undefined;
+
+	return or(
+		orderId === null ? undefined : eq(returns.orderId, orderId),
+		ilike(waproOrderNumberExpression, codePattern),
+		ilike(wmsCodeExpression, codePattern),
+		nameCondition,
+	);
+}
+
+function escapeLikePattern(text: string): string {
+	return text.replace(/[\\%_]/g, (character) => `\\${character}`);
 }
 
 async function findReturnRecords(
 	condition: SQL | undefined,
 	orderBy: SQL[] = orderBySort['scanned-desc'],
+	recordsWindow?: RecordsWindow,
 ): Promise<ReturnRecord[]> {
-	const rows = await db
+	const query = db
 		.select(returnColumns)
 		.from(returns)
 		.leftJoin(users, eq(users.id, returns.receivedBy))
@@ -624,7 +746,11 @@ async function findReturnRecords(
 		.leftJoin(corrector, eq(corrector.id, returns.correctionIssuedBy))
 		.leftJoin(indexedOrders, eq(indexedOrders.orderId, returns.orderId))
 		.where(condition)
-		.orderBy(...orderBy);
+		.orderBy(...orderBy)
+		.$dynamic();
+	const rows = await (recordsWindow
+		? query.limit(recordsWindow.limit).offset(recordsWindow.offset)
+		: query);
 
 	if (rows.length === 0) {
 		return [];
@@ -719,6 +845,13 @@ function toReturnRecord(row: ReturnRow, items: ReturnItem[]): ReturnRecord {
 	};
 }
 
+function preferReturnSnapshot(
+	snapshotColumn: AnyColumn,
+	indexColumn: AnyColumn,
+): SQL<string> {
+	return sql<string>`coalesce(nullif(${snapshotColumn}, ''), ${indexColumn}, '')`;
+}
+
 export {
 	findActiveReturnOrderIds,
 	findExistingReturnsByOrderIds,
@@ -728,10 +861,13 @@ export {
 	findReturnEvents,
 	findReturnNeighbors,
 	findReturnsInScope,
+	findReturnsPage,
+	findReturnsWithoutSnapshot,
 	insertReturnIfAbsent,
 	restoreReturnWithEvent,
 	setReturnCorrection,
 	setReturnRefund,
 	softDeleteReturnWithEvent,
+	updateReturnSnapshot,
 	updateReturnWithEvent,
 };

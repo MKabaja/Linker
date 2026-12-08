@@ -19,7 +19,10 @@ import type {
 	SetReturnRefundResult,
 	UpdateReturnResult,
 } from '@/features/returns/model/returns/returns.types';
-import { defaultReturnsListFilters } from '@/features/returns/model/returns/returns-list.constants';
+import {
+	defaultReturnsListFilters,
+	RETURNS_PAGE_SIZE,
+} from '@/features/returns/model/returns/returns-list.constants';
 import type {
 	ReturnsCorrectionFilter,
 	ReturnsListScope,
@@ -32,14 +35,20 @@ import {
 	findReturnEvents,
 	findReturnNeighbors,
 	findReturnsInScope,
+	findReturnsPage,
+	findReturnsWithoutSnapshot,
 	insertReturnIfAbsent,
 	restoreReturnWithEvent,
 	setReturnCorrection,
 	setReturnRefund,
 	softDeleteReturnWithEvent,
+	updateReturnSnapshot,
 	updateReturnWithEvent,
 } from '@/features/returns/server/repositories/returns.repository';
 import { buildReturnsCsv } from '@/features/returns/utils/returns/returns-csv';
+import { toReturnsListCriteria } from '@/features/returns/utils/returns/returns-list-criteria';
+import type { Page } from '@/shared/lib/paginate';
+import { toWarsawDateKey } from '@/shared/lib/warsaw-time';
 import { getOrderDetails } from '../orders/order-details.service';
 
 type NewReturnRequest = {
@@ -58,12 +67,24 @@ type ReturnCorrectionRequest = ReturnStateChangeRequest & { isIssued: boolean };
 
 type RefundsRequest = { returnIds: number[]; viewerRole: UserRole };
 
+type ReturnsPageRequest = { scope: ReturnsListScope; page: number; now: Date };
+
+type NeighborsRequest = { scope: ReturnsListScope; now: Date };
+
+type SnapshotBackfillSummary = {
+	checkedReturns: number;
+	filledReturns: number;
+	missingOrderIds: number[];
+};
+
 type DayScope = ReturnsListScope & { date: string };
 
 type CorrectionPredicateByFilter = Record<
 	ReturnsCorrectionFilter,
 	(correction: ReturnCorrection | null) => boolean
 >;
+
+const SNAPSHOT_BACKFILL_BATCH_SIZE = 100;
 
 const correctionFilterPredicateByFilter: CorrectionPredicateByFilter = {
 	all: () => true,
@@ -100,6 +121,9 @@ async function createReturn({
 	const returnId = await insertReturnIfAbsent({
 		orderId,
 		source: details.order.source,
+		customerName: details.order.customerName,
+		waproOrderNumber: details.order.waproOrderNumber,
+		wmsCode: details.order.wmsCode,
 		note: '',
 		receivedBy: userId,
 		matchedBy,
@@ -239,9 +263,12 @@ async function getReturn(returnId: number): Promise<ReturnDetails | null> {
  */
 function getReturnNeighbors(
 	returnId: number,
-	scope: ReturnsListScope,
+	{ scope, now }: NeighborsRequest,
 ): Promise<ReturnNeighbors> {
-	return findReturnNeighbors(returnId, scope);
+	return findReturnNeighbors(
+		returnId,
+		toReturnsListCriteria(scope, toWarsawDateKey(now)),
+	);
 }
 
 function getReturnRecord(returnId: number): Promise<ReturnRecord | null> {
@@ -256,10 +283,9 @@ function getReturnRecord(returnId: number): Promise<ReturnRecord | null> {
  */
 async function getReturnsOfDay(scope: DayScope): Promise<DayReturns> {
 	const { date, correction } = scope;
-	const allDayReturns = await findReturnsInScope({
-		...scope,
-		correction: 'all',
-	});
+	const allDayReturns = await findReturnsInScope(
+		toReturnsListCriteria({ ...scope, range: 'day', correction: 'all' }, date),
+	);
 	const dayReturns = allDayReturns.filter(({ correction: issuedCorrection }) =>
 		correctionFilterPredicateByFilter[correction](issuedCorrection),
 	);
@@ -277,6 +303,69 @@ async function getReturnsOfDay(scope: DayScope): Promise<DayReturns> {
 			).length,
 		},
 	};
+}
+
+/**
+ * Zwraca jedną stronę zwrotów z zakresu listy (7 dni, 30 dni, wszystkie) z wyszukiwaniem i filtrem korekty.
+ *
+ * @remarks Granice zakresu liczone są od dzisiejszego dnia w Polsce według `now`.
+ */
+function getReturnsPage({
+	scope,
+	page,
+	now,
+}: ReturnsPageRequest): Promise<Page<ReturnRecord>> {
+	return findReturnsPage(toReturnsListCriteria(scope, toWarsawDateKey(now)), {
+		page,
+		pageSize: RETURNS_PAGE_SIZE,
+	});
+}
+
+/**
+ * Uzupełnia w zwrotach bez kopii danych zamówienia nazwisko klienta, numer ZO i kod WMS.
+ *
+ * @remarks Dane bierze z indeksu, a zamówienia spoza indeksu z BaseLinkera (po jednym wywołaniu na zamówienie,
+ * z przerwą klienta API), więc przy wielu starych zwrotach trwa kilka minut. Zamówienia, których nie udało się
+ * odczytać, zwraca w `missingOrderIds` i zostawia bez zmian; ponowne uruchomienie spróbuje je jeszcze raz.
+ */
+async function fillMissingReturnSnapshots(
+	now: Date,
+): Promise<SnapshotBackfillSummary> {
+	const summary: SnapshotBackfillSummary = {
+		checkedReturns: 0,
+		filledReturns: 0,
+		missingOrderIds: [],
+	};
+	let batch = await findReturnsWithoutSnapshot({
+		afterReturnId: 0,
+		limit: SNAPSHOT_BACKFILL_BATCH_SIZE,
+	});
+
+	while (batch.length > 0) {
+		for (const { id, orderId } of batch) {
+			const details = await getOrderDetails(orderId, now);
+			summary.checkedReturns += 1;
+
+			if (details.status !== 'found') {
+				summary.missingOrderIds.push(orderId);
+				continue;
+			}
+
+			const { customerName, waproOrderNumber, wmsCode } = details.order;
+			await updateReturnSnapshot({
+				returnId: id,
+				snapshot: { customerName, waproOrderNumber, wmsCode },
+			});
+			summary.filledReturns += 1;
+		}
+
+		batch = await findReturnsWithoutSnapshot({
+			afterReturnId: batch[batch.length - 1].id,
+			limit: SNAPSHOT_BACKFILL_BATCH_SIZE,
+		});
+	}
+
+	return summary;
 }
 
 async function exportReturnsOfDay(date: string): Promise<CsvFile> {
@@ -315,11 +404,13 @@ export {
 	createReturn,
 	deleteReturn,
 	exportReturnsOfDay,
+	fillMissingReturnSnapshots,
 	getReturn,
 	getReturnNeighbors,
 	getReturnRecord,
 	getReturnRefunds,
 	getReturnsOfDay,
+	getReturnsPage,
 	restoreReturn,
 	updateReturn,
 };

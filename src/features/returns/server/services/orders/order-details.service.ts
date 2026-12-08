@@ -122,6 +122,10 @@ function toOrderDetails(
 		statusName: statusName || String(order.statusId),
 		dateAdd: order.dateAdd,
 		dateConfirmed: order.dateConfirmed,
+		customerName:
+			`${order.firstNameNormalized} ${order.lastNameNormalized}`.trim(),
+		waproOrderNumber: order.waproOrderNumber,
+		wmsCode: order.wmsCode,
 		items: items.map(
 			({ position, orderProductId, name, ean, sku, quantity }) => ({
 				position,

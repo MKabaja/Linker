@@ -1,4 +1,4 @@
-export const productsPaginationStyles = {
+export const paginationStyles = {
 	nav: 'mt-4 flex flex-wrap items-center justify-between gap-3',
 	summary: 'text-sm text-dim tabular-nums',
 	links: 'flex gap-2',
