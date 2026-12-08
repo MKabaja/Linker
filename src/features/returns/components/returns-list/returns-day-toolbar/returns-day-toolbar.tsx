@@ -4,6 +4,7 @@ import { CopyOrderIdsButton } from '@/features/returns/components/returns-list/c
 import { ReturnsCorrectionFilterNav } from '@/features/returns/components/returns-list/returns-correction-filter';
 import { ReturnsDatePicker } from '@/features/returns/components/returns-list/returns-date-picker';
 import { ReturnsRangeNav } from '@/features/returns/components/returns-list/returns-range-nav';
+import { ReturnsRefundFilterNav } from '@/features/returns/components/returns-list/returns-refund-filter';
 import { ReturnsSearch } from '@/features/returns/components/returns-list/returns-search';
 import { ReturnsSortSelect } from '@/features/returns/components/returns-list/returns-sort-select';
 import { buttonVariants } from '@/shared/components/button';
@@ -13,9 +14,14 @@ import { returnsDayToolbarStyles } from './returns-day-toolbar.styles';
 type ReturnsDayToolbarProps = {
 	scope: ReturnsListScope;
 	orderIds: number[];
+	canFilterRefunds: boolean;
 };
 
-export function ReturnsDayToolbar({ scope, orderIds }: ReturnsDayToolbarProps) {
+export function ReturnsDayToolbar({
+	scope,
+	orderIds,
+	canFilterRefunds,
+}: ReturnsDayToolbarProps) {
 	const { root, filters, actions } = returnsDayToolbarStyles;
 	const { date } = scope;
 
@@ -26,6 +32,7 @@ export function ReturnsDayToolbar({ scope, orderIds }: ReturnsDayToolbarProps) {
 				{date && <ReturnsDatePicker scope={{ ...scope, date }} />}
 				<ReturnsSearch scope={scope} />
 				<ReturnsCorrectionFilterNav scope={scope} />
+				{canFilterRefunds && <ReturnsRefundFilterNav scope={scope} />}
 				<ReturnsSortSelect scope={scope} />
 			</div>
 			<div className={actions}>

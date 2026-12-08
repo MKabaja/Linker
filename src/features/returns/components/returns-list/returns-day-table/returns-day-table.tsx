@@ -244,6 +244,7 @@ function formatRefundTitle(
 function describeEmptyList({
 	range,
 	correction,
+	refund,
 	searchText,
 }: ReturnsListScope): string {
 	if (searchText !== '') {
@@ -252,9 +253,9 @@ function describeEmptyList({
 
 	const period = range === 'day' ? 'tego dnia' : 'w wybranym zakresie';
 
-	return correction === 'all'
+	return correction === 'all' && refund === 'all'
 		? `Brak zwrotów przyjętych ${period}.`
-		: `Brak zwrotów ${period} dla wybranego filtra korekty.`;
+		: `Brak zwrotów ${period} dla wybranych filtrów.`;
 }
 
 function formatQuantities({ items }: ReturnRecord): string {

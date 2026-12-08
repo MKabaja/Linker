@@ -2,6 +2,7 @@ import type {
 	ReturnsCorrectionFilter,
 	ReturnsListFilters,
 	ReturnsRange,
+	ReturnsRefundFilter,
 	ReturnsSort,
 } from '@/features/returns/model/returns/returns-list.types';
 
@@ -10,6 +11,8 @@ type SortLabelBySort = Record<ReturnsSort, string>;
 type CorrectionFilterLabelByFilter = Record<ReturnsCorrectionFilter, string>;
 
 type ReturnNounByPluralRule = Record<Intl.LDMLPluralRule, string>;
+
+type RefundFilterLabelByFilter = Record<ReturnsRefundFilter, string>;
 
 type RangeLabelByRange = Record<ReturnsRange, string>;
 
@@ -31,6 +34,12 @@ const RETURNS_CORRECTION_FILTERS = [
 	'with',
 ] as const satisfies readonly ReturnsCorrectionFilter[];
 
+const RETURNS_REFUND_FILTERS = [
+	'all',
+	'without',
+	'with',
+] as const satisfies readonly ReturnsRefundFilter[];
+
 const RETURNS_RANGES = [
 	'day',
 	'7d',
@@ -41,6 +50,7 @@ const RETURNS_RANGES = [
 const defaultReturnsListFilters: ReturnsListFilters = {
 	sort: 'scanned-desc',
 	correction: 'all',
+	refund: 'all',
 	range: 'day',
 	searchText: '',
 };
@@ -56,6 +66,12 @@ const correctionFilterLabelByFilter: CorrectionFilterLabelByFilter = {
 	all: 'Wszystkie',
 	without: 'Bez korekty',
 	with: 'Z korektą',
+};
+
+const refundFilterLabelByFilter: RefundFilterLabelByFilter = {
+	all: 'Wszystkie',
+	without: 'Niezwrócone',
+	with: 'Zwrócone',
 };
 
 const rangeLabelByRange: RangeLabelByRange = {
@@ -86,9 +102,11 @@ export {
 	RETURNS_CORRECTION_FILTERS,
 	RETURNS_PAGE_SIZE,
 	RETURNS_RANGES,
+	RETURNS_REFUND_FILTERS,
 	RETURNS_SEARCH_MAX_LENGTH,
 	RETURNS_SORTS,
 	rangeLabelByRange,
+	refundFilterLabelByFilter,
 	returnNounByPluralRule,
 	sortLabelBySort,
 };
