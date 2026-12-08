@@ -41,10 +41,11 @@ const columnLabels = [
 	'ZO',
 	'WMS',
 	'Źródło',
-	'Notatka',
 ];
 
-const refundColumnLabel = 'Płatność';
+const refundColumnLabel = 'Zwrócono płatność';
+
+const noteColumnLabel = 'Notatka';
 
 export function ReturnsDayTable({
 	returns,
@@ -100,6 +101,9 @@ export function ReturnsDayTable({
 								{refundColumnLabel}
 							</th>
 						)}
+						<th scope="col" className={headerCell}>
+							{noteColumnLabel}
+						</th>
 					</tr>
 				</thead>
 				<tbody>

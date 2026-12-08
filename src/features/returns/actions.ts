@@ -264,6 +264,7 @@ async function setReturnRefundAction(
 			isIssued,
 		});
 		revalidatePath('/returns');
+		revalidatePath(`/returns/${returnId}`);
 	}
 
 	return result;
