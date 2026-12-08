@@ -1,4 +1,4 @@
-export const returnCorrectionStyles = {
+export const returnStatusCheckboxStyles = {
 	root: 'border-t border-line pt-4',
 	field: 'flex cursor-pointer items-center gap-3 text-main',
 	label: 'font-medium',
