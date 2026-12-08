@@ -1,5 +1,5 @@
 import { type ZodType, z } from 'zod';
-import type { DemoStore } from './demo-store';
+import type { DemoStore } from '@/features/demo/server/sources/demo-store';
 
 type BaseLinkerCall = { method: string; parameters: unknown };
 

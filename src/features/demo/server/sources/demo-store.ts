@@ -1,3 +1,4 @@
+import 'server-only';
 import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
 import type {
 	BaseLinkerJournalLog,
