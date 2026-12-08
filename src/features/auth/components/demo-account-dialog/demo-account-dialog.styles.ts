@@ -9,6 +9,10 @@ const demoAccountDialogStyles = {
 		'grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-control border border-line bg-field p-4',
 	credentialLabel: 'text-dim',
 	credentialValue: 'font-mono text-xs break-all text-main select-all',
+	guide: 'flex flex-col gap-2',
+	guideTitle: 'text-sm font-medium text-main',
+	steps:
+		'flex list-decimal flex-col gap-1 pl-5 text-sm text-off marker:text-dim',
 	hint: 'text-sm text-dim',
 	link: 'text-brand underline underline-offset-4 hover:text-brand-hover',
 	actions: 'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',

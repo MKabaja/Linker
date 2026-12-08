@@ -49,7 +49,7 @@ async function main() {
 	}
 
 	await resetDatabase();
-	await createDemoUser(accountResult.account);
+	const demoUserId = await createDemoUser(accountResult.account);
 
 	const syncOutcome = await syncDemoOrders();
 
@@ -58,6 +58,8 @@ async function main() {
 			`Synchronizacja zamówień nie powiodła się: ${syncOutcome.reason}`,
 		);
 	}
+
+	await createDemoReturns(demoUserId);
 
 	await printSummary(accountResult.account.email);
 	process.exit(0);
@@ -142,7 +144,10 @@ async function resetDatabase() {
 	});
 }
 
-async function createDemoUser({ email, password }: DemoAccount) {
+async function createDemoUser({
+	email,
+	password,
+}: DemoAccount): Promise<number> {
 	const { createUser } = await import(
 		'@/features/auth/server/services/users.service'
 	);
@@ -156,6 +161,36 @@ async function createDemoUser({ email, password }: DemoAccount) {
 	if (result.status === 'emailTaken') {
 		exitWithError(`Konto ${email} już istnieje po czyszczeniu bazy.`);
 	}
+
+	return result.id;
+}
+
+async function createDemoReturns(userId: number) {
+	const { planDemoReturns } = await import(
+		'@/features/demo/server/services/demo-returns.service'
+	);
+	const { createReturn } = await import(
+		'@/features/returns/server/services/returns/returns.service'
+	);
+	const plans = planDemoReturns(new Date());
+
+	for (const { orderId, matchedBy, scannedLabel, receivedAt } of plans) {
+		const result = await createReturn({
+			orderId,
+			userId,
+			matchedBy,
+			scannedLabel,
+			now: receivedAt,
+		});
+
+		if (result.status !== 'created') {
+			exitWithError(
+				`Nie udało się zapisać zwrotu demo dla zamówienia ${orderId}: ${result.status}.`,
+			);
+		}
+	}
+
+	console.log(`Zwroty demo: zapisano ${plans.length}.`);
 }
 
 async function syncDemoOrders(): Promise<SyncOutcome> {
