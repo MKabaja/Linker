@@ -44,6 +44,7 @@ import type {
 import type {
 	ReturnsCorrectionFilter,
 	ReturnsListCriteria,
+	ReturnsRefundFilter,
 	ReturnsSearch,
 	ReturnsSort,
 } from '@/features/returns/model/returns/returns-list.types';
@@ -83,6 +84,8 @@ type ConditionByCorrectionFilter = Record<
 	SQL | undefined
 >;
 
+type ConditionByRefundFilter = Record<ReturnsRefundFilter, SQL | undefined>;
+
 type ExistingReturnByOrderId = Map<number, ExistingReturn>;
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -121,6 +124,12 @@ const conditionByCorrectionFilter: ConditionByCorrectionFilter = {
 	all: undefined,
 	without: isNull(returns.correctionIssuedAt),
 	with: isNotNull(returns.correctionIssuedAt),
+};
+
+const conditionByRefundFilter: ConditionByRefundFilter = {
+	all: undefined,
+	without: isNull(returns.refundIssuedAt),
+	with: isNotNull(returns.refundIssuedAt),
 };
 
 const returnColumns = {
@@ -693,6 +702,7 @@ function buildListCondition({
 	fromDate,
 	toDate,
 	correction,
+	refund,
 	search,
 }: ReturnsListCriteria): SQL {
 	return (
@@ -701,6 +711,7 @@ function buildListCondition({
 			fromDate ? sql`${warsawDateExpression} >= ${fromDate}::date` : undefined,
 			toDate ? sql`${warsawDateExpression} <= ${toDate}::date` : undefined,
 			conditionByCorrectionFilter[correction],
+			conditionByRefundFilter[refund],
 			search ? buildSearchCondition(search) : undefined,
 		) ?? sql`true`
 	);

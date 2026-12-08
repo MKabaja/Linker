@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation';
 import { type ReactNode, Suspense } from 'react';
 import { DeletedReturnBanner } from '@/features/returns/components/return-details/deleted-return-banner';
 import { DuplicateReturnAlert } from '@/features/returns/components/return-details/duplicate-return-alert';
-import { ReturnCorrection } from '@/features/returns/components/return-details/return-correction';
 import { ReturnCustomer } from '@/features/returns/components/return-details/return-customer';
 import {
 	ReturnDeleteButton,
@@ -16,6 +15,7 @@ import { ReturnMatch } from '@/features/returns/components/return-details/return
 import { ReturnNavigation } from '@/features/returns/components/return-details/return-navigation';
 import { ReturnPackages } from '@/features/returns/components/return-details/return-packages';
 import { ReturnShipping } from '@/features/returns/components/return-details/return-shipping';
+import { ReturnStatusCheckbox } from '@/features/returns/components/return-details/return-status-checkbox';
 import { ReturnWapro } from '@/features/returns/components/return-details/return-wapro';
 import { ScanNextLink } from '@/features/returns/components/return-details/scan-next-link';
 import { KeepScreenAwake } from '@/shared/components/keep-screen-awake';
@@ -23,6 +23,10 @@ import { PageContent } from '@/shared/components/page-content';
 import { Reveal } from '@/shared/components/reveal';
 import { Skeleton } from '@/shared/components/skeleton';
 import { requireUser } from '@/features/auth/server/services/current-user.service';
+import {
+	setReturnCorrectionAction,
+	setReturnRefundAction,
+} from '@/features/returns/actions';
 import type {
 	OrderDetailsResult,
 	ReturnCorrection as ReturnCorrectionRecord,
@@ -37,6 +41,7 @@ import { getReturnItemImageUrls } from '@/features/returns/server/services/retur
 import {
 	getReturn,
 	getReturnNeighbors,
+	getReturnRefunds,
 } from '@/features/returns/server/services/returns/returns.service';
 import { carrierLabelByCarrier } from '@/features/returns/utils/reading/carrier';
 import { describeReturnMatch } from '@/features/returns/utils/returns/return-match';
@@ -49,7 +54,7 @@ type EditableSectionProps = { isDisabled: boolean; children: ReactNode };
 export default async function ReturnPage(
 	props: PageProps<'/returns/[returnId]'>,
 ) {
-	await requireUser();
+	const user = await requireUser();
 	const parsedParams = returnPageParamsSchema.safeParse(await props.params);
 
 	if (!parsedParams.success) {
@@ -70,10 +75,21 @@ export default async function ReturnPage(
 		items: returnDetails.items,
 	});
 
-	const [orderDetails, neighbors] = await Promise.all([
+	const [orderDetails, neighbors, refundByReturnId] = await Promise.all([
 		getOrderDetails(returnDetails.orderId, new Date()),
-		getReturnNeighbors(returnDetails.id, { scope: listScope, now: new Date() }),
+		getReturnNeighbors(returnDetails.id, {
+			scope: {
+				...listScope,
+				refund: user.role === 'admin' ? listScope.refund : 'all',
+			},
+			now: new Date(),
+		}),
+		getReturnRefunds({
+			returnIds: [returnDetails.id],
+			viewerRole: user.role,
+		}),
 	]);
+	const refund = refundByReturnId[returnDetails.id];
 	const { deletion, correction } = returnDetails;
 	const isDeleted = deletion !== null;
 	const returnMatch = describeReturnMatch({
@@ -153,12 +169,28 @@ export default async function ReturnPage(
 									wmsCode={returnDetails.wmsCode}
 									waproOrderNumber={returnDetails.waproOrderNumber}
 								/>
-								<ReturnCorrection
+								<ReturnStatusCheckbox
 									returnId={returnDetails.id}
+									label="Wystawiono korektę"
 									isIssued={correction !== null}
 									isDisabled={isDeleted}
-									issuedLabel={correction && formatCorrectionLabel(correction)}
+									issuedLabel={
+										correction && formatIssuedLabel('Wystawiono', correction)
+									}
+									saveAction={setReturnCorrectionAction}
 								/>
+								{user.role === 'admin' && (
+									<ReturnStatusCheckbox
+										returnId={returnDetails.id}
+										label="Zwrócono płatność"
+										isIssued={refund !== undefined}
+										isDisabled={isDeleted}
+										issuedLabel={
+											refund ? formatIssuedLabel('Zwrócono', refund) : null
+										}
+										saveAction={setReturnRefundAction}
+									/>
+								)}
 							</ReturnInfoSection>
 						</Reveal>
 						<Reveal order={2} className={returnPageStyles.match}>
@@ -193,12 +225,15 @@ function getStatusLabel(orderDetails: OrderDetailsResult): string {
 	return orderDetails.status === 'found' ? orderDetails.order.statusName : '—';
 }
 
-function formatCorrectionLabel({ at, byName }: ReturnCorrectionRecord): string {
+function formatIssuedLabel(
+	verb: string,
+	{ at, byName }: ReturnCorrectionRecord,
+): string {
 	const issuedAtLabel = formatWarsawDateTime(at);
 
 	return byName
-		? `Wystawiono ${issuedAtLabel}, ${byName}`
-		: `Wystawiono ${issuedAtLabel}`;
+		? `${verb} ${issuedAtLabel}, ${byName}`
+		: `${verb} ${issuedAtLabel}`;
 }
 
 async function LiveSections({ orderId }: { orderId: number }) {

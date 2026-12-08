@@ -2,11 +2,14 @@ type ReturnsSort = 'scanned-desc' | 'scanned-asc' | 'order-asc' | 'order-desc';
 
 type ReturnsCorrectionFilter = 'all' | 'without' | 'with';
 
+type ReturnsRefundFilter = 'all' | 'without' | 'with';
+
 type ReturnsRange = 'day' | '7d' | '30d' | 'all';
 
 type ReturnsListFilters = {
 	sort: ReturnsSort;
 	correction: ReturnsCorrectionFilter;
+	refund: ReturnsRefundFilter;
 	range: ReturnsRange;
 	searchText: string;
 };
@@ -21,7 +24,10 @@ type ReturnsSearch = {
 	nameWords: string[];
 };
 
-type ReturnsListCriteria = Pick<ReturnsListFilters, 'sort' | 'correction'> &
+type ReturnsListCriteria = Pick<
+	ReturnsListFilters,
+	'sort' | 'correction' | 'refund'
+> &
 	ReturnsDateBounds & { search: ReturnsSearch | null };
 
 export type {
@@ -31,6 +37,7 @@ export type {
 	ReturnsListFilters,
 	ReturnsListScope,
 	ReturnsRange,
+	ReturnsRefundFilter,
 	ReturnsSearch,
 	ReturnsSort,
 };

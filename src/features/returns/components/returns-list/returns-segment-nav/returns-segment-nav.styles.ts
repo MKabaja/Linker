@@ -1,7 +1,10 @@
 import { cva } from 'class-variance-authority';
 
 export const returnsSegmentNavStyles = {
-	root: 'inline-flex items-center rounded-control border border-line-strong bg-field p-0.5',
+	root: 'flex items-center gap-3',
+	label: 'section-label',
+	segments:
+		'inline-flex items-center rounded-control border border-line-strong bg-field p-0.5',
 } satisfies Record<string, string>;
 
 export const returnsSegmentNavOptionVariants = cva(

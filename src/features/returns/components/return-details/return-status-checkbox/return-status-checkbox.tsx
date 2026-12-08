@@ -2,17 +2,24 @@
 
 import { useId, useOptimistic, useState, useTransition } from 'react';
 import { Checkbox } from '@/shared/components/checkbox';
-import { setReturnCorrectionAction } from '@/features/returns/actions';
-import { returnCorrectionStyles } from './return-correction.styles';
+import { returnStatusCheckboxStyles } from './return-status-checkbox.styles';
 
-type ReturnCorrectionProps = {
+type StatusChange = { returnId: number; isIssued: boolean };
+
+type FailedStatus = 'notFound' | 'deleted' | 'invalid';
+
+type StatusChangeResult = { status: 'updated' | FailedStatus };
+
+type StatusSaveAction = (change: StatusChange) => Promise<StatusChangeResult>;
+
+type ReturnStatusCheckboxProps = {
 	returnId: number;
+	label: string;
 	isIssued: boolean;
 	isDisabled: boolean;
 	issuedLabel: string | null;
+	saveAction: StatusSaveAction;
 };
-
-type FailedStatus = 'notFound' | 'deleted' | 'invalid';
 
 type MessageByFailedStatus = Record<FailedStatus, string>;
 
@@ -22,13 +29,21 @@ const messageByFailedStatus: MessageByFailedStatus = {
 	invalid: 'Nie udało się zapisać: niepoprawne dane.',
 };
 
-export function ReturnCorrection({
+export function ReturnStatusCheckbox({
 	returnId,
+	label,
 	isIssued,
 	isDisabled,
 	issuedLabel,
-}: ReturnCorrectionProps) {
-	const { root, field, label, status, error } = returnCorrectionStyles;
+	saveAction,
+}: ReturnStatusCheckboxProps) {
+	const {
+		root,
+		field,
+		label: labelText,
+		status,
+		error,
+	} = returnStatusCheckboxStyles;
 	const checkboxId = useId();
 	const [errorMessage, setErrorMessage] = useState<string | null>(null);
 	const [isSaving, startTransition] = useTransition();
@@ -37,10 +52,7 @@ export function ReturnCorrection({
 	function changeIsIssued(nextIsIssued: boolean) {
 		startTransition(async () => {
 			showIsIssued(nextIsIssued);
-			const result = await setReturnCorrectionAction({
-				returnId,
-				isIssued: nextIsIssued,
-			});
+			const result = await saveAction({ returnId, isIssued: nextIsIssued });
 
 			setErrorMessage(
 				result.status === 'updated'
@@ -59,7 +71,7 @@ export function ReturnCorrection({
 					disabled={isSaving || isDisabled}
 					onChange={(event) => changeIsIssued(event.currentTarget.checked)}
 				/>
-				<span className={label}>Wystawiono korektę</span>
+				<span className={labelText}>{label}</span>
 			</label>
 			<p className={status} aria-live="polite">
 				{isSaving ? 'Zapisywanie…' : isIssued && issuedLabel}
