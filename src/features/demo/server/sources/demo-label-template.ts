@@ -1,3 +1,4 @@
+import 'server-only';
 import { toSVG } from 'bwip-js/node';
 
 type BarcodeKind = 'code128' | 'code39' | 'datamatrix' | 'azteccode';

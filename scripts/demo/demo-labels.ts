@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createLabelSpecs } from './demo-label-specs';
-import { renderLabelsPage } from './demo-label-template';
-import { createDemoStore } from './demo-store';
-import { STORE_SEED } from './demo-store-seed';
+import { createLabelSpecs } from '@/features/demo/server/sources/demo-label-specs';
+import { renderLabelsPage } from '@/features/demo/server/sources/demo-label-template';
+import { createDemoStore } from '@/features/demo/server/sources/demo-store';
+import { STORE_SEED } from '@/features/demo/server/sources/demo-store-seed';
 
 const OUTPUT_FILE_NAME = 'demo-labels.html';
 const DEFAULT_OUTPUT_DIRECTORY = '.demo';
