@@ -30,6 +30,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
 	matcher: [
-		'/((?!login$|api/returns/sync$|_next/static|_next/image|favicon\\.ico$|.*\\.[a-zA-Z0-9]+$).*)',
+		'/((?!login$|demo/labels$|api/returns/sync$|_next/static|_next/image|favicon\\.ico$|.*\\.[a-zA-Z0-9]+$).*)',
 	],
 };
