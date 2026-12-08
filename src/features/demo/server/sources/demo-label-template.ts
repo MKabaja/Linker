@@ -154,7 +154,7 @@ function renderLabelsPage(labels: LabelSpec[]): string {
 <style>${pageStyles}</style>
 </head>
 <body>
-<p class="intro">Etykiety zwrotów do skanera demo. Wszystkie dane są fikcyjne i pochodzą z atrapy BaseLinkera. Otwórz plik na ekranie albo wydrukuj do PDF (każda etykieta ma osobną stronę A6) i zeskanuj telefonem.</p>
+<p class="intro">Etykiety zwrotów do testu skanera. Wszystkie dane są fikcyjne i pochodzą z atrapy BaseLinkera. Zaloguj się na telefonie kontem demo, otwórz Zwroty → Skanuj i skieruj aparat na etykietę na tym ekranie. Możesz też wydrukować stronę (każda etykieta trafia na osobną stronę A6).</p>
 <main class="sheet">
 ${labels.map((label, index) => renderCard(label, index, labels.length)).join('\n')}
 </main>
