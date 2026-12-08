@@ -127,7 +127,17 @@ type OrderDetailsPackage = {
 	isReturn: boolean;
 };
 
-type OrderDetails = {
+/**
+ * Dane zamówienia zapisywane w zwrocie, bo indeks zamówień przechowuje tylko ostatnie 45 dni.
+ * `customerName` jest znormalizowane (małe litery, bez polskich znaków) i służy do wyszukiwania.
+ */
+type ReturnOrderSnapshot = {
+	customerName: string;
+	waproOrderNumber: string;
+	wmsCode: string;
+};
+
+type OrderDetails = ReturnOrderSnapshot & {
 	orderId: number;
 	externalOrderId: string;
 	source: string;
@@ -183,6 +193,7 @@ export type {
 	ReturnKind,
 	ReturnMatchedBy,
 	ReturnNeighbors,
+	ReturnOrderSnapshot,
 	ReturnRecord,
 	ReturnRefund,
 	ReturnSnapshot,

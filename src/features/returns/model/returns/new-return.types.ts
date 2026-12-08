@@ -1,11 +1,12 @@
 import type {
 	ReturnItem,
 	ReturnMatchedBy,
+	ReturnOrderSnapshot,
 } from '@/features/returns/model/returns/returns.types';
 
 type NewReturnItem = Omit<ReturnItem, 'id'> & { position: number };
 
-type NewReturn = {
+type NewReturn = ReturnOrderSnapshot & {
 	orderId: number;
 	source: string;
 	note: string;

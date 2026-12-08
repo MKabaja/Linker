@@ -72,7 +72,7 @@ export default async function ReturnPage(
 
 	const [orderDetails, neighbors] = await Promise.all([
 		getOrderDetails(returnDetails.orderId, new Date()),
-		getReturnNeighbors(returnDetails.id, listScope),
+		getReturnNeighbors(returnDetails.id, { scope: listScope, now: new Date() }),
 	]);
 	const { deletion, correction } = returnDetails;
 	const isDeleted = deletion !== null;
