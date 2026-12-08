@@ -2,7 +2,8 @@ import { defaultReturnsListFilters } from '@/features/returns/model/returns/retu
 import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 
 /**
- * Zamienia zakres listy na parametry adresu; wartości domyślne (sortowanie, filtr) i brak dnia są pomijane.
+ * Zamienia zakres listy na parametry adresu; wartości domyślne (sortowanie, filtr, zakres, pusty tekst wyszukiwania)
+ * i brak dnia są pomijane. Tekst wyszukiwania trafia do `q`.
  */
 function toReturnsListSearchParams(scope: ReturnsListScope): URLSearchParams {
 	const params = new URLSearchParams();
@@ -17,6 +18,14 @@ function toReturnsListSearchParams(scope: ReturnsListScope): URLSearchParams {
 
 	if (scope.correction !== defaultReturnsListFilters.correction) {
 		params.set('correction', scope.correction);
+	}
+
+	if (scope.range !== defaultReturnsListFilters.range) {
+		params.set('range', scope.range);
+	}
+
+	if (scope.searchText !== defaultReturnsListFilters.searchText) {
+		params.set('q', scope.searchText);
 	}
 
 	return params;

@@ -1,12 +1,22 @@
 import type {
 	ReturnsCorrectionFilter,
 	ReturnsListFilters,
+	ReturnsRange,
 	ReturnsSort,
 } from '@/features/returns/model/returns/returns-list.types';
 
 type SortLabelBySort = Record<ReturnsSort, string>;
 
 type CorrectionFilterLabelByFilter = Record<ReturnsCorrectionFilter, string>;
+
+type ReturnNounByPluralRule = Record<Intl.LDMLPluralRule, string>;
+
+type RangeLabelByRange = Record<ReturnsRange, string>;
+
+type DayCountByRange = Record<Exclude<ReturnsRange, 'day' | 'all'>, number>;
+
+const RETURNS_PAGE_SIZE = 50;
+const RETURNS_SEARCH_MAX_LENGTH = 100;
 
 const RETURNS_SORTS = [
 	'scanned-desc',
@@ -21,9 +31,18 @@ const RETURNS_CORRECTION_FILTERS = [
 	'with',
 ] as const satisfies readonly ReturnsCorrectionFilter[];
 
+const RETURNS_RANGES = [
+	'day',
+	'7d',
+	'30d',
+	'all',
+] as const satisfies readonly ReturnsRange[];
+
 const defaultReturnsListFilters: ReturnsListFilters = {
 	sort: 'scanned-desc',
 	correction: 'all',
+	range: 'day',
+	searchText: '',
 };
 
 const sortLabelBySort: SortLabelBySort = {
@@ -39,10 +58,37 @@ const correctionFilterLabelByFilter: CorrectionFilterLabelByFilter = {
 	with: 'Z korektą',
 };
 
+const rangeLabelByRange: RangeLabelByRange = {
+	day: 'Dzień',
+	'7d': '7 dni',
+	'30d': '30 dni',
+	all: 'Wszystkie',
+};
+
+const returnNounByPluralRule: ReturnNounByPluralRule = {
+	zero: 'zwrotów',
+	one: 'zwrot',
+	two: 'zwroty',
+	few: 'zwroty',
+	many: 'zwrotów',
+	other: 'zwrotu',
+};
+
+const dayCountByRange: DayCountByRange = {
+	'7d': 7,
+	'30d': 30,
+};
+
 export {
 	correctionFilterLabelByFilter,
+	dayCountByRange,
 	defaultReturnsListFilters,
 	RETURNS_CORRECTION_FILTERS,
+	RETURNS_PAGE_SIZE,
+	RETURNS_RANGES,
+	RETURNS_SEARCH_MAX_LENGTH,
 	RETURNS_SORTS,
+	rangeLabelByRange,
+	returnNounByPluralRule,
 	sortLabelBySort,
 };

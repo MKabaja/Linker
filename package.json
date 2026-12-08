@@ -22,6 +22,7 @@
     "env:setup": "tsx scripts/setup-env.ts",
     "user:create": "tsx --conditions=react-server scripts/create-user.ts",
     "returns:sync": "tsx --conditions=react-server scripts/sync-orders.ts",
+    "returns:backfill": "tsx --conditions=react-server scripts/backfill-return-snapshots.ts",
     "demo:services": "tsx --conditions=react-server scripts/demo/fake-services.ts",
     "seed": "tsx --conditions=react-server scripts/demo/seed-demo.ts",
     "demo:labels": "tsx --conditions=react-server scripts/demo/demo-labels.ts",

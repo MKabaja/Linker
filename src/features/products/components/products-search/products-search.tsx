@@ -1,14 +1,16 @@
 'use client';
 
+import type { Route } from 'next';
 import { useId } from 'react';
 import { Input } from '@/shared/components/input';
-import { useProductsSearch } from './use-products-search';
+import { useUrlSearchText } from '@/shared/hooks/use-url-search-text';
 import { PRODUCTS_SEARCH_MAX_LENGTH } from '@/features/products/model/products.constants';
 import { productsSearchStyles } from './products-search.styles';
 
 export function ProductsSearch() {
 	const inputId = useId();
-	const { searchText, changeSearchText, isPending } = useProductsSearch();
+	const { searchText, changeSearchText, isPending } =
+		useUrlSearchText(buildSearchHref);
 
 	return (
 		<search
@@ -29,4 +31,12 @@ export function ProductsSearch() {
 			/>
 		</search>
 	);
+}
+
+function buildSearchHref(query: string): Route {
+	if (query === '') {
+		return '/products';
+	}
+
+	return `/products?${new URLSearchParams({ q: query })}`;
 }

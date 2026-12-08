@@ -21,6 +21,8 @@ Integracja produktów Primavera z BaseLinkerem. Stack: Next.js 16.3 (App Router,
 - `npm test` — Vitest; pojedynczy plik: `npx vitest run <ścieżka>`
 - `npm run bench` — pomiar czasu punktacji, uruchamiany ręcznie (poza `npm test`)
 
+Każdy nowy lub zmieniony skrypt w `package.json` dopisz do tabeli „Scripts” w `README.md` (co robi, kiedy go uruchomić).
+
 Gotowe = `lint:fix`, `typecheck` i `npm test` bez błędów, przy większych zmianach także `build`. Podawaj rzeczywiste wyniki.
 
 Testy leżą w `__tests__/` w folderze testowanego modułu (`<folder>/__tests__/x.test.ts`, importy przez `@/`), nigdy w globalnym folderze testów. Sprawdzają tylko reguły biznesowe i bezpieczeństwa w czystych funkcjach; bez testów renderowania, konfiguracji i trywialnych mapowań.
@@ -56,6 +58,7 @@ Clean Code, KISS, YAGNI. Priorytety: poprawność, bezpieczeństwo, czytelność
 
 - Bez komentarzy i nagłówków w plikach. Wyjątek: TSDoc po polsku dla eksportowanego, reużywalnego API, tylko o tym, czego nie widać w sygnaturze (błędy, efekty uboczne, przypadki brzegowe).
 - Zmiany małe i celowe. Przed implementacją sprawdź istniejące konwencje. Nie refaktoryzuj kodu spoza zadania.
+- Przed pisaniem nowej funkcji, hooka lub komponentu przeszukaj `src/shared/` i inne featury. Gdy coś pasuje, użyj tego; gdy jest w innym featurze, przenieś do `src/shared/` zamiast kopiować. W planie wypisz, co bierzesz z istniejącego kodu.
 - Funkcje i moduły zamiast klas; bez abstrakcji i nowych plików bez konkretnego powodu.
 - Pliki i foldery w kebab-case (`product-card.tsx` eksportuje `ProductCard`).
 - Nazwy: funkcje to czasowniki, boolean `is`/`has`/`can`/`should`, bez `data`/`item`/`temp`/`helper`. Jednostka w nazwie (`millisecondsSinceFetch`). Mapy jak zdanie: `type ResolverByFreshness`, `const resolverByFreshness`.

@@ -3,13 +3,15 @@ import Link from 'next/link';
 import { CopyOrderIdsButton } from '@/features/returns/components/returns-list/copy-order-ids-button';
 import { ReturnsCorrectionFilterNav } from '@/features/returns/components/returns-list/returns-correction-filter';
 import { ReturnsDatePicker } from '@/features/returns/components/returns-list/returns-date-picker';
+import { ReturnsRangeNav } from '@/features/returns/components/returns-list/returns-range-nav';
+import { ReturnsSearch } from '@/features/returns/components/returns-list/returns-search';
 import { ReturnsSortSelect } from '@/features/returns/components/returns-list/returns-sort-select';
 import { buttonVariants } from '@/shared/components/button';
 import type { ReturnsListScope } from '@/features/returns/model/returns/returns-list.types';
 import { returnsDayToolbarStyles } from './returns-day-toolbar.styles';
 
 type ReturnsDayToolbarProps = {
-	scope: ReturnsListScope & { date: string };
+	scope: ReturnsListScope;
 	orderIds: number[];
 };
 
@@ -20,7 +22,9 @@ export function ReturnsDayToolbar({ scope, orderIds }: ReturnsDayToolbarProps) {
 	return (
 		<div className={root}>
 			<div className={filters}>
-				<ReturnsDatePicker scope={scope} />
+				<ReturnsRangeNav scope={scope} />
+				{date && <ReturnsDatePicker scope={{ ...scope, date }} />}
+				<ReturnsSearch scope={scope} />
 				<ReturnsCorrectionFilterNav scope={scope} />
 				<ReturnsSortSelect scope={scope} />
 			</div>
@@ -33,14 +37,16 @@ export function ReturnsDayToolbar({ scope, orderIds }: ReturnsDayToolbarProps) {
 					Skanuj
 				</Link>
 				<CopyOrderIdsButton orderIds={orderIds} />
-				<a
-					href={`/api/returns/export?date=${date}`}
-					download
-					className={buttonVariants({ variant: 'outline' })}
-				>
-					<Download />
-					Eksport CSV
-				</a>
+				{date && (
+					<a
+						href={`/api/returns/export?date=${date}`}
+						download
+						className={buttonVariants({ variant: 'outline' })}
+					>
+						<Download />
+						Eksport CSV
+					</a>
+				)}
 				<Link
 					href="/returns/stats"
 					className={buttonVariants({ variant: 'outline' })}
