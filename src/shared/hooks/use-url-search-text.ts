@@ -3,7 +3,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
-type ProductsSearchState = {
+type SearchHrefBuilder = (query: string) => Route;
+
+type UrlSearchTextState = {
 	searchText: string;
 	changeSearchText: (text: string) => void;
 	isPending: boolean;
@@ -14,11 +16,11 @@ const SEARCH_DEBOUNCE_MILLISECONDS = 300;
 /**
  * Synchronizuje tekst pola wyszukiwania z parametrem `q` w adresie.
  *
- * Tekst zmienia się od razu, a adres po 300 ms bez pisania i bez parametru `page`.
- * Zmiana `q` z zewnątrz (np. przycisk „wstecz”) nadpisuje tekst.
- * `isPending` jest `true` do końca nawigacji z nowym hasłem.
+ * Tekst zmienia się od razu, a adres po 300 ms bez pisania, przez `router.replace` z adresem z `buildHref`
+ * (to on decyduje, które parametry zostają, np. bez `page`). Zmiana `q` z zewnątrz (np. przycisk „wstecz”)
+ * nadpisuje tekst. `isPending` jest `true` do końca nawigacji z nowym hasłem.
  */
-export function useProductsSearch(): ProductsSearchState {
+function useUrlSearchText(buildHref: SearchHrefBuilder): UrlSearchTextState {
 	const router = useRouter();
 	const urlQuery = useSearchParams().get('q') ?? '';
 	const [searchText, setSearchText] = useState(urlQuery);
@@ -43,7 +45,7 @@ export function useProductsSearch(): ProductsSearchState {
 		}
 
 		setSentQuery(query);
-		startTransition(() => router.replace(buildSearchHref(query)));
+		startTransition(() => router.replace(buildHref(query)));
 	}, SEARCH_DEBOUNCE_MILLISECONDS);
 
 	function changeSearchText(text: string) {
@@ -54,10 +56,4 @@ export function useProductsSearch(): ProductsSearchState {
 	return { searchText, changeSearchText, isPending };
 }
 
-function buildSearchHref(query: string): Route {
-	if (query === '') {
-		return '/products';
-	}
-
-	return `/products?${new URLSearchParams({ q: query })}`;
-}
+export { type SearchHrefBuilder, useUrlSearchText };
