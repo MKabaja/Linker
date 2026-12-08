@@ -38,6 +38,7 @@ function toReturnsListCriteria(
 	return {
 		sort: scope.sort,
 		correction: scope.correction,
+		refund: scope.refund,
 		...dateBoundsResolverByRange[scope.range](scope, today),
 		search: parseReturnsSearch(scope.searchText),
 	};

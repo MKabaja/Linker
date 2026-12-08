@@ -18,18 +18,25 @@ type ReturnsSegmentNavProps = {
 };
 
 export function ReturnsSegmentNav({ label, options }: ReturnsSegmentNavProps) {
+	const { root, label: labelText, segments } = returnsSegmentNavStyles;
+
 	return (
-		<nav aria-label={label} className={returnsSegmentNavStyles.root}>
-			{options.map(({ key, label: optionLabel, href, isActive }) => (
-				<Link
-					key={key}
-					href={href}
-					aria-current={isActive ? 'page' : undefined}
-					className={returnsSegmentNavOptionVariants({ isActive })}
-				>
-					{optionLabel}
-				</Link>
-			))}
-		</nav>
+		<div className={root}>
+			<span aria-hidden className={labelText}>
+				{label}
+			</span>
+			<nav aria-label={label} className={segments}>
+				{options.map(({ key, label: optionLabel, href, isActive }) => (
+					<Link
+						key={key}
+						href={href}
+						aria-current={isActive ? 'page' : undefined}
+						className={returnsSegmentNavOptionVariants({ isActive })}
+					>
+						{optionLabel}
+					</Link>
+				))}
+			</nav>
+		</div>
 	);
 }

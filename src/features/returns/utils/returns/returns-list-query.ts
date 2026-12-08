@@ -20,6 +20,10 @@ function toReturnsListSearchParams(scope: ReturnsListScope): URLSearchParams {
 		params.set('correction', scope.correction);
 	}
 
+	if (scope.refund !== defaultReturnsListFilters.refund) {
+		params.set('refund', scope.refund);
+	}
+
 	if (scope.range !== defaultReturnsListFilters.range) {
 		params.set('range', scope.range);
 	}
