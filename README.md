@@ -223,15 +223,22 @@ All variables go in `.env.local` (never committed). Template: `.env.example`.
 | --- | --- |
 | `npm run dev` / `npm run dev:lan` | Development server (local / HTTPS on the network) |
 | `npm run build` | Production build |
+| `npm start` / `npm run start:lan` | Run the production build (local / HTTPS on the network, builds first) |
 | `npm run env:setup` | Create `.env.local` for production (interactive) |
+| `npm run db:up` / `npm run db:down` | Start / stop the development database in Docker (`compose.yaml`) |
 | `npm run db:migrate` | Run database migrations |
 | `npm run db:generate` | Generate a migration from schema changes |
 | `npm run user:create` | Create an account (interactive) |
 | `npm run returns:sync` | One-off order sync with BaseLinker |
 | `npm run cert:lan` | Force a new LAN HTTPS certificate |
+| `npm run demo:services` | Demo only: fake BaseLinker API on `127.0.0.1:4010` |
+| `npm run seed` | Demo only: reset the `*_demo` database, create the demo account, index orders from the fake API and add sample returns |
+| `npm run demo:labels` | Demo only: write the scan labels to `.demo/demo-labels.html` (the demo also serves them at `/demo/labels`) |
 | `npm run lint` / `npm run lint:fix` | Biome: lint and formatting |
+| `npm run format` | Biome: formatting only |
 | `npm run typecheck` | Type check |
 | `npm test` | Vitest tests |
+| `npm run bench` | Benchmark of order scoring (run manually) |
 
 ---
 
