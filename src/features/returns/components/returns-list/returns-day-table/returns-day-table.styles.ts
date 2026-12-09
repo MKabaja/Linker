@@ -46,7 +46,8 @@ export const returnsDayTableColumnStyles = {
 	collapsedHeaderIcon: 'text-brand group-hover/header:text-brand-hover',
 	collapsedLabel: 'text-xs',
 	collapsedCell: 'w-px bg-white/[0.015] px-2.5',
-	collapsedContent: 'w-0 overflow-hidden whitespace-nowrap',
+	collapsedContent:
+		'max-w-14 overflow-hidden whitespace-nowrap opacity-70 mask-r-from-40% mask-r-to-100%',
 } satisfies Record<string, string>;
 
 export const returnsDayTableSkeletonStyles = {
