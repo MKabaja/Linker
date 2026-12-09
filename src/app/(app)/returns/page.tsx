@@ -58,7 +58,11 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 	return (
 		<Reveal as="section">
 			<PageHeader title="Zwroty" />
-			<ReturnsDayToolbar scope={scope} canFilterRefunds={isAdmin} />
+			<ReturnsDayToolbar
+				scope={scope}
+				canFilterRefunds={isAdmin}
+				todayDateKey={toWarsawDateKey(now)}
+			/>
 			{dayReturns && (
 				<div data-tour="returns-summary">
 					<ReturnsDaySummary summary={dayReturns.summary} scope={scope} />

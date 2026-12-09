@@ -3,8 +3,6 @@ import { cva } from 'class-variance-authority';
 export const returnsDayToolbarStyles = {
 	root: '@container border-b border-line px-4 py-3 md:px-6',
 	desktopOnly: 'contents max-md:hidden',
-	rangeGroup:
-		'flex flex-wrap items-center gap-x-3 gap-y-2 max-md:flex-col max-md:items-stretch',
 	secondaryLink: 'max-md:flex-1',
 	sheetLinks: 'flex gap-2 border-t border-line pt-4',
 	actions:
