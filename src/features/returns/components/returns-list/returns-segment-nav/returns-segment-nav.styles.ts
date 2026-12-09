@@ -8,7 +8,7 @@ export const returnsSegmentNavStyles = {
 } satisfies Record<string, string>;
 
 export const returnsSegmentNavOptionVariants = cva(
-	'inline-flex h-8 items-center rounded-md px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-brand/20 motion-safe:active:scale-[0.98]',
+	'inline-flex h-8 items-center whitespace-nowrap rounded-md px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-brand/20 motion-safe:active:scale-[0.98]',
 	{
 		variants: {
 			isActive: {
