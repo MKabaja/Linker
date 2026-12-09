@@ -33,6 +33,9 @@ type CollapsibleBodyCellProps = {
 	children: ReactNode;
 };
 
+const MAX_FULL_LABEL_LENGTH = 4;
+const ABBREVIATED_LABEL_LENGTH = 3;
+
 const COLLAPSED_COLUMNS_STORAGE_KEY = 'returns-table:collapsed-columns';
 
 const collapsedColumnsSchema = z.array(z.enum(RETURNS_TABLE_COLUMNS)).catch([]);
@@ -73,8 +76,14 @@ function CollapsibleHeaderCell({
 	className,
 }: CollapsibleHeaderCellProps) {
 	const { isCollapsed, toggle } = useCollapsedColumns();
-	const { headerCell, headerButton, headerIcon, collapsedHeaderCell } =
-		returnsDayTableColumnStyles;
+	const {
+		headerCell,
+		headerButton,
+		headerIcon,
+		collapsedHeaderCell,
+		collapsedHeaderIcon,
+		collapsedLabel,
+	} = returnsDayTableColumnStyles;
 	const isColumnCollapsed = isCollapsed(column);
 	const Icon = isColumnCollapsed ? ChevronsLeftRight : ChevronsRightLeft;
 
@@ -94,10 +103,20 @@ function CollapsibleHeaderCell({
 				onClick={() => toggle(column)}
 				className={headerButton}
 			>
-				<span className={isColumnCollapsed ? 'sr-only' : undefined}>
-					{label}
-				</span>
-				<Icon aria-hidden className={headerIcon} />
+				{isColumnCollapsed ? (
+					<>
+						<span aria-hidden className={collapsedLabel}>
+							{abbreviateLabel(label)}
+						</span>
+						<span className="sr-only">{label}</span>
+					</>
+				) : (
+					label
+				)}
+				<Icon
+					aria-hidden
+					className={cn(headerIcon, isColumnCollapsed && collapsedHeaderIcon)}
+				/>
 			</button>
 		</th>
 	);
@@ -129,6 +148,12 @@ function CollapsibleBodyCell({
 			</div>
 		</td>
 	);
+}
+
+function abbreviateLabel(label: string): string {
+	return label.length <= MAX_FULL_LABEL_LENGTH
+		? label
+		: `${label.slice(0, ABBREVIATED_LABEL_LENGTH)}…`;
 }
 
 function useCollapsedColumns(): CollapsedColumns {

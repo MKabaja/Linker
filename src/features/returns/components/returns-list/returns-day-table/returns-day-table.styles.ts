@@ -41,8 +41,11 @@ export const returnsDayTableColumnStyles = {
 		'group/header inline-flex w-full items-center gap-1.5 px-4 py-3 text-sm whitespace-nowrap text-dim outline-none transition-colors hover:text-main focus-visible:text-main focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
 	headerIcon:
 		'size-3.5 shrink-0 text-faint transition-colors group-hover/header:text-dim',
-	collapsedHeaderCell: 'w-10 [&>button]:justify-center [&>button]:px-2',
-	collapsedCell: 'w-10 bg-white/[0.015] px-2',
+	collapsedHeaderCell:
+		'w-px bg-white/[0.015] [&>button]:gap-1 [&>button]:px-2.5 [&>button]:text-off',
+	collapsedHeaderIcon: 'text-brand group-hover/header:text-brand-hover',
+	collapsedLabel: 'text-xs',
+	collapsedCell: 'w-px bg-white/[0.015] px-2.5',
 	collapsedContent: 'w-0 overflow-hidden whitespace-nowrap',
 } satisfies Record<string, string>;
 
