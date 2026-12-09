@@ -1,6 +1,5 @@
 import { ChartColumn, Download, ScanLine } from 'lucide-react';
 import Link from 'next/link';
-import { CopyOrderIdsButton } from '@/features/returns/components/returns-list/copy-order-ids-button';
 import { ReturnsCorrectionFilterNav } from '@/features/returns/components/returns-list/returns-correction-filter';
 import { ReturnsDatePicker } from '@/features/returns/components/returns-list/returns-date-picker';
 import { ReturnsRangeNav } from '@/features/returns/components/returns-list/returns-range-nav';
@@ -13,13 +12,11 @@ import { returnsDayToolbarStyles } from './returns-day-toolbar.styles';
 
 type ReturnsDayToolbarProps = {
 	scope: ReturnsListScope;
-	orderIds: number[];
 	canFilterRefunds: boolean;
 };
 
 export function ReturnsDayToolbar({
 	scope,
-	orderIds,
 	canFilterRefunds,
 }: ReturnsDayToolbarProps) {
 	const { root, filters, actions } = returnsDayToolbarStyles;
@@ -43,7 +40,6 @@ export function ReturnsDayToolbar({
 					<ScanLine />
 					Skanuj
 				</Link>
-				<CopyOrderIdsButton orderIds={orderIds} />
 				{date && (
 					<a
 						href={`/api/returns/export?date=${date}`}
