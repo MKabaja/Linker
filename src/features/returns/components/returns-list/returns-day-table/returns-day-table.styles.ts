@@ -5,7 +5,6 @@ export const returnsDayTableStyles = {
 	tableElement: 'w-full border-collapse text-sm',
 	caption: 'sr-only',
 	head: 'border-b border-line',
-	headerCell: 'px-4 py-3 text-left text-sm font-normal text-dim',
 	bodyRow:
 		'group relative cursor-pointer border-t border-line first:border-t-0 hover:bg-hover motion-safe:transition-colors motion-safe:duration-150',
 	bodyCell: 'px-4 py-3.5 text-off',
@@ -35,6 +34,17 @@ export const correctionPillVariants = cva(
 		},
 	},
 );
+
+export const returnsDayTableColumnStyles = {
+	headerCell: 'p-0 text-left align-middle font-normal',
+	headerButton:
+		'group/header inline-flex w-full items-center gap-1.5 px-4 py-3 text-sm whitespace-nowrap text-dim outline-none transition-colors hover:text-main focus-visible:text-main focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
+	headerIcon:
+		'size-3.5 shrink-0 text-faint transition-colors group-hover/header:text-dim',
+	collapsedHeaderCell: 'w-10 [&>button]:justify-center [&>button]:px-2',
+	collapsedCell: 'w-10 bg-white/[0.015] px-2',
+	collapsedContent: 'w-0 overflow-hidden whitespace-nowrap',
+} satisfies Record<string, string>;
 
 export const returnsDayTableSkeletonStyles = {
 	row: 'border-t border-line p-4 first:border-t-0',
