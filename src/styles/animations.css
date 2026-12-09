@@ -1,6 +1,7 @@
 @theme {
 	--animate-fade-in: fade-in 150ms ease-out;
 	--animate-shimmer: shimmer 1.6s linear infinite;
+	--animate-shine: shine 6s ease-in-out 1.5s infinite;
 
 	@keyframes fade-in {
 		from {
@@ -8,6 +9,16 @@
 		}
 		to {
 			opacity: 1;
+		}
+	}
+
+	@keyframes shine {
+		0% {
+			translate: -100% 0;
+		}
+		18%,
+		100% {
+			translate: 320% 0;
 		}
 	}
 
