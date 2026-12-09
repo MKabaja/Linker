@@ -47,7 +47,7 @@ export function ReturnsDatePicker({
 				<span className="sr-only">, wybierz dzień</span>
 			</DialogPrimitive.Trigger>
 			<DialogPrimitive.Portal>
-				<DialogPrimitive.Backdrop className={overlay} />
+				<DialogPrimitive.Backdrop forceRender className={overlay} />
 				<DialogPrimitive.Popup
 					ref={popupRef}
 					initialFocus={() => findFocusableDay(popupRef.current)}
