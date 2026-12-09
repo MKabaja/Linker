@@ -19,6 +19,15 @@ import {
 	formatWarsawTime,
 } from '@/shared/lib/warsaw-time';
 import {
+	CollapsibleBodyCell,
+	CollapsibleColumnsProvider,
+	CollapsibleHeaderCell,
+} from './returns-day-table.columns';
+import {
+	RETURNS_TABLE_COLUMNS,
+	type ReturnsTableColumn,
+} from './returns-day-table.constants';
+import {
 	correctionPillVariants,
 	returnsDayTableStyles,
 } from './returns-day-table.styles';
@@ -32,20 +41,21 @@ type ReturnsDayTableProps = {
 
 type CorrectionCellProps = { correction: ReturnCorrection | null };
 
-const columnLabels = [
-	'Zamówienie',
-	'Produkty',
-	'Rodzaj',
-	'Sztuki',
-	'Korekta',
-	'ZO',
-	'WMS',
-	'Źródło',
-];
+type ColumnLabelByColumn = Record<ReturnsTableColumn, string>;
 
-const refundColumnLabel = 'Zwrócono płatność';
-
-const noteColumnLabel = 'Notatka';
+const columnLabelByColumn: ColumnLabelByColumn = {
+	products: 'Produkty',
+	receivedAt: 'Data',
+	order: 'Zamówienie',
+	kind: 'Rodzaj',
+	quantity: 'Sztuki',
+	correction: 'Korekta',
+	waproOrder: 'ZO',
+	wms: 'WMS',
+	source: 'Źródło',
+	refund: 'Zwrócono płatność',
+	note: 'Notatka',
+};
 
 export function ReturnsDayTable({
 	returns,
@@ -58,7 +68,6 @@ export function ReturnsDayTable({
 		tableElement,
 		caption,
 		head,
-		headerCell,
 		bodyRow,
 		bodyCell,
 		timeCell,
@@ -80,118 +89,147 @@ export function ReturnsDayTable({
 
 	const isDayRange = listScope.range === 'day';
 	const formatReceivedAt = isDayRange ? formatWarsawTime : formatWarsawDateTime;
+	const visibleColumns = RETURNS_TABLE_COLUMNS.filter(
+		(column) => column !== 'refund' || refundByReturnId !== null,
+	);
+	const labelByColumn: ColumnLabelByColumn = {
+		...columnLabelByColumn,
+		receivedAt: isDayRange ? 'Godzina' : 'Data',
+	};
 
 	return (
 		<div className={wrapper}>
-			<table className={tableElement}>
-				<caption className={caption}>
-					{isDayRange
-						? 'Zwroty przyjęte w wybranym dniu'
-						: 'Zwroty przyjęte w wybranym zakresie'}
-				</caption>
-				<thead className={head}>
-					<tr>
-						{[isDayRange ? 'Godzina' : 'Data', ...columnLabels].map((label) => (
-							<th key={label} scope="col" className={headerCell}>
-								{label}
-							</th>
-						))}
-						{refundByReturnId && (
-							<th scope="col" className={`${headerCell} ${refundCell}`}>
-								{refundColumnLabel}
-							</th>
-						)}
-						<th scope="col" className={headerCell}>
-							{noteColumnLabel}
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					{returns.map((returnRecord, rowIndex) => (
-						<Reveal
-							as="tr"
-							order={rowIndex}
-							key={returnRecord.id}
-							className={bodyRow}
-						>
-							<td className={`${bodyCell} ${timeCell}`}>
-								<Link
-									href={`/returns/${returnRecord.id}${toReturnsListSearch(listScope)}`}
-									className={rowLink}
+			<CollapsibleColumnsProvider>
+				<table className={tableElement}>
+					<caption className={caption}>
+						{isDayRange
+							? 'Zwroty przyjęte w wybranym dniu'
+							: 'Zwroty przyjęte w wybranym zakresie'}
+					</caption>
+					<thead className={head}>
+						<tr>
+							{visibleColumns.map((column) => (
+								<CollapsibleHeaderCell
+									key={column}
+									column={column}
+									label={labelByColumn[column]}
+									className={column === 'refund' ? refundCell : undefined}
+								/>
+							))}
+						</tr>
+					</thead>
+					<tbody>
+						{returns.map((returnRecord, rowIndex) => (
+							<Reveal
+								as="tr"
+								order={rowIndex}
+								key={returnRecord.id}
+								className={bodyRow}
+							>
+								<CollapsibleBodyCell
+									column="products"
+									className={`${bodyCell} ${productsCell}`}
 								>
-									{formatReceivedAt(returnRecord.createdAt)}
-									<span className="sr-only">
-										, szczegóły zwrotu zamówienia {returnRecord.orderId}
-									</span>
-								</Link>
-							</td>
-							<td className={bodyCell}>
-								<span className={interactive}>
-									<BaseLinkerOrderLink orderId={returnRecord.orderId} />
-								</span>
-							</td>
-							<td className={`${bodyCell} ${productsCell}`}>
-								<span className={interactive}>
-									<ReturnedProducts
-										items={returnRecord.items}
-										imageUrlByItemIdPromise={imageUrlByItemIdPromise}
-									/>
-								</span>
-							</td>
-							<td className={bodyCell}>
-								<ReturnKindChip kind={returnRecord.kind} />
-							</td>
-							<td className={`${bodyCell} ${quantityCell}`}>
-								{formatQuantities(returnRecord)}
-							</td>
-							<td className={`${bodyCell} ${correctionCell}`}>
-								<CorrectionPill correction={returnRecord.correction} />
-							</td>
-							<td className={`${bodyCell} ${codeCell}`}>
-								<span className={interactive}>
-									<CopyableOrderValue
-										label="numer ZO"
-										value={returnRecord.waproOrderNumber}
-									/>
-								</span>
-							</td>
-							<td className={`${bodyCell} ${codeCell}`}>
-								<span className={interactive}>
-									<CopyableOrderValue
-										label="kod WMS"
-										value={returnRecord.wmsCode}
-										variant="mono"
-									/>
-								</span>
-							</td>
-							<td className={bodyCell}>{returnRecord.source}</td>
-							{refundByReturnId && (
-								<td className={`${bodyCell} ${refundCell}`}>
 									<span className={interactive}>
-										<ReturnsRefundCheckbox
-											returnId={returnRecord.id}
-											orderId={returnRecord.orderId}
-											isIssued={returnRecord.id in refundByReturnId}
-											title={formatRefundTitle(
-												refundByReturnId[returnRecord.id],
-											)}
+										<ReturnedProducts
+											items={returnRecord.items}
+											imageUrlByItemIdPromise={imageUrlByItemIdPromise}
 										/>
 									</span>
-								</td>
-							)}
-							<td
-								className={`${bodyCell} ${noteCell}`}
-								title={returnRecord.note || undefined}
-							>
-								{returnRecord.receivedBy.id === null && (
-									<span className={importMark}>Import</span>
-								)}{' '}
-								{returnRecord.note}
-							</td>
-						</Reveal>
-					))}
-				</tbody>
-			</table>
+								</CollapsibleBodyCell>
+								<CollapsibleBodyCell
+									column="receivedAt"
+									className={`${bodyCell} ${timeCell}`}
+									isFocusableWhenCollapsed
+								>
+									<Link
+										href={`/returns/${returnRecord.id}${toReturnsListSearch(listScope)}`}
+										className={rowLink}
+									>
+										{formatReceivedAt(returnRecord.createdAt)}
+										<span className="sr-only">
+											, szczegóły zwrotu zamówienia {returnRecord.orderId}
+										</span>
+									</Link>
+								</CollapsibleBodyCell>
+								<CollapsibleBodyCell column="order" className={bodyCell}>
+									<span className={interactive}>
+										<BaseLinkerOrderLink orderId={returnRecord.orderId} />
+									</span>
+								</CollapsibleBodyCell>
+								<CollapsibleBodyCell column="kind" className={bodyCell}>
+									<ReturnKindChip kind={returnRecord.kind} />
+								</CollapsibleBodyCell>
+								<CollapsibleBodyCell
+									column="quantity"
+									className={`${bodyCell} ${quantityCell}`}
+								>
+									{formatQuantities(returnRecord)}
+								</CollapsibleBodyCell>
+								<CollapsibleBodyCell
+									column="correction"
+									className={`${bodyCell} ${correctionCell}`}
+								>
+									<CorrectionPill correction={returnRecord.correction} />
+								</CollapsibleBodyCell>
+								<CollapsibleBodyCell
+									column="waproOrder"
+									className={`${bodyCell} ${codeCell}`}
+								>
+									<span className={interactive}>
+										<CopyableOrderValue
+											label="numer ZO"
+											value={returnRecord.waproOrderNumber}
+										/>
+									</span>
+								</CollapsibleBodyCell>
+								<CollapsibleBodyCell
+									column="wms"
+									className={`${bodyCell} ${codeCell}`}
+								>
+									<span className={interactive}>
+										<CopyableOrderValue
+											label="kod WMS"
+											value={returnRecord.wmsCode}
+											variant="mono"
+										/>
+									</span>
+								</CollapsibleBodyCell>
+								<CollapsibleBodyCell column="source" className={bodyCell}>
+									{returnRecord.source}
+								</CollapsibleBodyCell>
+								{refundByReturnId && (
+									<CollapsibleBodyCell
+										column="refund"
+										className={`${bodyCell} ${refundCell}`}
+									>
+										<span className={interactive}>
+											<ReturnsRefundCheckbox
+												returnId={returnRecord.id}
+												orderId={returnRecord.orderId}
+												isIssued={returnRecord.id in refundByReturnId}
+												title={formatRefundTitle(
+													refundByReturnId[returnRecord.id],
+												)}
+											/>
+										</span>
+									</CollapsibleBodyCell>
+								)}
+								<CollapsibleBodyCell
+									column="note"
+									className={`${bodyCell} ${noteCell}`}
+									title={returnRecord.note || undefined}
+								>
+									{returnRecord.receivedBy.id === null && (
+										<span className={importMark}>Import</span>
+									)}{' '}
+									{returnRecord.note}
+								</CollapsibleBodyCell>
+							</Reveal>
+						))}
+					</tbody>
+				</table>
+			</CollapsibleColumnsProvider>
 		</div>
 	);
 }

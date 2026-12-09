@@ -60,8 +60,8 @@ export default async function ReturnsPage(props: PageProps<'/returns'>) {
 			<PageHeader title="Zwroty" />
 			<ReturnsDayToolbar
 				scope={scope}
-				orderIds={returns.map(({ orderId }) => orderId)}
 				canFilterRefunds={isAdmin}
+				todayDateKey={toWarsawDateKey(now)}
 			/>
 			{dayReturns && (
 				<div data-tour="returns-summary">

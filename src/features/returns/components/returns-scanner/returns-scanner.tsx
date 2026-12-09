@@ -133,11 +133,11 @@ export function ReturnsScanner({ shop }: ReturnsScannerProps) {
 	const { glassButton, glassButtonAccent } = scannerGlassStyles;
 
 	if (cameraStart === 'unknown') {
-		return <div className={root} />;
+		return <div data-scroll-lock className={root} />;
 	}
 
 	return (
-		<div className={root}>
+		<div data-scroll-lock className={root}>
 			<video
 				ref={videoRef}
 				className={video}

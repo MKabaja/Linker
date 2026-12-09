@@ -3,6 +3,12 @@
 		color-scheme: dark;
 	}
 
+	html:has([data-scroll-lock]),
+	html:has([data-scroll-lock]) body {
+		overflow: hidden;
+		overscroll-behavior: none;
+	}
+
 	button:not(:disabled),
 	[role="button"]:not(:disabled) {
 		cursor: pointer;

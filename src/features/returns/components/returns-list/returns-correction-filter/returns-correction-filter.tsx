@@ -15,6 +15,7 @@ export function ReturnsCorrectionFilterNav({
 		<ReturnsSegmentNav
 			label="Korekta"
 			options={RETURNS_CORRECTION_FILTERS.map((correction) => ({
+				kind: 'link',
 				key: correction,
 				label: correctionFilterLabelByFilter[correction],
 				href: `/returns${toReturnsListSearch({ ...scope, correction })}`,

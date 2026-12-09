@@ -8,7 +8,7 @@ export const buttonVariants = cva(
 				default:
 					'border-line-strong bg-active text-main hover:bg-[#2e2f36] active:bg-[#34353d]',
 				accent:
-					'border-transparent bg-accent text-white hover:bg-accent-hover active:bg-accent',
+					"relative isolate overflow-hidden border-transparent accent-surface text-main shadow-[0_0_0_1px_rgb(0_0_0/0.5),0_8px_20px_-8px_rgb(240_138_93/0.5),0_4px_14px_-6px_rgb(123_140_246/0.45),inset_0_1px_0_rgb(255_255_255/0.1)] before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:-z-10 before:w-1/3 before:-translate-x-full before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-white/20 before:to-transparent before:content-[''] motion-safe:before:animate-shine hover:accent-surface-hover hover:shadow-[0_0_0_1px_rgb(0_0_0/0.5),0_10px_28px_-8px_rgb(240_138_93/0.65),0_6px_20px_-6px_rgb(123_140_246/0.6),inset_0_1px_0_rgb(255_255_255/0.14)] motion-safe:hover:-translate-y-px [&_svg]:text-brand-orange",
 				outline:
 					'border-line-strong bg-transparent text-main hover:bg-hover aria-expanded:bg-hover',
 				secondary:
