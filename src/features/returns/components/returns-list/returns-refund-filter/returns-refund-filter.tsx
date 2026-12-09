@@ -13,6 +13,7 @@ export function ReturnsRefundFilterNav({ scope }: ReturnsRefundFilterNavProps) {
 		<ReturnsSegmentNav
 			label="Płatność"
 			options={RETURNS_REFUND_FILTERS.map((refund) => ({
+				kind: 'link',
 				key: refund,
 				label: refundFilterLabelByFilter[refund],
 				href: `/returns${toReturnsListSearch({ ...scope, refund })}`,

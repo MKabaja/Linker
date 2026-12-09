@@ -37,6 +37,17 @@ function toReturnsListSearchParams(scope: ReturnsListScope): URLSearchParams {
 
 type ReturnsListSearch = '' | `?${string}`;
 
+const COUNTED_FILTER_KEYS = ['range', 'correction', 'refund', 'sort'] as const;
+
+/**
+ * Liczy filtry listy (zakres, korekta, płatność, sortowanie) różne od domyślnych; tekst wyszukiwania się nie liczy.
+ */
+function countChangedListFilters(scope: ReturnsListScope): number {
+	return COUNTED_FILTER_KEYS.filter(
+		(key) => scope[key] !== defaultReturnsListFilters[key],
+	).length;
+}
+
 /**
  * Zwraca część adresu `?…` dla zakresu listy albo pusty tekst, gdy nie ma żadnych parametrów.
  */
@@ -47,6 +58,7 @@ function toReturnsListSearch(scope: ReturnsListScope): ReturnsListSearch {
 }
 
 export {
+	countChangedListFilters,
 	type ReturnsListSearch,
 	toReturnsListSearch,
 	toReturnsListSearchParams,

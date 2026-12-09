@@ -47,7 +47,7 @@ Nazwy tokenów zostają (komponenty już ich używają), zmieniają się wartoś
 | `--color-brand` | `#7b8cf6` | Akcent chłodny: linki, fokus, aktywne wskaźniki, info |
 | `--color-brand-hover` / `-active` | `#8d9cf8` / `#6a7bef` | |
 | `--color-on-brand` | `#0b0c10` | Tekst na indygo |
-| `--color-accent` *(nowy)* | `#d4643f` | Akcent ciepły: **jeden** główny przycisk na ekranie (np. „Zaloguj się”, „Zatwierdź”) |
+| `--color-accent` *(nowy)* | `#d4643f` | Akcent ciepły (np. „Wyślij”); przycisk `accent` jest od 2026-12-09 ciemny, patrz §7 |
 | `--color-accent-hover` *(nowy)* | `#e0704a` | |
 | `--color-brand-orange` | `#f08a5d` | Tekst ostrzegawczo-ciepły („czeka na ciebie”, liczniki) |
 | `--color-success` | `#5fd39a` | |
@@ -90,7 +90,7 @@ tło app (#08090b)
 
 - Desktop (`md+`): rama z marginesem `m-3`, wysokość `h-[calc(100svh-1.5rem)]`, przewija się panel, nie strona.
 - Telefon: bez ramy i poświaty (pełny ekran, `rounded-none`, bez marginesów), panel bez ramki. Obecny `AppMobileHeader` zostaje.
-- Skaner zwrotów (`returns-scanner`) jest pełnoekranowy i zostaje bez zmian, poza promieniami przycisków (`rounded-control`).
+- Skaner zwrotów (`returns-scanner`) jest pełnoekranowy (`fixed inset-0 h-dvh`) i zostaje bez zmian, poza promieniami przycisków (`rounded-control`). Atrybut `data-scroll-lock` na jego korzeniu blokuje przewijanie `html` i `body` (`global.css`).
 - Nagłówek strony: nowy komponent `PageHeader` w `src/shared/components/page-header/` (`title`, opcjonalne `actions`). Strony zwracają dalej `<section>`, a `h1` renderuje `PageHeader`.
 
 ## 6. Neonowa poświata
@@ -117,7 +117,7 @@ Rama ma na krawędzi jasną, niebieską linię, która jest najjaśniejsza najbl
 
 **Przyciski** (`button.styles.ts`)
 - `default` → neutralny: `bg-active border-line-strong text-main hover:bg-[#2e2f36]` (jak „Export”, „New invoice”).
-- `accent` *(nowy wariant)* → `bg-accent text-white hover:bg-accent-hover`. Jeden na ekran.
+- `accent` → ciemny przycisk główny, jeden na ekran: tło `accent-surface` (ciemny gradient + ramka w gradiencie podpisowym indygo → pomarańcz, `helpers.css`), tekst `main`, ikona `brand-orange`, warstwowy cień z ciepło-chłodną poświatą. Hover: `accent-surface-hover`, mocniejsza poświata, uniesienie o 1 px. Co 6 s delikatny błysk (`animate-shine`, pseudo-element `before`), wyłączony przy `prefers-reduced-motion`.
 - `outline`, `ghost`, `destructive`, `link` zostają, z nowymi promieniami. `link` w kolorze `brand`.
 - Skrót klawiszowy w przycisku: `kbd` `rounded bg-white/10 px-1 font-mono text-[0.6875rem] text-off`.
 
@@ -133,7 +133,9 @@ Rama ma na krawędzi jasną, niebieską linię, która jest najjaśniejsza najbl
 
 **Plakietki** (`return-kind-chip`, `importMark`) — `inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium` + kropka `size-1.5 rounded-full`. Warianty jako tło 15% + tekst w kolorze: neutralny (`bg-white/5 text-off`, kropka `dim`), `info` (brand), `success`, `warning`, `danger`, `accent` (brand-orange). Bez ramek.
 
-**Przełącznik segmentowy** (jeśli pojawi się filtr) — kontener `rounded-control border-line-strong bg-field p-0.5`, segment `rounded-md px-3 h-8 text-sm text-dim`, aktywny `bg-active text-main`.
+**Przełącznik segmentowy** (`returns-segment-nav`) — kontener `rounded-control border-line-strong bg-field p-0.5`, segment `rounded-md px-3 h-8 text-sm text-dim`, aktywny `text-main` na tle `bg-active`, które przesuwa się między segmentami (`motion`, `layoutId`, sprężyna ~0,35 s). Tło przesuwa się od razu po kliknięciu, przed odpowiedzią serwera. Na telefonie (w arkuszu filtrów) etykieta nad przełącznikiem, segmenty na całą szerokość, `h-10`.
+
+**Lista zwrotów** (`/returns`) — domyślny zakres „Wszystkie”. „Dzień” otwiera modal z kalendarzem (`shared/components/calendar`, tydzień od poniedziałku, przyszłe dni nieaktywne, strzałki i PageUp/PageDown); wybrany dzień pokazuje się w segmencie (`26.11`). Pasek: na desktopie siatka (container query od 80rem) z wyszukiwarką, Zakresem, Korektą i Płatnością w pierwszym rzędzie, Sortowaniem i akcjami (Skanuj, Eksport CSV, Statystyki) pod nimi, akcje wyrównane do kolumny „Płatność”; węższy ekran zawija się w dwa rzędy. Telefon: wyszukiwarka, przycisk filtrów z licznikiem zmienionych filtrów i „Skanuj”; reszta w arkuszu (`Sheet` od dołu). Tabela: Produkty jako pierwsza kolumna; kliknięcie nagłówka zwija lub rozwija kolumnę do paska 40 px, stan w `localStorage` (osobno na każdym urządzeniu).
 
 **Alerty** (`duplicate-return-alert`, `deleted-return-banner`) — zostają mocne (to ważne komunikaty na magazynie), ale: `rounded-card`, ramka 1 px w kolorze 40%, tło 10%, tytuł w kolorze.
 

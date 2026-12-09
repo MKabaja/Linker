@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useId } from 'react';
 import {
 	RETURNS_SORTS,
 	sortLabelBySort,
@@ -14,6 +15,7 @@ type ReturnsSortSelectProps = { scope: ReturnsListScope };
 
 export function ReturnsSortSelect({ scope }: ReturnsSortSelectProps) {
 	const router = useRouter();
+	const selectId = useId();
 	const { root, label, select } = returnsSortSelectStyles;
 
 	function changeSort(value: string) {
@@ -28,11 +30,11 @@ export function ReturnsSortSelect({ scope }: ReturnsSortSelectProps) {
 
 	return (
 		<div className={root}>
-			<label htmlFor="returns-sort" className={label}>
+			<label htmlFor={selectId} className={label}>
 				Sortuj
 			</label>
 			<select
-				id="returns-sort"
+				id={selectId}
 				value={scope.sort}
 				onChange={(event) => changeSort(event.currentTarget.value)}
 				className={select}

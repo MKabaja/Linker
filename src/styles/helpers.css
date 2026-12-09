@@ -17,3 +17,26 @@
 @utility card-hover {
 	@apply motion-safe:transition-colors motion-safe:duration-150 hover:border-line-strong hover:bg-hover/40;
 }
+
+@utility accent-surface {
+	background:
+		linear-gradient(180deg, #2a2c34 0%, #17181d 100%) padding-box,
+		linear-gradient(
+			115deg,
+			var(--color-brand) 0%,
+			color-mix(in oklab, var(--color-brand) 40%, var(--color-brand-orange)) 55%,
+			var(--color-brand-orange) 100%
+		)
+		border-box;
+}
+
+@utility accent-surface-hover {
+	background:
+		linear-gradient(180deg, #33363f 0%, #1c1d23 100%) padding-box,
+		linear-gradient(
+			115deg,
+			var(--color-brand-hover) 0%,
+			var(--color-brand-orange) 100%
+		)
+		border-box;
+}
