@@ -21,6 +21,7 @@ export function ReturnsRangeNav({ scope, todayDateKey }: ReturnsRangeNavProps) {
 					? {
 							kind: 'element',
 							key: range,
+							isActive: scope.range === range,
 							element: (
 								<ReturnsDatePicker scope={scope} todayDateKey={todayDateKey} />
 							),
