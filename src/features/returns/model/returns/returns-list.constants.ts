@@ -51,7 +51,7 @@ const defaultReturnsListFilters: ReturnsListFilters = {
 	sort: 'scanned-desc',
 	correction: 'all',
 	refund: 'all',
-	range: 'day',
+	range: 'all',
 	searchText: '',
 };
 

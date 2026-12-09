@@ -1,7 +1,6 @@
 import { ChartColumn, Download, ScanLine } from 'lucide-react';
 import Link from 'next/link';
 import { ReturnsCorrectionFilterNav } from '@/features/returns/components/returns-list/returns-correction-filter';
-import { ReturnsDatePicker } from '@/features/returns/components/returns-list/returns-date-picker';
 import { ReturnsFiltersSheet } from '@/features/returns/components/returns-list/returns-filters-sheet';
 import { ReturnsRangeNav } from '@/features/returns/components/returns-list/returns-range-nav';
 import { ReturnsRefundFilterNav } from '@/features/returns/components/returns-list/returns-refund-filter';
@@ -18,20 +17,19 @@ import {
 type ReturnsDayToolbarProps = {
 	scope: ReturnsListScope;
 	canFilterRefunds: boolean;
+	todayDateKey: string;
 };
 
 export function ReturnsDayToolbar({
 	scope,
 	canFilterRefunds,
+	todayDateKey,
 }: ReturnsDayToolbarProps) {
-	const { root, desktopOnly, rangeGroup, actions, secondaryLink, sheetLinks } =
+	const { root, desktopOnly, actions, secondaryLink, sheetLinks } =
 		returnsDayToolbarStyles;
 	const { date } = scope;
 	const rangeFilter = (
-		<div className={rangeGroup}>
-			<ReturnsRangeNav scope={scope} />
-			{date && <ReturnsDatePicker scope={{ ...scope, date }} />}
-		</div>
+		<ReturnsRangeNav scope={scope} todayDateKey={todayDateKey} />
 	);
 	const otherFilters = (
 		<>
