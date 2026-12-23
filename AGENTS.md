@@ -25,7 +25,7 @@ Każdy nowy lub zmieniony skrypt w `package.json` dopisz do tabeli „Scripts”
 
 Gotowe = `lint:fix`, `typecheck` i `npm test` bez błędów, przy większych zmianach także `build`. Podawaj rzeczywiste wyniki.
 
-Testy leżą w `__tests__/` w folderze testowanego modułu (`<folder>/__tests__/x.test.ts`, importy przez `@/`), nigdy w globalnym folderze testów. Sprawdzają tylko reguły biznesowe i bezpieczeństwa w czystych funkcjach; bez testów renderowania, konfiguracji i trywialnych mapowań.
+Testy leżą w `__tests__/` w folderze testowanego modułu (`<folder>/__tests__/x.test.ts`, importy przez `@/`), nigdy w globalnym folderze testów. Fabryki i dane testowe używane w kilku modułach featura leżą w `src/features/<temat>/testing/` (`factories/<przedmiot>.factory.ts` z funkcjami `build<Przedmiot>`, `samples/`); importują je tylko testy. Sprawdzają tylko reguły biznesowe i bezpieczeństwa w czystych funkcjach; bez testów renderowania, konfiguracji i trywialnych mapowań.
 
 ## Komunikacja i sposób pracy
 
