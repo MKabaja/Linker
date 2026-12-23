@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	createRandom,
-	makeOrder,
-} from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
+import { makeOrder } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import {
 	collectPackageProfiles,
 	findPackageProfile,
@@ -10,10 +7,14 @@ import {
 	snapToProfile,
 } from '@/features/returns/utils/matching/package-profile';
 import { patternToString } from '@/features/returns/utils/matching/pattern-parser';
+import {
+	createRandom,
+	type Random,
+} from '@/shared/lib/random-sequence-generator';
 
 const STRUCTURAL_POSITION = 15;
 
-function inpostLikeNumber(random: () => number): string {
+function inpostLikeNumber(random: Random): string {
 	const digits = Array.from({ length: 17 }, () => Math.floor(random() * 10));
 	digits[STRUCTURAL_POSITION - 7] = random() < 0.6 ? 6 : 4;
 	return `6209996${digits.join('')}`;

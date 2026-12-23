@@ -3,6 +3,7 @@ import type {
 	ScoringOptions,
 } from '@/features/returns/model/scanning/order-scoring.types';
 import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
+import { createRandom, digits } from '@/shared/lib/random-sequence-generator';
 
 const FIRST_NAMES = [
 	'anna',
@@ -110,17 +111,6 @@ function makeAllegroOneOrders(): IndexedOrder[] {
 	);
 }
 
-function createRandom(seed: number): () => number {
-	let state = seed >>> 0;
-	return () => {
-		state = (state + 0x6d2b79f5) >>> 0;
-		let value = state;
-		value = Math.imul(value ^ (value >>> 15), value | 1);
-		value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-		return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-	};
-}
-
 function generateOrders(count: number, seed = 42): IndexedOrder[] {
 	const random = createRandom(seed);
 	const nowSeconds = Math.floor(NOW_MS / 1000);
@@ -129,26 +119,26 @@ function generateOrders(count: number, seed = 42): IndexedOrder[] {
 		const carrierRoll = random();
 		const packageNumbers =
 			carrierRoll < 0.6
-				? [INPOST_PREFIX + randomDigits(random, 14)]
+				? [INPOST_PREFIX + digits(random, 14)]
 				: carrierRoll < 0.85
-					? [`10${randomDigits(random, 11)}U`]
+					? [`10${digits(random, 11)}U`]
 					: [];
 		const date =
 			nowSeconds - Math.floor(random() * INDEX_DAYS * SECONDS_PER_DAY);
 		orders.push({
 			orderId: 310_000_000 + index * 3 + Math.floor(random() * 3),
-			externalOrderId: `${randomDigits(random, 4)}X${randomDigits(random, 6)}`,
+			externalOrderId: `${digits(random, 4)}X${digits(random, 6)}`,
 			source: 'shop',
 			statusId: random() < 0.7 ? SHIPPING_STATUS : OTHER_STATUS,
 			dateAdd: date,
 			dateConfirmed: date,
 			phoneDigits:
 				random() < 0.95
-					? `${5 + Math.floor(random() * 4)}${randomDigits(random, 8)}`
+					? `${5 + Math.floor(random() * 4)}${digits(random, 8)}`
 					: '',
 			firstNameNorm: FIRST_NAMES[Math.floor(random() * FIRST_NAMES.length)],
 			lastNameNorm: LAST_NAMES[Math.floor(random() * LAST_NAMES.length)],
-			postcode: randomDigits(random, 5),
+			postcode: digits(random, 5),
 			cityNorm: 'miasto',
 			packageNumbers,
 		});
@@ -172,14 +162,6 @@ function makeOrder(overrides: OrderOverrides): IndexedOrder {
 		packageNumbers: [],
 		...overrides,
 	};
-}
-
-function randomDigits(random: () => number, count: number): string {
-	let text = '';
-	for (let index = 0; index < count; index++) {
-		text += Math.floor(random() * 10);
-	}
-	return text;
 }
 
 export {

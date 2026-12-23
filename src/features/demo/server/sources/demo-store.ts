@@ -13,11 +13,16 @@ import type {
 	BaseLinkerStatusEvent,
 } from '@/features/returns/server/sources/baselinker/baselinker.schemas';
 import {
+	createRandom,
+	digits,
+	pick,
+	type Random,
+} from '@/shared/lib/random-sequence-generator';
+import {
 	createExternalOrderId,
 	type PackageFactory,
 	packageFactories,
 } from './demo-identifiers';
-import { createRandom, digits, pick, type Random } from './demo-random';
 import {
 	CITIES,
 	FIRST_NAMES,

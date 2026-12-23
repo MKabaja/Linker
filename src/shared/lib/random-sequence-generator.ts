@@ -1,5 +1,3 @@
-import 'server-only';
-
 type Random = () => number;
 
 function createRandom(seed: number): Random {

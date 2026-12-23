@@ -1,6 +1,6 @@
 import 'server-only';
 import { isInpostReturnNumber } from '@/features/returns/utils/reading/carrier';
-import { digits, type Random } from './demo-random';
+import { digits, type Random } from '@/shared/lib/random-sequence-generator';
 
 type PackageFactory = {
 	courierCode: string;
