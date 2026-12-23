@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
+import { SECONDS_PER_DAY } from '@/features/returns/testing/scoring-context';
 import {
 	LABEL_CODES,
 	makeOrder,
@@ -7,7 +8,6 @@ import {
 import { findOrdersByPackageSuffix } from '@/features/returns/utils/matching/package-suffix-search';
 import { parseNumberRead } from '@/features/returns/utils/matching/pattern-parser';
 
-const SECONDS_PER_DAY = 86_400;
 const NEWEST_SECONDS = 1_795_000_000;
 
 function orderWith(orderId: number, packageNumber: string, ageInDays: number) {

@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
-	makeOrder,
+	NOW_MS,
+	OTHER_STATUS,
 	SCORING_OPTIONS,
-} from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
+	SECONDS_PER_DAY,
+	SHIPPING_STATUS,
+} from '@/features/returns/testing/scoring-context';
+import { makeOrder } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import {
 	type BonusContext,
@@ -11,14 +15,11 @@ import {
 	type RankedOrder,
 } from '@/features/returns/utils/matching/score-decision';
 
-const SECONDS_PER_DAY = 86_400;
-const NOW_SECONDS = SCORING_OPTIONS.nowMs / 1000;
+const NOW_SECONDS = NOW_MS / 1000;
 const BONUS_CONTEXT: BonusContext = {
-	nowMs: SCORING_OPTIONS.nowMs,
+	nowMs: NOW_MS,
 	shop: SCORING_OPTIONS.shop,
 };
-const SHIPPING_STATUS = 900;
-const OTHER_STATUS = 100;
 
 function ranked(...bits: number[]): RankedOrder[] {
 	return bits.map((value, orderIndex) => ({ orderIndex, bits: value }));

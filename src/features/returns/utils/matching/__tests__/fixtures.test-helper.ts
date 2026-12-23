@@ -1,8 +1,10 @@
-import type {
-	IndexedOrder,
-	ScoringOptions,
-} from '@/features/returns/model/scanning/order-scoring.types';
-import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
+import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
+import {
+	NOW_MS,
+	OTHER_STATUS,
+	SECONDS_PER_DAY,
+	SHIPPING_STATUS,
+} from '@/features/returns/testing/scoring-context';
 import { createRandom, digits } from '@/shared/lib/random-sequence-generator';
 
 const FIRST_NAMES = [
@@ -60,20 +62,9 @@ const LAST_NAMES = [
 	'mazur',
 ];
 
-const SHIPPING_STATUS = 900;
-const OTHER_STATUS = 100;
-const NOW_MS = Date.UTC(2026, 10, 18, 12);
-const SECONDS_PER_DAY = 86_400;
 const INDEX_DAYS = 45;
 const TARGET_AGE_DAYS = 10;
 const INPOST_PREFIX = '6209996691';
-
-const KOZACKA_SHOP = shopMatchingConfigByProfile.kozacka;
-
-const SCORING_OPTIONS: ScoringOptions = {
-	nowMs: NOW_MS,
-	shop: { ...KOZACKA_SHOP, shippingStatusIds: [SHIPPING_STATUS] },
-};
 
 type OrderOverrides = Partial<IndexedOrder> & { orderId: number };
 
@@ -167,13 +158,10 @@ function makeOrder(overrides: OrderOverrides): IndexedOrder {
 export {
 	ALLEGRO_ONE_ORDER_ID,
 	ALLEGRO_ONE_PARCELS,
-	createRandom,
 	generateOrders,
 	INPOST_PREFIX,
-	KOZACKA_SHOP,
 	LABEL_CODES,
 	makeAllegroOneOrders,
 	makeOrder,
 	type OrderOverrides,
-	SCORING_OPTIONS,
 };

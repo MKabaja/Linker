@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import {
-	createRandom,
-	generateOrders,
 	KOZACKA_SHOP,
-	makeOrder,
 	SCORING_OPTIONS,
+} from '@/features/returns/testing/scoring-context';
+import {
+	generateOrders,
+	makeOrder,
 } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import { patternToString } from '@/features/returns/utils/matching/pattern-parser';
@@ -15,6 +16,7 @@ import {
 	readsFromOcr,
 } from '@/features/returns/utils/reading/read-classifier';
 import { createTraceCollector } from '@/features/returns/utils/traces/trace-collector';
+import { createRandom } from '@/shared/lib/random-sequence-generator';
 
 function readDigits(engine: string, text: string) {
 	return readsFromOcr(createOcrResponse([[engine, text]]), KOZACKA_SHOP);

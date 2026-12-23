@@ -3,6 +3,7 @@ import type {
 	NumberTraceQuery,
 	TraceQuery,
 } from '@/features/returns/model/scanning/traces.types';
+import { SCORING_OPTIONS } from '@/features/returns/testing/scoring-context';
 import {
 	ALLEGRO_ONE_ORDER_ID,
 	generateOrders,
@@ -10,7 +11,6 @@ import {
 	makeAllegroOneOrders,
 	makeOrder,
 	type OrderOverrides,
-	SCORING_OPTIONS,
 } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import {

@@ -1,9 +1,9 @@
 import { bench, describe } from 'vitest';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
+import { SCORING_OPTIONS } from '@/features/returns/testing/scoring-context';
 import {
 	generateOrders,
 	INPOST_PREFIX,
-	SCORING_OPTIONS,
 } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import {

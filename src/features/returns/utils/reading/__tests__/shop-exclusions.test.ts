@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { shopMatchingConfigByProfile } from '@/features/returns/model/scanning/shop-profiles.constants';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
-import {
-	KOZACKA_SHOP,
-	LABEL_CODES,
-} from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
+import { KOZACKA_SHOP } from '@/features/returns/testing/scoring-context';
+import { LABEL_CODES } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import {
 	parseNameMask,
 	parseNumberRead,

@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { toBarcodeReadout } from '@/features/returns/components/returns-scanner/barcode/barcode-readout';
-import {
-	KOZACKA_SHOP,
-	LABEL_CODES,
-} from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
+import { KOZACKA_SHOP } from '@/features/returns/testing/scoring-context';
+import { LABEL_CODES } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 
 const INPOST_RETURN_LABEL = '620999669102333123456789';
 const BOX = { x: 10, y: 20, width: 40, height: 40 };
