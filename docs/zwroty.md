@@ -114,7 +114,7 @@ Waga tropu wynika z tego, ile zamówień odrzuca. N to liczba zamówień w indek
 
 - Token BL tylko po stronie serwera; telefon nigdy nie łączy się z BL ani z usługą OCR.
 - Moduł używa jednej kolejki BL wspólnej z resztą aplikacji; druga niezależna kolejka przekroczyłaby limit i BL zablokowałby token.
-- Indeks, kolejka BL i blokady synchronizacji żyją w procesie (`shared/lib/process-singleton`). Przy kilku instancjach albo bez stałego procesu trzeba wspólnego stanu (patrz `decyzje.md`).
+- Indeks, kolejka BL i blokady synchronizacji żyją w procesie (`shared/lib/process-singleton`). Przy kilku instancjach albo bez stałego procesu trzeba wspólnego stanu.
 - Aparat i Wake Lock wymagają HTTPS albo `localhost` (`npm run dev:lan` generuje certyfikat LAN).
 - Progi i stałe są na górze plików `utils/matching/*`; stroić je na dzienniku (`/returns/stats`, `dziennik-zdarzen.md`), nie na wyczucie.
 - Bez AI na tym etapie; ewentualnie jako wyjście awaryjne dla `none`, po zmierzeniu.

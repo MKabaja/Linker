@@ -61,17 +61,13 @@ desktop.ini
 # claude code (ustawienia lokalne)
 .claude/settings.local.json
 
-# lokalne notatki
-/docs/referencje/PRIMAVERA_normalizacja_nazw_produktow.md
-
-# próbki etykiet i zrzuty z danymi osobowymi klientów
-/docs/referencje/etykiety/
+# prywatne dokumenty: dane firmy, infrastruktura, próbki etykiet
+/docs/private/
 
 # dziennik zdarzeń zwrotów
 /logs/
 
 certificates
-docs/referencje/wyglad/
 /backups/
 
 # wygenerowane pliki demo (etykiety)
