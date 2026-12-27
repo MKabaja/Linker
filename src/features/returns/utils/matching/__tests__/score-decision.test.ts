@@ -5,7 +5,7 @@ import {
 	SCORING_OPTIONS,
 	SECONDS_PER_DAY,
 	SHIPPING_STATUS,
-} from '@/features/returns/testing/scoring-context';
+} from '@/features/returns/testing/scoring.constants';
 import { makeOrder } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import {

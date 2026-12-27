@@ -4,7 +4,7 @@ import {
 	OTHER_STATUS,
 	SECONDS_PER_DAY,
 	SHIPPING_STATUS,
-} from '@/features/returns/testing/scoring-context';
+} from '@/features/returns/testing/scoring.constants';
 import { createRandom, digits } from '@/shared/lib/random-sequence-generator';
 
 const FIRST_NAMES = [

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
-import { SECONDS_PER_DAY } from '@/features/returns/testing/scoring-context';
+import { SECONDS_PER_DAY } from '@/features/returns/testing/scoring.constants';
 import {
 	LABEL_CODES,
 	makeOrder,

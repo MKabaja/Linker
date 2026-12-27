@@ -1,6 +1,6 @@
 import { bench, describe } from 'vitest';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
-import { SCORING_OPTIONS } from '@/features/returns/testing/scoring-context';
+import { SCORING_OPTIONS } from '@/features/returns/testing/scoring.constants';
 import {
 	generateOrders,
 	INPOST_PREFIX,

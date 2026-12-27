@@ -7,7 +7,7 @@ import type {
 	RawRead,
 	TraceEntry,
 } from '@/features/returns/model/scanning/traces.types';
-import { KOZACKA_SHOP } from '@/features/returns/testing/scoring-context';
+import { KOZACKA_SHOP } from '@/features/returns/testing/scoring.constants';
 import {
 	parseNumberRead,
 	parsePhoneMask,

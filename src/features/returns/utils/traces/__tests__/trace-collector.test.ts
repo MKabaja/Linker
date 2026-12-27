@@ -3,7 +3,7 @@ import type { TraceEntry } from '@/features/returns/model/scanning/traces.types'
 import {
 	KOZACKA_SHOP,
 	SCORING_OPTIONS,
-} from '@/features/returns/testing/scoring-context';
+} from '@/features/returns/testing/scoring.constants';
 import {
 	generateOrders,
 	makeOrder,

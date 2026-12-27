@@ -6,7 +6,7 @@ import {
 } from '@/features/returns/components/returns-scanner/manual-entry/manual-entry-steps';
 import type { SearchResponse } from '@/features/returns/model/scanning/order-search.types';
 import type { TypedNumberCandidate } from '@/features/returns/model/scanning/typed-number.types';
-import { KOZACKA_SHOP } from '@/features/returns/testing/scoring-context';
+import { KOZACKA_SHOP } from '@/features/returns/testing/scoring.constants';
 import { readsFromManual } from '@/features/returns/utils/reading/read-classifier';
 
 const TYPED_CANDIDATE: TypedNumberCandidate = {
