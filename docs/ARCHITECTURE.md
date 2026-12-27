@@ -25,7 +25,7 @@ Obowiązują w całej aplikacji. Każdy nowy feature budujemy według nich.
 | Migrations + schemat tabel    | `src/database/schema/*.schema.ts`, `src/database/migrations/` |
 | Połączenie z bazą (DB facade) | `src/database/client.ts`                                       |
 | Helpers ogólne                | `src/shared/lib/`                                              |
-| Factories (dane testowe)      | `testing/factories/*.factory.ts`, `testing/samples/`           |
+| Factories (dane testowe)      | `testing/factories/*.factory.ts`, `testing/*.constants.ts`     |
 
 ## A3. Struktura feature'a
 
@@ -54,7 +54,7 @@ src/features/<feature>/
 │
 └─ testing/                     # TYLKO dla testów – nie importuje go kod aplikacji
    ├─ factories/                # <przedmiot>.factory.ts: build<Przedmiot>(overrides), jak factories w Laravelu
-   └─ samples/                  # prawdziwe próbki danych (np. kody z etykiet)
+   └─ <przedmiot>.constants.ts  # stałe i prawdziwe próbki danych (np. kody z etykiet)
 ```
 
 Testy (`__tests__/`) leżą obok testowanego modułu. Do `testing/` trafia dopiero fabryka albo próbka używana w testach więcej niż jednego modułu.
