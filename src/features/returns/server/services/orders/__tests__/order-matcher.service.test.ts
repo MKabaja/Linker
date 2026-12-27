@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { OrderIndexEntry } from '@/features/returns/model/orders/order-index.types';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
-import { generateOrders } from '@/features/returns/testing/factories/order.factory';
+import { buildOrders } from '@/features/returns/testing/factories/order.factory';
 import { parseNumberRead } from '@/features/returns/utils/matching/pattern-parser';
 
 const LIVE_ORDER_ID = 300_000_123;
@@ -11,7 +11,7 @@ const { findRemoteOrderById } = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/returns/server/repositories/indexed-orders.cache', () => ({
-	getIndexedOrders: async () => generateOrders(200),
+	getIndexedOrders: async () => buildOrders(200),
 	invalidateIndexedOrders: () => undefined,
 }));
 vi.mock(
@@ -62,7 +62,7 @@ describe('matchOrdersByTraces', () => {
 		const { matchOrdersByTraces } = await import(
 			'@/features/returns/server/services/orders/order-matcher.service'
 		);
-		const targetOrderId = generateOrders(200)[5].orderId;
+		const targetOrderId = buildOrders(200)[5].orderId;
 		const findOrderIdsByReturnReference = vi.fn(
 			async (references: string[]) =>
 				new Map(references.map((reference) => [reference, targetOrderId])),

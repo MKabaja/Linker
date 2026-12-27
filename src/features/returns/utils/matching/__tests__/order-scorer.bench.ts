@@ -1,6 +1,6 @@
 import { bench, describe } from 'vitest';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
-import { generateOrders } from '@/features/returns/testing/factories/order.factory';
+import { buildOrders } from '@/features/returns/testing/factories/order.factory';
 import { INPOST_PREFIX } from '@/features/returns/testing/label-codes.constants';
 import { SCORING_OPTIONS } from '@/features/returns/testing/scoring.constants';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
@@ -10,7 +10,7 @@ import {
 	parsePhoneMask,
 } from '@/features/returns/utils/matching/pattern-parser';
 
-const orders = generateOrders(15_000, 7);
+const orders = buildOrders(15_000, 7);
 
 const traces: TraceQuery[] = [
 	{

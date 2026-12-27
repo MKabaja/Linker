@@ -4,9 +4,9 @@ import type {
 	TraceQuery,
 } from '@/features/returns/model/scanning/traces.types';
 import {
-	generateOrders,
-	makeAllegroOneOrders,
-	makeOrder,
+	buildAllegroOneOrders,
+	buildOrder,
+	buildOrders,
 	type OrderOverrides,
 } from '@/features/returns/testing/factories/order.factory';
 import {
@@ -22,11 +22,11 @@ import {
 	parsePhoneMask,
 } from '@/features/returns/utils/matching/pattern-parser';
 
-const BASE_ORDERS = generateOrders(10_000);
+const BASE_ORDERS = buildOrders(10_000);
 const TARGET_ID = 399_000_001;
 
 function withTarget(overrides: OrderOverrides) {
-	return [...BASE_ORDERS, makeOrder(overrides)];
+	return [...BASE_ORDERS, buildOrder(overrides)];
 }
 
 function phoneTrace(id: string, mask: string): TraceQuery {
@@ -134,7 +134,7 @@ describe('scoreOrders', () => {
 	it('dwóch kandydatów z podobnym wynikiem → lista zamiast automatu', () => {
 		const orders = [
 			...withTarget({ orderId: TARGET_ID, phoneDigits: '732012383' }),
-			makeOrder({ orderId: TARGET_ID + 1, phoneDigits: '732012393' }),
+			buildOrder({ orderId: TARGET_ID + 1, phoneDigits: '732012393' }),
 		];
 
 		const result = scoreOrders(
@@ -258,7 +258,7 @@ describe('scoreOrders', () => {
 
 		function scoreWithOlder(olderNumber: string) {
 			const orders = [
-				makeOrder({ orderId: olderId, packageNumbers: [olderNumber] }),
+				buildOrder({ orderId: olderId, packageNumbers: [olderNumber] }),
 				...withTarget({ orderId: TARGET_ID, packageNumbers: [current] }),
 			];
 			return scoreOrders(
@@ -277,7 +277,7 @@ describe('scoreOrders', () => {
 		it('bez właściwego numeru w indeksie zła głowa z 2 pomyłkami w ogonie daje kandydatów', () => {
 			const orders = [
 				...BASE_ORDERS,
-				makeOrder({
+				buildOrder({
 					orderId: olderId,
 					packageNumbers: [withDigits(misread, { 13: '8', 16: '5' })],
 					dateConfirmed: 1,
@@ -298,7 +298,7 @@ describe('scoreOrders', () => {
 			const ambiguousRead = withDigits(current, { 0: '5', 20: '0' });
 			const orders = [
 				...withTarget({ orderId: TARGET_ID, packageNumbers: [current] }),
-				makeOrder({
+				buildOrder({
 					orderId: olderId,
 					packageNumbers: [withDigits(misread, { 20: '0', 21: '0' })],
 					dateConfirmed: 1,
@@ -331,7 +331,7 @@ describe('scoreOrders', () => {
 });
 
 describe('scoreOrders: numery Allegro One (ZDN)', () => {
-	const orders = [...BASE_ORDERS, ...makeAllegroOneOrders()];
+	const orders = [...BASE_ORDERS, ...buildAllegroOneOrders()];
 
 	function allegroTrace(text: string): NumberTraceQuery {
 		return {

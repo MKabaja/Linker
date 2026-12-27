@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeOrder } from '@/features/returns/testing/factories/order.factory';
+import { buildOrder } from '@/features/returns/testing/factories/order.factory';
 import {
 	collectPackageProfiles,
 	findPackageProfile,
@@ -22,7 +22,10 @@ function inpostLikeNumber(random: Random): string {
 
 const random = createRandom(3);
 const orders = Array.from({ length: 200 }, (_, index) =>
-	makeOrder({ orderId: index + 1, packageNumbers: [inpostLikeNumber(random)] }),
+	buildOrder({
+		orderId: index + 1,
+		packageNumbers: [inpostLikeNumber(random)],
+	}),
 );
 const profiles = collectPackageProfiles(orders);
 const sample = orders[0].packageNumbers[0];
@@ -48,7 +51,7 @@ describe('profil pozycji numerów 24-cyfrowych', () => {
 
 		const numbersWithHead = (head: string, count: number) =>
 			Array.from({ length: count }, (_, index) =>
-				makeOrder({
+				buildOrder({
 					orderId: index + 1,
 					packageNumbers: [`${head}${String(index).padStart(18, '0')}`],
 				}),

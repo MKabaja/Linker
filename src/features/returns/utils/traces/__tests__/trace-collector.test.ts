@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import {
-	generateOrders,
-	makeOrder,
+	buildOrder,
+	buildOrders,
 } from '@/features/returns/testing/factories/order.factory';
 import {
 	KOZACKA_SHOP,
@@ -62,7 +62,7 @@ describe('createTraceCollector', () => {
 	});
 
 	it('sprawdzony trop nie wymusza ponownego szukania, zmiana wzorca — tak', () => {
-		const orders = generateOrders(2_000);
+		const orders = buildOrders(2_000);
 		const collector = createTraceCollector({ shop: KOZACKA_SHOP });
 		collector.addReads(readDigits('tess-digits', '999999999999999999999991'));
 		expect(collector.needsSearch()).toBe(true);
@@ -88,8 +88,8 @@ describe('createTraceCollector', () => {
 	it('numer paczki z jednego odczytu OCR po kandydatach czeka na drugi zgodny głos', () => {
 		const number = '620999669161234567890166';
 		const orders = [
-			...generateOrders(2_000),
-			makeOrder({ orderId: 399_000_001, packageNumbers: [number] }),
+			...buildOrders(2_000),
+			buildOrder({ orderId: 399_000_001, packageNumbers: [number] }),
 		];
 		const collector = createTraceCollector({ shop: KOZACKA_SHOP });
 		collector.addReads(readDigits('rapid', `${number.slice(0, -1)}4`));
@@ -108,8 +108,8 @@ describe('createTraceCollector', () => {
 
 	it('trafienie oznacza trop jako hit', () => {
 		const orders = [
-			...generateOrders(2_000),
-			makeOrder({
+			...buildOrders(2_000),
+			buildOrder({
 				orderId: 399_000_001,
 				packageNumbers: ['620999669161234567890166'],
 			}),
@@ -135,7 +135,7 @@ describe('createTraceCollector', () => {
 		otherCollector.markResult(
 			scoreOrders(
 				otherCollector.queries(),
-				generateOrders(2_000),
+				buildOrders(2_000),
 				SCORING_OPTIONS,
 			),
 		);

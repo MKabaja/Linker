@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeOrder } from '@/features/returns/testing/factories/order.factory';
+import { buildOrder } from '@/features/returns/testing/factories/order.factory';
 import {
 	NOW_MS,
 	OTHER_STATUS,
@@ -27,7 +27,7 @@ function ranked(...bits: number[]): RankedOrder[] {
 
 function bonusFor(ageSeconds: number, statusId: number): number {
 	return bonusBits(
-		makeOrder({
+		buildOrder({
 			orderId: 1,
 			dateConfirmed: NOW_SECONDS - ageSeconds,
 			statusId,

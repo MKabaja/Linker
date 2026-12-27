@@ -72,19 +72,16 @@ const TARGET_AGE_DAYS = 10;
 
 type OrderOverrides = Partial<IndexedOrder> & { orderId: number };
 
-/**
- * Zamówienia z prawdziwymi numerami Allegro One z indeksu; `A0066RM3O6` to zamówienie 356294791.
- */
-function makeAllegroOneOrders(): IndexedOrder[] {
+function buildAllegroOneOrders(): IndexedOrder[] {
 	return ALLEGRO_ONE_PARCELS.map((packageNumber, index) =>
-		makeOrder({
+		buildOrder({
 			orderId: ALLEGRO_ONE_ORDER_ID + index,
 			packageNumbers: [packageNumber],
 		}),
 	);
 }
 
-function generateOrders(count: number, seed = 42): IndexedOrder[] {
+function buildOrders(count: number, seed = 42): IndexedOrder[] {
 	const random = createRandom(seed);
 	const nowSeconds = Math.floor(NOW_MS / 1000);
 	const orders: IndexedOrder[] = [];
@@ -119,7 +116,7 @@ function generateOrders(count: number, seed = 42): IndexedOrder[] {
 	return orders;
 }
 
-function makeOrder(overrides: OrderOverrides): IndexedOrder {
+function buildOrder(overrides: OrderOverrides): IndexedOrder {
 	const date = Math.floor(NOW_MS / 1000) - TARGET_AGE_DAYS * SECONDS_PER_DAY;
 	return {
 		externalOrderId: '',
@@ -137,4 +134,4 @@ function makeOrder(overrides: OrderOverrides): IndexedOrder {
 	};
 }
 
-export { generateOrders, makeAllegroOneOrders, makeOrder, type OrderOverrides };
+export { buildAllegroOneOrders, buildOrder, buildOrders, type OrderOverrides };
