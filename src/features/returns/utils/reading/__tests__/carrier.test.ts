@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LABEL_CODES } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
+import { LABEL_CODES } from '@/features/returns/testing/label-codes.constants';
 import {
 	detectCarrier,
 	extractDpdParcelNumber,

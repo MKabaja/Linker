@@ -3,11 +3,13 @@ import type {
 	NumberTraceQuery,
 	TraceQuery,
 } from '@/features/returns/model/scanning/traces.types';
-import { SCORING_OPTIONS } from '@/features/returns/testing/scoring.constants';
 import {
 	ALLEGRO_ONE_ORDER_ID,
-	generateOrders,
 	INPOST_PREFIX,
+} from '@/features/returns/testing/label-codes.constants';
+import { SCORING_OPTIONS } from '@/features/returns/testing/scoring.constants';
+import {
+	generateOrders,
 	makeAllegroOneOrders,
 	makeOrder,
 	type OrderOverrides,

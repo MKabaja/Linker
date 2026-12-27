@@ -1,5 +1,10 @@
 import type { IndexedOrder } from '@/features/returns/model/scanning/order-scoring.types';
 import {
+	ALLEGRO_ONE_ORDER_ID,
+	ALLEGRO_ONE_PARCELS,
+	INPOST_PREFIX,
+} from '@/features/returns/testing/label-codes.constants';
+import {
 	NOW_MS,
 	OTHER_STATUS,
 	SECONDS_PER_DAY,
@@ -64,31 +69,8 @@ const LAST_NAMES = [
 
 const INDEX_DAYS = 45;
 const TARGET_AGE_DAYS = 10;
-const INPOST_PREFIX = '6209996691';
 
 type OrderOverrides = Partial<IndexedOrder> & { orderId: number };
-
-const LABEL_CODES = {
-	inpostAllegroReturn: '600000276632432022076273',
-	inpost: ['620999667432432409166164', '632432176632432034601449'],
-	orlen: '2102986472869',
-	dpdFull: ['%10324321055513876329U101616', '%10324321055932027487U101616'],
-	dpdParcel: ['1055513876329U', '1055932027487U'],
-	dhl: ['31863808287', 'JJD000030107342000000063857'],
-	dhlRouting: '2LPL32432+81000000',
-	allegroOne: 'A0066RM3O6',
-	allegroOneOther: 'A006A485G0',
-	returnReferenceText: 'Zwrot: NZ5J/2026',
-} as const;
-
-const ALLEGRO_ONE_ORDER_ID = 356_294_791;
-
-const ALLEGRO_ONE_PARCELS = [
-	'A0066RM3O6',
-	'A0065KBBY3',
-	'A0065K8YU5',
-	'A0065KB9D7',
-] as const;
 
 /**
  * Zamówienia z prawdziwymi numerami Allegro One z indeksu; `A0066RM3O6` to zamówienie 356294791.
@@ -155,13 +137,4 @@ function makeOrder(overrides: OrderOverrides): IndexedOrder {
 	};
 }
 
-export {
-	ALLEGRO_ONE_ORDER_ID,
-	ALLEGRO_ONE_PARCELS,
-	generateOrders,
-	INPOST_PREFIX,
-	LABEL_CODES,
-	makeAllegroOneOrders,
-	makeOrder,
-	type OrderOverrides,
-};
+export { generateOrders, makeAllegroOneOrders, makeOrder, type OrderOverrides };

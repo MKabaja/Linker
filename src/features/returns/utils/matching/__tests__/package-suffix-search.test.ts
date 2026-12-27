@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
+import { LABEL_CODES } from '@/features/returns/testing/label-codes.constants';
 import { SECONDS_PER_DAY } from '@/features/returns/testing/scoring.constants';
-import {
-	LABEL_CODES,
-	makeOrder,
-} from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
+import { makeOrder } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { findOrdersByPackageSuffix } from '@/features/returns/utils/matching/package-suffix-search';
 import { parseNumberRead } from '@/features/returns/utils/matching/pattern-parser';
 

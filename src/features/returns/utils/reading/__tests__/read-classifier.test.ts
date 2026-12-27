@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { RawRead } from '@/features/returns/model/scanning/traces.types';
+import { LABEL_CODES } from '@/features/returns/testing/label-codes.constants';
 import { KOZACKA_SHOP } from '@/features/returns/testing/scoring.constants';
-import { LABEL_CODES } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { patternToString } from '@/features/returns/utils/matching/pattern-parser';
 import { createOcrResponse } from '@/features/returns/utils/ocr/__tests__/ocr.test-helper';
 import {
