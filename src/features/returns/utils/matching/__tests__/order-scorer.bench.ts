@@ -1,8 +1,8 @@
 import { bench, describe } from 'vitest';
 import type { TraceQuery } from '@/features/returns/model/scanning/traces.types';
+import { generateOrders } from '@/features/returns/testing/factories/order.factory';
 import { INPOST_PREFIX } from '@/features/returns/testing/label-codes.constants';
 import { SCORING_OPTIONS } from '@/features/returns/testing/scoring.constants';
-import { generateOrders } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import {
 	parseNameMask,

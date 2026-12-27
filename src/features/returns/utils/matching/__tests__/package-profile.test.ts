@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeOrder } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
+import { makeOrder } from '@/features/returns/testing/factories/order.factory';
 import {
 	collectPackageProfiles,
 	findPackageProfile,

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { makeOrder } from '@/features/returns/testing/factories/order.factory';
 import {
 	NOW_MS,
 	OTHER_STATUS,
@@ -6,7 +7,6 @@ import {
 	SECONDS_PER_DAY,
 	SHIPPING_STATUS,
 } from '@/features/returns/testing/scoring.constants';
-import { makeOrder } from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import {
 	type BonusContext,

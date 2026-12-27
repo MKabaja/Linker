@@ -4,16 +4,16 @@ import type {
 	TraceQuery,
 } from '@/features/returns/model/scanning/traces.types';
 import {
-	ALLEGRO_ONE_ORDER_ID,
-	INPOST_PREFIX,
-} from '@/features/returns/testing/label-codes.constants';
-import { SCORING_OPTIONS } from '@/features/returns/testing/scoring.constants';
-import {
 	generateOrders,
 	makeAllegroOneOrders,
 	makeOrder,
 	type OrderOverrides,
-} from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
+} from '@/features/returns/testing/factories/order.factory';
+import {
+	ALLEGRO_ONE_ORDER_ID,
+	INPOST_PREFIX,
+} from '@/features/returns/testing/label-codes.constants';
+import { SCORING_OPTIONS } from '@/features/returns/testing/scoring.constants';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import {
 	parseAllegroParcelRead,

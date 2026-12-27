@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { TraceEntry } from '@/features/returns/model/scanning/traces.types';
 import {
+	generateOrders,
+	makeOrder,
+} from '@/features/returns/testing/factories/order.factory';
+import {
 	KOZACKA_SHOP,
 	SCORING_OPTIONS,
 } from '@/features/returns/testing/scoring.constants';
-import {
-	generateOrders,
-	makeOrder,
-} from '@/features/returns/utils/matching/__tests__/fixtures.test-helper';
 import { scoreOrders } from '@/features/returns/utils/matching/order-scorer';
 import { patternToString } from '@/features/returns/utils/matching/pattern-parser';
 import { createOcrResponse } from '@/features/returns/utils/ocr/__tests__/ocr.test-helper';
